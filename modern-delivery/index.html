@@ -62,6 +62,7 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 236px}
 #ordre{position:fixed;inset:0;z-index:12;background:rgba(8,18,32,.6);display:flex;align-items:flex-end}.sheet{width:100%;max-width:640px;margin:0 auto;background:var(--card);border-radius:26px 26px 0 0;padding:28px 20px 24px}.sheet p{margin-top:10px}.sheet .act{margin-top:18px}.sheet .alt{background:var(--fill);color:var(--ink)}
 @media(min-width:960px){.fsum{grid-template-columns:repeat(4,1fr)}.fgrid{display:grid;grid-template-columns:minmax(360px,5fr) 6fr;gap:20px;align-items:start}#fMap{height:320px}.bureau #demoBar:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:20px}.bureau #demoBar button{width:auto;margin:0}.bureau main{max-width:1280px;padding:20px 28px 60px}#fOne .dials{max-width:420px}.ftr.cur{background:linear-gradient(90deg,var(--blbg),transparent);margin:0 -18px;padding-left:18px;padding-right:18px;width:calc(100% + 36px)}}
 h3{font-size:16px;font-weight:600}.gap2{margin-top:22px}.field.est input{border-style:dashed;background:var(--askbg)}.field.est>span::after{content:"estimé";display:block;color:var(--askink);font-weight:600;font-size:14px}.field.est>span{display:block}#dWhy h2 svg{margin-right:10px;vertical-align:-4px}#tDim>button{margin-top:12px}
+#tDim #dPlate button{margin-top:12px}.seg2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 16px}.seg2 button{flex-direction:column;align-items:flex-start;gap:2px;height:auto;min-height:64px;padding:12px 14px;text-align:left;border:2px solid transparent}.seg2 span{font-size:14px;font-weight:400;white-space:normal}.seg2 [aria-pressed=true]{border-color:var(--link);}
 #lampe{position:fixed;inset:0;z-index:10;background:#000}#lampe video{width:100%;height:100%;object-fit:contain;object-position:top}#lampe .sres{position:absolute;inset:auto 0 0}#lClose{position:absolute;top:14px;right:14px;width:56px;padding:0;background:rgba(20,43,73,.85);color:#fff;z-index:1}#lampe .act:disabled{opacity:.5}
 .fail h2+p+h2{margin-top:14px}.fail>button,.fail .two{margin-top:12px}.fail>button{width:100%}.fail button{background:var(--card)!important;color:var(--ink)!important}.fail.hard .act{background:var(--orange)!important;color:#142B49!important}.two>button:last-child:nth-child(odd){grid-column:1/-1}.two button .i{flex:none}.sheet3{display:grid;gap:5px;width:112px;height:150px;margin:18px auto;padding:7px;border:3px solid var(--field);border-radius:12px}.sheet3 i{display:grid;place-items:center;font-style:normal;font-weight:700;border-radius:6px;background:var(--fill);color:var(--soft)}.sheet3 .on{background:var(--blue);color:#fff}.sheet3 .ok{background:var(--okbg);color:var(--okink)}
 #scan{position:fixed;inset:0;z-index:9;background:#000}#scan video{width:100%;height:100%;object-fit:cover}#scan .aim{position:absolute;left:8%;right:8%;top:24%;height:26%;border:3px solid #fff;border-radius:18px;box-shadow:0 0 0 100vmax rgba(8,18,32,.45)}#sClose{position:absolute;top:14px;right:14px;width:56px;padding:0;background:rgba(20,43,73,.85);color:#fff}#sOutc{position:absolute;inset:auto 0 0}.sres{background:var(--card);border-radius:22px 22px 0 0;padding:20px 20px 26px}.sres.now{border-radius:22px 22px 0 0}.sres.now .zone,.sres.bad .zone{font-size:46px}.sres button:not(.pick){margin-top:14px}.sres.now button{background:rgba(255,255,255,.16);color:#fff}.slist{max-height:44vh;overflow:auto;margin-top:6px}
@@ -80,10 +81,10 @@ summary{min-height:60px;display:flex;align-items:center;gap:10px;font-weight:600
 #inst{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom));z-index:20;max-width:560px;margin:0 auto;padding:18px;border-radius:20px;background:#142B49;color:#fff;box-shadow:0 12px 40px rgba(8,18,32,.45)}#inst p+p{margin-top:6px;color:#D5E2F2}#inst button{width:100%;margin-top:14px;background:rgba(255,255,255,.16);color:#fff}html{-webkit-text-size-adjust:100%}button,summary,nav{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}</style></head><body>
 <header id="top"><div class="row"><button id="back" aria-label="Retour"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg></button><h2 id="ttl"></h2></div><div id="steps"></div></header>
 <main><section id="flow"></section>
-<section id="vehicule" hidden><div id="tHelp"></div><div class="card deep" id="tNow"></div><div class="card" id="tDim" hidden><div id="dWhy"></div><h3 class="gap">1. Longueur et largeur</h3><p class="soft">Elles sont écrites sur la plaque de tare, côté droit du camion : L, l et S.</p><button class="act" id="dShot"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></svg><span>Photographier la plaque</span></button><button id="dGal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg><span>Choisir dans la galerie</span></button><h3 class="gap2">2. Hauteur</h3><details id="hBox"><summary>Mesurer depuis le sol</summary><label class="field" for="hA"><span>Du sol au plancher (m)</span><input id="hA" inputmode="decimal" autocomplete="off" placeholder="1,05"></label><label class="field" for="hB"><span>Du plancher au plafond (m)</span><input id="hB" inputmode="decimal" autocomplete="off" placeholder="2,40"></label><p class="soft gap">Mesure à vide, à l’arrière. Si un groupe froid ou un déflecteur dépasse le toit, mesure plutôt son point le plus haut et écris-le dans Hauteur.</p><div id="hRes"></div></details></div><div id="tForm"><div class="card" id="tPick"></div>
+<section id="vehicule" hidden><div id="tHelp"></div><div class="card deep" id="tNow"></div><div class="card" id="tDim" hidden><div id="dWhy"></div><div id="dPlate"><h3 class="gap">1. Longueur et largeur</h3><p class="soft">Elles sont écrites sur la plaque de tare, côté droit du camion : L, l et S.</p><button class="act" id="dShot"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></svg><span>Photographier la plaque</span></button><button id="dGal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg><span>Choisir dans la galerie</span></button></div><h3 class="gap2" id="dH">2. Hauteur</h3><details id="hBox"><summary>Mesurer depuis le sol</summary><label class="field" for="hA"><span>Du sol au plancher (m)</span><input id="hA" inputmode="decimal" autocomplete="off" placeholder="1,05"></label><label class="field" for="hB"><span>Du plancher au plafond (m)</span><input id="hB" inputmode="decimal" autocomplete="off" placeholder="2,40"></label><p class="soft gap">Mesure à vide, à l’arrière. Si un groupe froid ou un déflecteur dépasse le toit, mesure plutôt son point le plus haut et écris-le dans Hauteur.</p><div id="hRes"></div></details></div><div id="tForm"><div class="card" id="tPick"></div>
 <div class="card"><h2>Poids et dimensions</h2><div id="tFields"></div><p class="soft gap">Seule la carte grise fait foi pour le poids. Mesure la hauteur, galerie ou groupe froid compris.</p></div>
 <div class="card" id="kCard"></div>
-<div class="card opts"><button id="mBack"></button><button id="mWipe"></button><label class="sel" for="oKey">Clé OpenRouteService, moteur de secours (facultatif)</label><input id="oKey" type="password" autocomplete="off"><p class="soft gap">L’itinéraire est toujours calculé en poids lourds, avec ou sans clé.</p></div>
+<div class="card opts"><button id="mBack"></button><button id="mWipe"></button><label class="sel" for="oKey">Clé OpenRouteService, moteur de secours (facultatif)</label><input id="oKey" type="password" autocomplete="off"><p class="soft gap">L’itinéraire suit ton véhicule, fourgon ou poids lourd, avec ou sans clé.</p></div>
 <p class="soft foot">Les photos sont lues sur le téléphone puis effacées. Les adresses et ta position partent vers l’IGN et OpenStreetMap, les points de la tournée et ta position pendant le guidage vers le moteur Valhalla de FOSSGIS, en Allemagne. Les images de la caméra restent sur le téléphone. Si tu relies ce camion à une flotte, ses données partent chiffrées vers le responsable.</p></div></section>
 <section id="flotte" hidden><div class="card" id="demoBar" hidden><p><strong>Exemple fictif.</strong> Ces camions n’existent pas.</p><button id="demoOff">Quitter l’exemple</button></div><div id="fHost"></div></section>
 <section id="prise" hidden><div class="card deep" id="pLive"></div><div id="pCodes"></div><div class="card" id="pHealth"></div><div id="pDiag"></div><div class="card" id="pScore"></div><div class="card" id="pUse"></div><div class="card" id="pWeek"></div><div class="card" id="pSend"></div><div class="card" id="pFile"></div></section></main>
@@ -255,7 +256,7 @@ function drawPrise() {
   if (!on) {
     if (Date.now() - lastDev > 1500) { dev = JSON.parse(Prise.appareils()); lastDev = Date.now(); }
     let h = `<h2>${ico('bluetooth')}Prise non connectée</h2>`;
-    if (dev.etat === 'iphone') h += '<p>L’iPhone ne laisse pas cette version lire la prise OBD. Pour le moteur en direct, il faut un téléphone Android dans le camion.</p>'; else if (dev.etat === 'absent') h += '<p>Cet appareil n’a pas de Bluetooth.</p>';
+    if (dev.etat === 'iphone') h += '<p>L’iPhone ne laisse pas cette version lire la prise OBD. Pour le moteur en direct, il faut un téléphone Android à bord.</p>'; else if (dev.etat === 'absent') h += '<p>Cet appareil n’a pas de Bluetooth.</p>';
     else if (dev.etat === 'permission') h += '<p style="margin:4px 0 14px">Android demande ton accord pour utiliser le Bluetooth.</p><button class="act" id="pAuth">Autoriser</button><button class="alt" id="pApp">Ouvrir les réglages de l’appli</button>';
     else if (dev.etat === 'coupe') h += '<p style="margin:4px 0 14px">Le Bluetooth est coupé.</p><button class="act" id="pBt">Ouvrir les réglages Bluetooth</button>';
     else h += dev.liste.length ? `<p style="margin:4px 0 0">Mets le contact, puis choisis la prise.</p><div id="dev">${dev.liste.map((d) => `<button data-mac="${esc(d.mac)}">${esc(d.nom)}</button>`).join('')}</div><button class="alt" id="pBt">Associer une autre prise</button>` : '<p style="margin:4px 0 14px">Branche la prise, mets le contact, puis associe-la au téléphone. Le code est souvent 1234 ou 0000.</p><button class="act" id="pBt">Associer la prise</button>';
@@ -282,9 +283,9 @@ function drawDiag(e, on) {
   put('pDiag', `<div class="card"><h2>${ico('scan-search')}Diagnostic moteur</h2><p class="soft">Lit tous les défauts, les mesures du moteur et les contrôles internes. Environ 10 secondes.</p><button class="act" id="pFull" ${can && !w ? '' : 'disabled'}>${w === 'complet' ? 'Lecture en cours' : w ? 'Effacement en cours' : 'Lancer le diagnostic'}</button>${can ? '' : '<p class="soft gap">Connecte la prise et mets le contact.</p>'}</div>${d ? diagHtml(d) + `<div class="card opts2"><button id="pDiagSend">Envoyer au garage</button>${no ? (allCodes(d).length ? `<p class="soft gap">${no}</p>` : '') : erase ? `<p class="gap"><strong>Effacer ${allCodes(d).length > 1 ? 'ces ' + allCodes(d).length + ' défauts' : 'ce défaut'} ?</strong> Effacer ne répare pas. Arrête-toi, coupe le moteur, laisse le contact.</p><div class="two"><button id="pEraseNo">Annuler</button><button class="danger" id="pEraseYes" ${can && !w ? '' : 'disabled'}>Effacer</button></div>` : `<button id="pEraseAsk" ${can && !w ? '' : 'disabled'}>Effacer les défauts</button>`}</div>` : ''}`);
 }
 // Résumé sur l'accueil.
-function truckCard(e) { const on = e && e.etat === 'lecture', s = score(dayOf(dayKey())), c = l100(dayOf(dayKey())); return `<button class="line" data-tab="prise">${ico('gauge')}<span class="grow"><strong>${on ? stateWord(e) : 'Mon camion'}</strong><span class="soft">${on ? [e.temp !== null ? fr(e.temp) + ' °C' : '', e.tension !== null ? fr(e.tension, 1) + ' V' : '', e.niveau !== null ? fr(e.niveau) + ' % de carburant' : ''].filter(Boolean).join(', ') : s ? `Conduite ${s.t} sur 100${c ? `, ${fr(c, 1)} L/100 km` : ''}` : 'Diagnostic, conduite, consommation'}</span></span><span class="qt ${on ? ['ok', 'ask', 'no'][worst(e)] : 'blue'}">${on ? (worst(e) ? 'À voir' : s ? s.t + '/100' : 'En direct') : 'Sur Android'}</span></button>`; }
+function truckCard(e) { const on = e && e.etat === 'lecture', s = score(dayOf(dayKey())), c = l100(dayOf(dayKey())); return `<button class="line" data-tab="prise">${ico('gauge')}<span class="grow"><strong>${on ? stateWord(e) : 'Mon ' + car()}</strong><span class="soft">${on ? [e.temp !== null ? fr(e.temp) + ' °C' : '', e.tension !== null ? fr(e.tension, 1) + ' V' : '', e.niveau !== null ? fr(e.niveau) + ' % de carburant' : ''].filter(Boolean).join(', ') : s ? `Conduite ${s.t} sur 100${c ? `, ${fr(c, 1)} L/100 km` : ''}` : 'Diagnostic, conduite, consommation'}</span></span><span class="qt ${on ? ['ok', 'ask', 'no'][worst(e)] : 'blue'}">${on ? (worst(e) ? 'À voir' : s ? s.t + '/100' : 'En direct') : 'Sur Android'}</span></button>`; }
 function report() {
-  const e = plug(), d = dayOf(dayKey()), s = score(d), c = l100(d), L = [`Bilan camion du ${new Date().toLocaleDateString('fr-FR')} à ${hhmm(nowMin())}`, [T.brand, T.model].filter(Boolean).join(' ')];
+  const e = plug(), d = dayOf(dayKey()), s = score(d), c = l100(d), L = [`Bilan ${car()} du ${new Date().toLocaleDateString('fr-FR')} à ${hhmm(nowMin())}`, [T.brand, T.model].filter(Boolean).join(' ')];
   if (e && e.mesures) { L.push('', `Diagnostic : ${stateWord(e)}`); health(e).forEach((x) => { if (x[2] !== null) L.push(`- ${x[1]} : ${fr(x[2], x[3])} ${x[4]}. ${x[6]}`); }); e.codes.forEach((k) => L.push(`- ${k} : ${codeOf(k)[0]}`)); if (!e.codes.length && e.codesLus) L.push('- Aucun code défaut'); }
   L.push('', `Distance : ${fr(d.km, 1)} km`); if (s) L.push(`Conduite : ${s.t} sur 100`); L.push(`Freinages brusques : ${d.freinages}`, `Moteur au ralenti : ${clock(d.ralenti)}`); if (c) L.push(`Consommation : ${fr(c, 1)} L/100 km, ${fr(d.litres, 1)} L`);
   return L.filter((x, i) => x || i > 1).join('\n');
@@ -662,7 +663,7 @@ async function run() {
   else if (T.home) { R.start = T.home; from = 'Position introuvable : départ calculé depuis ton dernier dépôt.'; }
   else { busy = ''; note = why === 'refus' ? 'Autorise la position pour organiser la tournée.' : why === 'coupe' ? 'La localisation du téléphone est coupée. Active-la, puis recommence.' : 'Position introuvable. Approche-toi de la porte du quai, puis recommence.'; noGps = why === 'refus'; render(); return; }
   const going = R.phase === 'go', done = R.stops.filter((s) => s.done), todo = R.stops.filter((s) => !s.done);
-  busy = 'Je calcule la tournée en camion'; render();
+  busy = 'Je calcule la tournée en ' + car(); render();
   M = await truckTimes(todo); price.t0 = leaveMin();
   // Sans aucun temps de trajet vers lui, un arrêt n’a pas d’accès camion connu : on le garde à livrer, hors du tracé.
   const shut = M ? todo.filter((s) => M[0][s.id] == null) : [], ok = todo.filter((s) => !shut.includes(s));
@@ -731,7 +732,7 @@ try { T = { ...T, ...JSON.parse(localStorage.getItem(TKEY) || '{}') }; } catch (
 const keepT = () => { if (Prise.regimeMax) Prise.regimeMax(revs().m); try { localStorage.setItem(TKEY, JSON.stringify(T)); } catch (e) {} };
 const tv = (k) => num(T[k] || '');
 // Régime à ne pas dépasser et zone verte : plus le camion est lourd, plus son moteur tourne bas.
-const revs = () => { const v = tv('f2') || 0; return v > 12000 ? { m: 1800, max: 2500, g: [900, 1500] } : v > 7500 ? { m: 2000, max: 2700, g: [1000, 1700] } : { m: 2200, max: 3000, g: [1000, 2000] }; };
+const revs = () => { const v = tv('f2') || 0; return isVan() ? { m: 2500, max: 3500, g: [1200, 2300] } : v > 12000 ? { m: 1800, max: 2500, g: [900, 1500] } : v > 7500 ? { m: 2000, max: 2700, g: [1000, 1700] } : { m: 2200, max: 3000, g: [1000, 2000] }; };
 // Charge utile = PTAC (F.2) − poids à vide (G.1) − personnes à bord, 75 kg chacune.
 const payload = () => { const v = tv('f2') - tv('g1') - 75 * (tv('people') || 0); return v > 0 ? v : NaN; };
 const TF = [['f2', 'PTAC, case F.2 (kg)'], ['g1', 'Poids à vide, case G.1 (kg)'], ['people', 'Personnes à bord'], ['serv', 'Minutes par livraison'], ['prix', 'Prix du litre de gazole (€)'], ['h', 'Hauteur (m)'], ['len', 'Longueur (m)'], ['w', 'Largeur sans rétros (m)'], ['load', 'Longueur de chargement (m)'], ['vol', 'Volume (m³)']];
@@ -749,8 +750,8 @@ function drawTruckR() {
   $('tForm').hidden = false;
   const p = payload(), models = Object.keys(FLEETS[T.brand] || {}), vers = (FLEETS[T.brand] || {})[T.model];
   const line = (k, v) => `<div><span class="soft">${k}</span><span class="n">${v}</span></div>`;
-  put('tNow', `<h2>${T.brand && T.brand !== 'Autre' ? esc([T.brand, T.model.replace(/ \(.*/, ''), T.version].filter(Boolean).join(' ')) : 'Ton camion'}</h2><div class="two gap">${line(isEst('h') ? 'Hauteur estimée' : 'Hauteur', tv('h') ? fr(tv('h'), 2) + ' m' : '?')}${line('Marchandise maxi', p ? fr(p) + ' kg' : '?')}${line(isEst('vol') ? 'Volume estimé' : 'Volume', tv('vol') ? fr(tv('vol'), 1) + ' m³' : '?')}${line(isEst('len') ? 'Longueur estimée' : 'Longueur', tv('len') ? fr(tv('len'), 2) + ' m' : '?')}</div>${p ? '' : '<p class="gap">Il manque le poids. Photographie la carte grise, choisis son image ou remplis F.2 et G.1.</p>'}${tNote ? `<p class="gap" role="status" style="font-weight:600">${esc(tNote)}</p>` : ''}<button class="act gap" id="tShot">${ico('camera')}<span>Photographier la carte grise</span></button><button id="tGal">${ico('image')}<span>Choisir dans la galerie</span></button>`);
-  put('tPick', `<label class="sel">Marque<select id="tBrand">${opt(Object.keys(FLEETS), T.brand, 'Choisir')}</select></label>${models.length ? `<label class="sel">Modèle<select id="tModel">${opt(models, T.model, 'Choisir')}</select></label>` : ''}${vers ? `<label class="sel">Longueur et toit<select id="tVersion">${opt(vers[1].map((v) => v[0]), T.version, 'Choisir')}</select></label>` : ''}${T.model && vers === null ? '<p class="soft gap">Sur ce modèle, la caisse est montée sur mesure. Ses dimensions ne sont dans aucune fiche de la marque.</p>' : ''}`);
+  put('tNow', `<h2>${T.brand && T.brand !== 'Autre' ? esc([T.brand, T.model.replace(/ \(.*/, ''), T.version].filter(Boolean).join(' ')) : 'Ton véhicule'}</h2><div class="two gap">${line(isEst('h') ? 'Hauteur estimée' : 'Hauteur', tv('h') ? fr(tv('h'), 2) + ' m' : '?')}${line('Marchandise maxi', p ? fr(p) + ' kg' : '?')}${line(isEst('vol') ? 'Volume estimé' : 'Volume', tv('vol') ? fr(tv('vol'), 1) + ' m³' : '?')}${line(isEst('len') ? 'Longueur estimée' : 'Longueur', tv('len') ? fr(tv('len'), 2) + ' m' : '?')}</div>${p ? '' : '<p class="gap">Il manque le poids. Photographie la carte grise, choisis son image ou remplis F.2 et G.1.</p>'}${tNote ? `<p class="gap" role="status" style="font-weight:600">${esc(tNote)}</p>` : ''}<button class="act gap" id="tShot">${ico('camera')}<span>Photographier la carte grise</span></button><button id="tGal">${ico('image')}<span>Choisir dans la galerie</span></button>`);
+  put('tPick', `<p class="soft">Type de véhicule</p><div class="seg2" role="group"><button data-cls="vl" aria-pressed="${isVan()}"><strong>Fourgon</strong><span>jusqu’à 3,5 t, permis B</span></button><button data-cls="pl" aria-pressed="${!isVan() && (tv('f2') > 0 || T.cls === 'pl')}"><strong>Poids lourd</strong><span>de 3,5 à 19 t</span></button></div><label class="sel">Marque<select id="tBrand">${opt(Object.keys(FLEETS), T.brand, 'Choisir')}</select></label>${models.length ? `<label class="sel">Modèle<select id="tModel">${opt(models, T.model, 'Choisir')}</select></label>` : ''}${vers ? `<label class="sel">Longueur et toit<select id="tVersion">${opt(vers[1].map((v) => v[0]), T.version, 'Choisir')}</select></label>` : ''}${T.model && vers === null ? '<p class="soft gap">Sur ce modèle, la caisse est montée sur mesure. Ses dimensions ne sont dans aucune fiche de la marque.</p>' : ''}`);
   for (const f of TF) if (document.activeElement !== $('t-' + f[0])) $('t-' + f[0]).value = T[f[0]] || '';
   for (const k of DIMS) $('t-' + k).parentElement.classList.toggle('est', isEst(k));
 }
@@ -828,23 +829,33 @@ document.addEventListener('change', (e) => {
   tNote = ''; keepT(); drawTruckR();
 });
 // Recalcule les seules valeurs estimées, sans remplir le champ que l'on est en train de vider.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-cls]'); if (!b) return; const c = b.dataset.cls, f = tv('f2');
+  if (f > 0 && (c === 'vl') !== (f <= 3500)) tNote = `Le PTAC noté est ${fr(f)} kg : c’est ${f <= 3500 ? 'un fourgon' : 'un poids lourd'}. Corrige la case F.2 si ce n’est pas le bon véhicule.`; else { T.cls = c; tNote = ''; guessBox(); }
+  keepT(); render();
+});
 const guessBox2 = (k) => { if (DIMS.includes(k) && !T[k]) return; guessBox(); };
 document.addEventListener('input', (e) => { const k = e.target.dataset.t; if (k) { T[k] = e.target.value; if (T.est) delete T.est[k]; if (k === 'f2' || DIMS.includes(k)) guessBox2(k); keepT(); drawTruckR(); } });
-// Gabarit utilisé pour tout calcul, de 3,5 à 19 t. Sans la vraie mesure, on prend un grand camion de sa catégorie ; sans PTAC, un 19 t, le plus prudent.
-const tons = () => tv('f2') / 1000 || 19;
-const size = () => { const t = tons(); return t <= 7.5 ? { h: 3.8, len: 8.5, load: 6.1, vh: 2.3 } : t <= 12 ? { h: 3.9, len: 9.5, load: 7.2, vh: 2.4 } : { h: 4, len: 12, load: 9, vh: 2.5 }; };
-const box = () => ({ h: tv('h') || size().h, w: tv('w') || 2.55, len: tv('len') || size().len, t: tons() });
+// Fourgon jusqu'à 3,5 t (permis B) ou poids lourd : le PTAC décide, sinon le choix du chauffeur.
+const isVan = () => (tv('f2') > 0 ? tv('f2') <= 3500 : T.cls === 'vl');
+const car = () => (isVan() ? 'fourgon' : 'camion');
+// Gabarit utilisé pour tout calcul, jusqu'à 19 t. Sans la vraie mesure, on prend un grand camion de sa catégorie ; sans PTAC, un 19 t, le plus prudent.
+const tons = () => tv('f2') / 1000 || (isVan() ? 3.5 : 19);
+const size = () => { const t = tons(); return isVan() ? { h: 3.5, len: 7, load: 4.2, vh: 2.2 } : t <= 7.5 ? { h: 3.8, len: 8.5, load: 6.1, vh: 2.3 } : t <= 12 ? { h: 3.9, len: 9.5, load: 7.2, vh: 2.4 } : { h: 4, len: 12, load: 9, vh: 2.5 }; };
+const box = () => ({ h: tv('h') || size().h, w: tv('w') || (isVan() ? 2.25 : 2.55), len: tv('len') || size().len, t: tons(), vl: isVan() });
 // Essieu le plus chargé, estimé : environ 70 % du poids à l'arrière, 13 t au plus.
 const axle = () => Math.max(2, Math.min(13, +(tons() * 0.7).toFixed(2)));
 let KEY_ORS = ''; try { KEY_ORS = localStorage.getItem('ors-1') || ''; } catch (e) {}
-const truckLine = () => R.res.none ? '' : `Itinéraire poids lourds pour ${fr(R.res.box.h, 2)} m de haut et ${fr(R.res.box.t, 1)} t, sans trafic. Données © OpenStreetMap.`;
-window.sansGpsCamion = () => { const s = R.stops.find((x) => !x.done); if (s) Prise.copier(s.label); note = 'Aucun GPS poids lourds trouvé sur ce téléphone. L’adresse est copiée : colle-la dans ton GPS camion.'; render(); };
+const truckLine = () => R.res.none ? '' : `Itinéraire ${R.res.box.vl ? 'fourgon' : 'poids lourds'} pour ${fr(R.res.box.h, 2)} m de haut et ${fr(R.res.box.t, 1)} t, sans trafic. Données © OpenStreetMap.`;
+window.sansGpsCamion = () => { const s = R.stops.find((x) => !x.done); if (s) Prise.copier(s.label); note = isVan() ? 'L’adresse est copiée : colle-la dans ton GPS, et vérifie la hauteur sous les ponts.' : 'Aucun GPS poids lourds trouvé sur ce téléphone. L’adresse est copiée : colle-la dans ton GPS camion.'; render(); };
 const pause = (ms) => new Promise((ok) => setTimeout(ok, ms));
 async function truckAsk(service, body) {
   const b = box(); let o;
+  // Fourgon : rues ouvertes aux voitures, mais avec sa vraie hauteur et sa vraie largeur.
+  if (isVan()) { body.costing = 'auto'; body.costing_options = { auto: { height: b.h, width: b.w, top_speed: 110 } }; } else {
   body.costing = 'truck';
   // Une rue interdite aux camions ne sert qu’en dernier recours, pour atteindre un client qui s’y trouve ; le contrôle la signale ensuite.
-  body.costing_options = { truck: { height: b.h, width: b.w, length: b.len, weight: b.t, axle_load: axle(), axle_count: 2, hgv_no_access_penalty: 7200 } };
+  body.costing_options = { truck: { height: b.h, width: b.w, length: b.len, weight: b.t, axle_load: axle(), axle_count: 2, hgv_no_access_penalty: 7200 } }; }
   for (let i = 0; i < 3; i++) { o = await ask('camion', service, JSON.stringify(body)); if (!o.erreur || /400/.test(o.erreur)) return o; await pause(1200 * (i + 1)); }
   return o;
 }
@@ -868,7 +879,7 @@ async function truckRoad(o, out, more) {
 }
 // Moteur de secours, poids lourds lui aussi, avec la clé saisie sur ce téléphone.
 async function roadOrs(pts) {
-  const b = box(), o = await ask('itineraireCamion', JSON.stringify({ coordinates: pts, options: { vehicle_type: 'hgv', profile_params: { restrictions: { height: b.h, width: b.w, length: b.len, weight: b.t } } } }), KEY_ORS), f = o.features && o.features[0];
+  const b = box(), o = await ask('itineraireCamion', JSON.stringify({ coordinates: pts, options: { vehicle_type: isVan() ? 'goods' : 'hgv', profile_params: { restrictions: { height: b.h, width: b.w, length: b.len, weight: b.t } } } }), KEY_ORS), f = o.features && o.features[0];
   return f && f.properties.summary.distance > 0 ? { km: f.properties.summary.distance / 1000, min: f.properties.summary.duration / 60, geo: f.geometry.coordinates, src: 'ors' } : null;
 }
 // Allège le tracé (Douglas-Peucker) sans s’écarter de plus de « tol » mètres.
@@ -883,11 +894,12 @@ function judge(tags) {
   const out = [], { h, w, len, t } = box(), soft = Object.keys(tags).some((k) => /:conditional$/.test(k) && /delivery|destination/.test(tags[k])) ? ', sauf livraison à vérifier' : '';
   const H = Math.min(...['maxheight', 'maxheight:physical'].map((k) => limit(tags[k])).filter((x) => x > 0));
   if (h && H < h + 0.1) out.push([H <= h ? 2 : 1, `hauteur limitée à ${fr(H, 2)} m`]);
-  const W = Math.min(...['maxweightrating:hgv', 'maxweightrating:goods', 'maxweightrating', 'maxweight'].map((k) => limit(tags[k])).filter((x) => x > 0));
+  const W = Math.min(...[...(isVan() ? [] : ['maxweightrating:hgv']), 'maxweightrating:goods', 'maxweightrating', 'maxweight'].map((k) => limit(tags[k])).filter((x) => x > 0));
   if (t && t > W) out.push([soft ? 1 : 2, `interdit au-dessus de ${fr(W, W % 1 ? 1 : 0)} t${soft}`]);
   if (w && limit(tags.maxwidth) < w + 0.1) out.push([limit(tags.maxwidth) <= w ? 2 : 1, `largeur limitée à ${fr(limit(tags.maxwidth), 2)} m`]);
   if (len && limit(tags.maxlength) < len) out.push([2, `longueur limitée à ${fr(limit(tags.maxlength), 1)} m`]);
   const ax = limit(tags.maxaxleload); if (ax < axle()) out.push([1, `${fr(ax, ax % 1 ? 1 : 0)} t par essieu au plus, à vérifier`]);
+  if (isVan()) return out; // les interdictions poids lourds ne le concernent pas
   const cw = /\bno\s*@\s*\(?[^);]*?weight\w*\s*(>=?)\s*(\d+(?:\.\d+)?)/i.exec(tags['hgv:conditional'] || ''); if (cw && (t > +cw[2] || (cw[1] === '>=' && t === +cw[2]))) out.push([soft ? 1 : 2, `interdit au-dessus de ${fr(+cw[2], +cw[2] % 1 ? 1 : 0)} t${soft}`]);
   if (tags.hgv === 'no') out.push([soft ? 1 : 2, `interdit aux poids lourds${soft}`]);
   if (/^(destination|delivery)$/.test(tags.hgv || '')) out.push([1, 'poids lourds en desserte seulement']);
@@ -961,7 +973,7 @@ const DIMS = ['h', 'len', 'w', 'load', 'vol'];
 const isEst = (k) => !!(T.est && T.est[k]);
 // Porteurs avec caisse : longueurs courantes, hauteur prise en haut de la fourchette pour ne jamais passer sous un pont trop bas.
 function usual() {
-  const t = tv('f2') / 1000; if (!(t > 0)) return null;
+  if (!(tv('f2') > 0) && !T.cls) return null; const t = tons();
   const u = t <= 3.5 ? { h: 3.5, len: 7, w: 2.25, load: 4.2, in: 2.25, span: '4 à 4,4' } : t <= 7.5 ? { h: 3.8, len: 8.3, w: 2.55, load: 6, in: 2.4, span: '4,5 à 6,2' } : t <= 13 ? { h: 3.9, len: 9.5, w: 2.55, load: 7.2, in: 2.4, span: '5,5 à 7,6' } : { h: 4, len: 11, w: 2.55, load: 8.3, in: 2.55, span: '7,3 à 9' };
   if (/FRIG|ISO|TD|TEMP/.test(T.body || '')) u.w = 2.6; return u;
 }
@@ -1009,7 +1021,8 @@ const HM = { a: '', b: '' };
 const hSum = () => { const a = num(HM.a), b = num(HM.b); return a >= 0.5 && a <= 1.6 && b >= 1.5 && b <= 3.2 ? Math.ceil((a + b + 0.15) * 20) / 20 : null; };
 function drawDim() {
   const heavy = !Array.isArray((FLEETS[T.brand] || {})[T.model]) && usual(); $('tDim').hidden = !heavy || !!busy || !!helpFor('card') || !!helpFor('plate'); if (!heavy) return;
-  put('dWhy', `<h2>${ico('ruler')}${isEst('h') || isEst('len') || isEst('w') ? 'Gabarit à confirmer' : 'Gabarit'}</h2><p class="soft">${isEst('h') || isEst('len') ? `La carte grise ne donne pas les dimensions, et la caisse n’est pas faite par ${T.brand && T.brand !== 'Autre' ? esc(T.brand) : 'la marque'}. J’ai mis les valeurs courantes d’un ${fr(Math.round(tv('f2') / 100) / 10, Math.round(tv('f2') / 100) % 10 ? 1 : 0)} t : plancher de ${heavy.span} m, hauteur prudente.` : 'Longueur et hauteur sont renseignées.'}</p>`);
+  put('dWhy', `<h2>${ico('ruler')}${isEst('h') || isEst('len') || isEst('w') ? 'Gabarit à confirmer' : 'Gabarit'}</h2><p class="soft">${isEst('h') || isEst('len') ? `La carte grise ne donne pas les dimensions, et la caisse n’est pas faite par ${T.brand && T.brand !== 'Autre' ? esc(T.brand) : 'la marque'}. J’ai mis les valeurs courantes d’un ${fr(Math.round(tons() * 10) / 10, Math.round(tons() * 10) % 10 ? 1 : 0)} t avec caisse : plancher de ${heavy.span} m, hauteur prudente.` : 'Longueur et hauteur sont renseignées.'}</p>`);
+  $('dPlate').hidden = isVan(); $('dH').textContent = isVan() ? 'Hauteur' : '2. Hauteur';
   const s = hSum(); put('hRes', s ? `<p class="gap"><strong>${fr(s, 2)} m</strong>, avec 15 cm pour le toit et la sécurité.</p><button class="act" id="hUse">Utiliser cette hauteur</button>` : '');
 }
 document.addEventListener('input', (e) => { if (e.target.id === 'hA' || e.target.id === 'hB') { HM[e.target.id === 'hA' ? 'a' : 'b'] = e.target.value; drawDim(); } });
@@ -1106,7 +1119,7 @@ async function askRoute() {
   G.loading = false; if (me !== G.req || !G.on) return;
   if (!o) { G.fail = true; drawHud(); return; }
   if (o.r !== G.r) use(o.r); G.warn = o.warn; if (R.res && o.out.length) R.res.out = o.out;
-  if ((o.warn || []).some((w) => w.lvl === 2)) say('Attention, un passage interdit à ton camion est connu sur ce trajet. Regarde les panneaux.'); drawnMap = ''; render();
+  if ((o.warn || []).some((w) => w.lvl === 2)) say('Attention, un passage interdit à ton ' + car() + ' est connu sur ce trajet. Regarde les panneaux.'); drawnMap = ''; render();
 }
 function setRoute(r, g) {
   G.r = r; G.to = g.id; G.key = ++G.req + '-' + r.km; G.req = +G.key.split('-')[0]; G.fail = false; G.off = 0; G.base = null; G.i = 0; G.said = {}; G.cum = [0];
@@ -1150,7 +1163,7 @@ window.posVive = (lat, lon, acc, spd, brg) => {
 const TURN = { 9: 'arrow-up-right', 10: 'corner-up-right', 11: 'corner-up-right', 12: 'rotate-cw', 13: 'rotate-ccw', 14: 'corner-up-left', 15: 'corner-up-left', 16: 'arrow-up-left', 18: 'arrow-up-right', 19: 'arrow-up-left', 20: 'arrow-up-right', 21: 'arrow-up-left', 23: 'arrow-up-right', 24: 'arrow-up-left', 26: 'rotate-ccw', 27: 'arrow-up-right', 4: 'flag', 5: 'flag', 6: 'flag' };
 function drawHud() {
   if (!$('hud')) return; const g = goal(), t = G.turn;
-  put('hud', !G.on || !g ? '' : G.arr ? `${ico('circle-check')}<div><strong>Arrivé</strong><span>Repars quand tu as fini : l’appli passe seule à l’arrêt suivant.</span></div>` : G.r ? `${ico(t ? TURN[t.type] || 'arrow-up' : 'flag')}<div><strong>${distText(G.dist || 0)}</strong><span>${esc(t ? t.text : g.depot ? 'Dépôt' : nameOf(g))}</span></div>` : `${ico('locate-fixed')}<div><strong>${G.fail ? 'Trajet indisponible' : G.wait ? 'Recherche du GPS' : 'Calcul du trajet camion'}</strong><span>${G.fail ? 'Pas de réponse du service. Je réessaie.' : 'Un instant'}</span></div>`);
+  put('hud', !G.on || !g ? '' : G.arr ? `${ico('circle-check')}<div><strong>Arrivé</strong><span>Repars quand tu as fini : l’appli passe seule à l’arrêt suivant.</span></div>` : G.r ? `${ico(t ? TURN[t.type] || 'arrow-up' : 'flag')}<div><strong>${distText(G.dist || 0)}</strong><span>${esc(t ? t.text : g.depot ? 'Dépôt' : nameOf(g))}</span></div>` : `${ico('locate-fixed')}<div><strong>${G.fail ? 'Trajet indisponible' : G.wait ? 'Recherche du GPS' : 'Calcul du trajet'}</strong><span>${G.fail ? 'Pas de réponse du service. Je réessaie.' : 'Un instant'}</span></div>`);
   put('hudb', G.on && G.r && g && !G.arr ? `<strong>${esc(g.depot ? 'Dépôt' : nameOf(g))}</strong><span>${distText(G.left || 0)}, arrivée ${hhmm(nowMin() + (G.leftMin || 0))}</span>` : '');
 }
 // --- Parcours du chauffeur : 1 Documents, 2 Charger, 3 Livrer. Une seule action principale à la fois.
@@ -1280,14 +1293,15 @@ const toLoad = () => R.stops.slice().reverse().find((s) => !isIn(s));
 const kmText = () => R.res.none ? '' : `, ${fr(R.res.km)} km`;
 function limits() {
   const r = R.res; if (!r) return '';
-  if (r.none) return '<div class="card warn top"><h2>Itinéraire camion non calculé</h2><p>Aucun trajet voiture à la place : l’ordre est seulement estimé. Vérifie Internet et recommence.</p><button id="fRun">Calculer en camion</button></div>';
+  if (!r.none && r.box && !!r.box.vl !== isVan()) return `<div class="card warn bad top"><h2>Véhicule changé</h2><p>Ce trajet a été calculé pour un ${r.box.vl ? 'fourgon' : 'poids lourd'}. Recalcule-le avant de partir.</p><button id="fRun">Recalculer</button></div>`;
+  if (r.none) return '<div class="card warn top"><h2>Itinéraire non calculé</h2><p>L’ordre est seulement estimé. Vérifie Internet et recommence.</p><button id="fRun">Calculer en camion</button></div>';
   const w = r.warn, no = (w || []).filter((x) => x.lvl === 2).length, shut = (r.shut || []).map(stopBy).filter((s) => s && !s.done);
   let h = '';
-  if (shut.length) h += `<div class="card warn top"><h2>Pas d’accès camion connu</h2>${shut.map((s) => `<p><strong>${esc(nameOf(s))}</strong></p>`).join('')}<p>Appelle le client avant d’y aller.</p></div>`;
-  if (!w) h += '<div class="card warn top"><h2>Second contrôle non fait</h2><p>L’itinéraire est bien poids lourds, mais les ponts et les limites n’ont pas été revérifiés.</p></div>';
-  else if (w.length) h += `<div class="card warn top${no ? ' bad' : ''}"><h2>${no ? `${pl(no, 'passage')} interdit${no > 1 ? 's' : ''} à ton camion` : 'Passages à vérifier'}</h2><ul class="list">${w.map((x) => `<li><strong>${esc(x.name)}</strong> : ${esc(x.text)}</li>`).join('')}</ul></div>`;
+  if (shut.length) h += `<div class="card warn top"><h2>Pas d’accès connu en ${car()}</h2>${shut.map((s) => `<p><strong>${esc(nameOf(s))}</strong></p>`).join('')}<p>Appelle le client avant d’y aller.</p></div>`;
+  if (!w) h += '<div class="card warn top"><h2>Second contrôle non fait</h2><p>L’itinéraire tient compte de ton gabarit, mais les ponts et les limites n’ont pas été revérifiés.</p></div>';
+  else if (w.length) h += `<div class="card warn top${no ? ' bad' : ''}"><h2>${no ? `${pl(no, 'passage')} interdit${no > 1 ? 's' : ''} à ton ${car()}` : 'Passages à vérifier'}</h2><ul class="list">${w.map((x) => `<li><strong>${esc(x.name)}</strong> : ${esc(x.text)}</li>`).join('')}</ul></div>`;
   if (!tv('h') || isEst('h')) h += `<div class="card warn"><h2>Hauteur estimée : ${fr(box().h, 2)} m</h2><p>Elle est prudente, mais ce n’est pas une mesure. Mesure la vraie avant de passer sous un pont.</p><button data-go="vehicule">Mesurer la hauteur</button></div>`;
-  return h || '<p class="soft foot">Itinéraire poids lourds, aucun passage interdit connu. Les panneaux passent avant l’appli.</p>';
+  return h || `<p class="soft foot">Itinéraire ${isVan() ? 'fourgon' : 'poids lourds'}, aucun passage interdit connu. Les panneaux passent avant l’appli.</p>`;
 }
 function lateCard() { const ban = banCard(), l = R.stops.filter((s) => !s.done && s.late > 0); return ban + (l.length ? `<div class="card warn top"><h2>${l.length > 1 ? `${l.length} retards prévus` : 'Un retard prévu'}</h2>${l.map((s) => `<p><strong>${esc(nameOf(s))}</strong> : arrivée ${hhmm(s.eta)}, à livrer avant ${hhmm(s.win[1])}</p>`).join('')}</div>` : ''); }
 const winText = (w) => (w[0] && w[1] < 1440 ? `${hhmm(w[0])} à ${hhmm(w[1])}` : w[0] ? `après ${hhmm(w[0])}` : `avant ${hhmm(w[1])}`);
@@ -1322,10 +1336,10 @@ function docs() {
   if (typing) return { h: searchBox(), bar: btn('fType', 'Fermer') };
   if (!n) return { h: `<div class="empty">${ART}<h1>Photographie tes documents</h1><p>Bordereau ou bons de livraison, un par un.</p></div>${setup()}`, bar: btn('fShot', 'Prendre une photo', 'main') + btn('fPick', 'Galerie') + btn('fType', 'Taper') };
   h = `<div class="head"><div class="row"><h1>${pl(n, 'arrêt')}</h1><button id="fZero" class="mini ${sure === 'all' ? 'danger' : 'white'}">${ico('trash-2')}${sure === 'all' ? 'Confirmer ?' : 'Tout effacer'}</button></div><p>${sumText()}</p></div>${soft}${checkCards()}<div class="card flat">${R.stops.map((s) => `<div class="item ${fresh.includes(s.id) ? 'new' : ''}"><button class="line" data-edit="${s.id}" aria-expanded="${edit === s.id}"><span><strong>${esc(nameOf(s))}</strong>${s.name ? `<span class="soft">${esc(s.label)}</span>` : ''}${s.win || s.pal || s.frag ? `<span class="soft tag">${ico('clock-3')}${esc([s.win ? winText(s.win) : '', s.pal ? pl(s.pal, 'palette') : '', s.frag ? 'fragile' : ''].filter(Boolean).join(', '))}</span>` : ''}</span><span class="qt ${s.n ? '' : 'ask'}">${s.n ? pl(s.n, 'colis') : 'Colis ?'}</span></button>${edit === s.id ? `<div class="edit"><div class="two">${field(s, 'n', 'Colis')}${field(s, 'k', 'Kilos')}</div><div class="three">${field(s, 'p', 'Palettes')}${timeField(s, 'a', 'Après')}${timeField(s, 'b', 'Avant')}</div><div class="two"><button data-prio="${s.id}" aria-pressed="${!!s.prio}">${s.prio ? 'En premier : oui' : 'Livrer en premier'}</button><button data-del="${s.id}">Retirer</button></div></div>` : ''}</div>`).join('')}</div><button id="fType" class="link">${ico('keyboard')}<span>Taper une adresse</span></button><label class="card field"><span>${ico('clock-3')}Départ prévu</span><input type="time" id="fLeave" value="${clockIn(R.leave)}"></label>${docList()}${setup()}`;
-  return { h, bar: btn('fRun', 'Organiser mon camion', 'main') + btn('fShot', 'Photo suivante') };
+  return { h, bar: btn('fRun', 'Organiser mon ' + car(), 'main') + btn('fShot', 'Photo suivante') };
 }
 const sumText = () => { const c = R.stops.reduce((t, s) => t + (s.n || 0), 0), k = R.stops.reduce((t, s) => t + (s.kg || 0), 0), m = R.stops.filter((s) => !s.n).length; return [c ? pl(c, 'colis') : '', k ? fr(k) + ' kg' : ''].filter(Boolean).join(', ') + (m ? `${c || k ? '. ' : ''}Touche un arrêt pour compléter ses colis.` : ''); };
-const setup = () => (payload() > 0 && tv('h') && !isEst('h')) || T.later === today() ? '' : '<div class="card"><h2>' + ico('truck') + 'Ton camion, une seule fois</h2><p>Poids et hauteur servent à éviter la surcharge et les ponts bas.</p><div class="two"><button data-go="vehicule" class="dark">Remplir</button><button id="fLater">Plus tard</button></div></div>';
+const setup = () => (payload() > 0 && tv('h') && !isEst('h')) || T.later === today() ? '' : '<div class="card"><h2>' + ico('truck') + 'Ton véhicule, une seule fois</h2><p>Fourgon ou poids lourd : le poids et la hauteur servent à éviter la surcharge et les ponts bas.</p><div class="two"><button data-go="vehicule" class="dark">Remplir</button><button id="fLater">Plus tard</button></div></div>';
 const searchBox = () => '<form class="card" id="sForm"><label for="sText"><h2>Adresse ou entreprise</h2></label><input id="sText" class="text" autocomplete="off" enterkeyhint="search" placeholder="Rue ou nom, et ville"><button type="submit" class="dark wide">Chercher</button><div id="sOut" aria-live="polite"></div></form>';
 
 function checkCards() {
@@ -1352,7 +1366,7 @@ function livrer() {
   if (!s) return { h: G.on ? `${guide}${chart}` : `<div class="empty"><span class="seal">${ico('circle-check')}</span><h1>Tournée terminée</h1><p>${pl(n, 'arrêt')} fait${n > 1 ? 's' : ''}. Les preuves de livraison restent dans le logiciel de l’entreprise.</p></div>${more}`, bar: G.on ? btn('gStop', 'Arrêter le guidage') + back : btn('fNew', 'Terminer la journée', 'main') + (R.back ? btn('gGo', 'Guider vers le dépôt') : '') + back };
   if (R.phase !== 'go') { const wait = toLoad(); return { h: `${lateCard()}${limits()}${chart}${more}`, bar: wait ? tabBtn('colis', 'Continuer le chargement') + btn('fGo', 'Partir') : btn('fGo', 'Partir', 'main') }; }
   const z = zoneOf(s), lim = limits(), bad = lim.includes('warn top') ? lim : '';
-  const card = `<div class="card now still"><p class="soft">Arrêt ${k + 1} sur ${n}${s.eta != null ? `, vers ${hhmm(s.eta)}` : ''}</p>${bar100(k, n)}<h1>${esc(nameOf(s))}</h1><p>${esc(s.label)}</p><p class="many">${what(s) || 'Tous ses colis'}${s.pal ? `, ${pl(s.pal, 'palette')}` : ''}</p>${s.win || s.note ? `<p class="tip">${ico('clock-3')}${esc([s.win ? winText(s.win) : '', s.note && !windowOf(s.note) && !palOf(s.note) ? s.note : ''].filter(Boolean).join('. '))}</p>` : ''}<p class="soft">Dans le camion : zone ${z}, ${PLACE[z].toLowerCase()}</p></div>`;
+  const card = `<div class="card now still"><p class="soft">Arrêt ${k + 1} sur ${n}${s.eta != null ? `, vers ${hhmm(s.eta)}` : ''}</p>${bar100(k, n)}<h1>${esc(nameOf(s))}</h1><p>${esc(s.label)}</p><p class="many">${what(s) || 'Tous ses colis'}${s.pal ? `, ${pl(s.pal, 'palette')}` : ''}</p>${s.win || s.note ? `<p class="tip">${ico('clock-3')}${esc([s.win ? winText(s.win) : '', s.note && !windowOf(s.note) && !palOf(s.note) ? s.note : ''].filter(Boolean).join('. '))}</p>` : ''}<p class="soft">Dans le ${car()} : zone ${z}, ${PLACE[z].toLowerCase()}</p></div>`;
   return { h: `${guide}${G.on ? '' : `<div class="still">${lateCard()}${bad}</div>`}${chart}${card}${bad || G.on ? '' : `<div class="still">${lim}</div>`}${more}`, bar: G.on ? btn('fNext', 'Suivant') + btn('gMute', T.mute ? 'Voix coupée' : 'Voix') + btn('gStop', 'Arrêter') + back : btn('gGo', 'Démarrer le guidage', 'main') + btn('fNext', 'Arrêt suivant') + btn('fNav', 'Autre GPS') + back };
 }
 // Accueil : l'état de la journée, avec les seules données déjà connues de l'appli.
@@ -1360,30 +1374,30 @@ function home() {
   const n = R.stops.length, ok = R.stops.filter(isIn).length, out = R.stops.filter((x) => x.done !== 'miss').length, k = R.stops.filter((x) => x.done === 'ok' || x.done === 'no').length, c = R.stops.reduce((t, s) => t + (s.n || 0), 0), w = R.stops.reduce((t, s) => t + (s.kg || 0), 0), s = cur(), go = R.phase === 'go' && R.res;
   let t, p, q = '', bar;
   if (!n) { t = 'Prépare ta tournée'; p = 'Photographie ton bordereau ou tes bons de livraison.'; bar = btn('fShot', 'Prendre une photo', 'main') + btn('fPick', 'Galerie') + btn('fType', 'Taper'); }
-  else if (cand.length) { t = `${pl(cand.length, 'adresse')} à vérifier`; p = 'Choisis la bonne adresse avant d’organiser le camion.'; bar = tabBtn('colis', 'Vérifier', 'main', 'map-pin'); }
-  else if (!R.res || R.phase === 'docs') { t = `${pl(n, 'arrêt')} à organiser`; p = 'Ajoute un document ou lance l’organisation.'; bar = btn('fRun', 'Organiser mon camion', 'main') + btn('fShot', 'Photo suivante'); }
+  else if (cand.length) { t = `${pl(cand.length, 'adresse')} à vérifier`; p = 'Choisis la bonne adresse avant d’organiser le chargement.'; bar = tabBtn('colis', 'Vérifier', 'main', 'map-pin'); }
+  else if (!R.res || R.phase === 'docs') { t = `${pl(n, 'arrêt')} à organiser`; p = 'Ajoute un document ou lance l’organisation.'; bar = btn('fRun', 'Organiser mon ' + car(), 'main') + btn('fShot', 'Photo suivante'); }
   else if (!go) { t = ok < n ? 'Chargement en cours' : 'Chargement terminé'; p = `${ok} sur ${pl(n, 'arrêt')} chargé${n > 1 ? 's' : ''}`; q = bar100(ok, n); bar = tabBtn('colis', ok < n ? 'Continuer le chargement' : 'Vérifier et partir'); }
   else if (s) { t = nameOf(s); p = `Prochain arrêt, ${k + 1} sur ${out}${s.eta != null ? `, vers ${hhmm(s.eta)}` : ''}`; q = bar100(k, out); bar = tabBtn('tournee', 'Reprendre la tournée', 'main', 'navigation'); }
   else { t = 'Tournée terminée'; p = pl(out, 'arrêt'); q = bar100(1, 1); bar = tabBtn('tournee', 'Voir le bilan', 'main', 'circle-check'); }
   const stat = (i, a, b) => `<div class="tile">${ico(i)}<strong>${a}</strong><span class="soft">${b}</span></div>`;
   const step = (i, pic, name, st, kind, off) => `<button class="line" data-step="${i}" ${off ? 'disabled' : ''}>${ico(pic)}<span class="grow"><strong>${name}</strong></span>${badge(st, kind)}</button>`;
   return { h: `<div class="hero"><div class="brand">${LOGO}<span>Modern Delivery</span></div>${WAVE}<h1>${esc(t)}</h1><p>${esc(p)}</p>${q}</div>
-<div class="tiles">${stat('map-pin', n, n > 1 ? 'Arrêts' : 'Arrêt')}${stat('package', c, 'Colis')}${stat('weight', fr(w) + ' <small>kg</small>', payload() > 0 ? `sur ${fr(payload())} kg` : 'Poids')}${stat('route', R.res && !R.res.none ? fr(R.res.km) + ' <small>km</small>' : '–', 'Trajet camion')}</div>
+<div class="tiles">${stat('map-pin', n, n > 1 ? 'Arrêts' : 'Arrêt')}${stat('package', c, 'Colis')}${stat('weight', fr(w) + ' <small>kg</small>', payload() > 0 ? `sur ${fr(payload())} kg` : 'Poids')}${stat('route', R.res && !R.res.none ? fr(R.res.km) + ' <small>km</small>' : '–', 'Trajet')}</div>
 <div class="card flat" id="hTruck"></div>
 <div class="card flat">${step(0, 'file-text', 'Documents', n ? pl(n, 'arrêt') : 'À faire', n ? 'ok' : '')}${step(1, 'package', 'Chargement', R.res ? `${ok} sur ${n}` : 'À venir', R.res && ok === n ? 'ok' : R.res ? 'blue' : '', !R.res)}${step(2, 'navigation', 'Livraison', go ? `${k} sur ${out}` : 'À venir', go && !s ? 'ok' : go ? 'blue' : '', !R.res)}</div>${lateCard()}${setup()}`, bar };
 }
-const noTour = () => ({ h: `<div class="empty">${ART2}<h1>Pas encore d’itinéraire</h1><p>${R.stops.length ? 'Organise ton camion pour calculer le trajet poids lourds.' : 'Ajoute d’abord tes documents.'}</p></div>`, bar: R.stops.length && !cand.length ? btn('fRun', 'Organiser mon camion', 'main') : tabBtn('colis', 'Voir les colis') });
+const noTour = () => ({ h: `<div class="empty">${ART2}<h1>Pas encore d’itinéraire</h1><p>${R.stops.length ? `Organise ton ${car()} pour calculer le trajet.` : 'Ajoute d’abord tes documents.'}</p></div>`, bar: R.stops.length && !cand.length ? btn('fRun', 'Organiser mon ' + car(), 'main') : tabBtn('colis', 'Voir les colis') });
 let shown = '';
 function render() {
   if (!R.res && R.phase !== 'docs') R.phase = 'docs';
   if (boss() && S.view !== 'vehicule') S.view = 'flotte'; else if (!boss() && S.view === 'flotte') S.view = 'home';
   const v = S.view, flow = v === 'home' || v === 'colis' || v === 'tournee', sub = R.phase === 'docs' || !R.res ? 'docs' : S.sub || 'load';
   $('flow').hidden = !flow; $('vehicule').hidden = v !== 'vehicule'; $('prise').hidden = v !== 'prise'; $('flotte').hidden = v !== 'flotte'; $('demoBar').hidden = !demo; $('back').hidden = true; $('top').hidden = v === 'home' && !busy; $('nav').hidden = $('dock').hidden = false;
-  $('ttl').textContent = { home: 'Modern Delivery', colis: 'Colis', tournee: 'Tournée', vehicule: 'Profil', prise: 'Mon camion', flotte: 'Ma flotte' }[v];
+  $('ttl').textContent = { home: 'Modern Delivery', colis: 'Colis', tournee: 'Tournée', vehicule: 'Profil', prise: 'Mon ' + car(), flotte: 'Ma flotte' }[v];
   $('steps').hidden = v !== 'colis';
   put('steps', ['Documents', 'Chargement'].map((t, i) => `<button data-step="${i}" ${(sub === 'load') === (i === 1) ? 'aria-current="step"' : ''} ${busy || (i && !R.res) ? 'disabled' : ''}>${t}</button>`).join(''));
   const tab = v;
-  $('nav').classList.toggle('duo', boss()); put('nav', (boss() ? [['flotte', 'users', 'Flotte'], ['vehicule', 'user-round', 'Profil']] : [['home', 'house', 'Accueil'], ['tournee', 'map', 'Tournée'], ['colis', 'package', 'Colis'], ['prise', 'truck', 'Camion'], ['vehicule', 'user-round', 'Profil']]).map(([k, p, t]) => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''} ${busy ? 'disabled' : ''}>${ico(p)}<span>${t}</span></button>`).join(''));
+  $('nav').classList.toggle('duo', boss()); put('nav', (boss() ? [['flotte', 'users', 'Flotte'], ['vehicule', 'user-round', 'Profil']] : [['home', 'house', 'Accueil'], ['tournee', 'map', 'Tournée'], ['colis', 'package', 'Colis'], ['prise', 'truck', isVan() ? 'Fourgon' : 'Camion'], ['vehicule', 'user-round', 'Profil']]).map(([k, p, t]) => `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''} ${busy ? 'disabled' : ''}>${ico(p)}<span>${t}</span></button>`).join(''));
   // Apparition douce, seulement quand on change d'écran.
   const now = v + sub + (busy ? 'b' : ''); if (now !== shown) { shown = now; const m = document.querySelector('main'); m.classList.remove('enter'); void m.offsetWidth; m.classList.add('enter'); }
   drawTruckR();
