@@ -803,7 +803,7 @@ function plan() {
   const B = bay(), list = R.stops.filter((q) => !q.miss).reverse(), box = new Map(), sig = [B.L, B.W, B.H, ...list.map((s) => `${s.id}:${s.pal || 0}:${area(s, B).toFixed(3)}`)].join('|');
   if (!R.lay || R.lay.sig !== sig) {
     // Un lot déjà posé garde sa vraie place, même si l'ordre change ensuite.
-    const at = {}; let x = 0; list.forEach((s) => { if (s.pos) { at[s.id] = s.pos[2] || [[s.pos[0], s.pos[1], 0, B.W, 0]]; at[s.id].forEach((r) => { x = Math.max(x, r[1]); }); } });
+    const at = {}; let x = 0; list.forEach((s) => { if (s.pos && !s.pos[2]) s.pos = null; if (s.pos) { at[s.id] = s.pos[2]; at[s.id].forEach((r) => { x = Math.max(x, r[1]); }); } });
     // La dernière rangée entamée se complète avant d'en ouvrir une autre.
     const end = Object.values(at).flat().filter((r) => Math.abs(r[1] - x) < 0.001), free = end.length ? { a: end[0][0], d: x - end[0][0], y: Math.max(...end.map((r) => r[3])), pal: end.some((r) => r[4]) } : null;
     const q = arrange(list.filter((s) => !s.pos), B, x, free); q.out.forEach((r, s) => { at[s.id] = r; }); R.lay = { sig, at };
@@ -1465,7 +1465,7 @@ async function readLabel() {
 }
 // La place réelle ne bouge plus une fois le colis posé, même si l’ordre est recalculé.
 const zoneOf = (s) => s.z || zonesOf()[R.stops.indexOf(s)];
-const freeze = (s) => { if (s.pos) return; const q = plan().box.get(s); s.z = zoneOf(s); if (q) s.pos = [q.a, q.b, q.r]; };
+const freeze = (s) => { if (s.pos && s.pos[2]) return; const q = plan().box.get(s); s.z = zoneOf(s); if (q) s.pos = [q.a, q.b, q.r]; };
 const cur = () => R.stops.find((s) => !s.done);
 // On charge à l’envers : le dernier livré d’abord.
 const toLoad = () => R.stops.slice().reverse().find((s) => !isIn(s));
