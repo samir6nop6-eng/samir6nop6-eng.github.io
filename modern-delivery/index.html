@@ -126,6 +126,8 @@ window.WEB = true;
     effacerPhoto: drop,
     camera() { setTimeout(() => window.cameraPrete(!!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)), 0); },
     localiser() {
+      // Lien de démonstration (#essai) : départ fictif à Villeurbanne, sans GPS.
+      if (location.hash === '#essai') { setTimeout(() => window.positionLue([45.7665, 4.88, 8]), 300); return; }
       if (!navigator.geolocation) return window.positionLue(null, 'coupe');
       // Le délai du navigateur ne court pas tant que la demande d'accord reste sans réponse : on garde le nôtre.
       let fini = false; const rendre = (p, w) => { if (!fini) { fini = true; clearTimeout(k); window.positionLue(p, w); } }, k = setTimeout(() => rendre(null, 'introuvable'), 25000);
