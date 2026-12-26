@@ -144,7 +144,17 @@ window.WEB = true;
     adresse(id, q, a, b) { go('ign', 260, id, 'https://data.geopf.fr/geocodage/search?limit=5&q=' + encodeURIComponent(q) + near(a, b)); },
     lieux(id, q, a, b) { go('osm', 1000, id, 'https://photon.komoot.io/api/?limit=5&lang=fr&q=' + encodeURIComponent(q) + near(a, b)); },
     camion(id, service, corps) { const u = 'https://valhalla1.openstreetmap.de/' + service, g = u + '?json=' + encodeURIComponent(corps); if (g.length < 7000) go('route', 1000, id, g); else go('route', 1000, id, u, post(corps, 'application/json')); },
-    limites(id, q) { go('limites', 1000, id, 'https://overpass-api.de/api/interpreter', post('data=' + encodeURIComponent(q), 'application/x-www-form-urlencoded')); },
+    // Contrôle des ponts : serveur principal, puis serveur de secours, puis un dernier essai.
+    async limites(id, q) {
+      const U = ['https://overpass-api.de', 'https://overpass.private.coffee']; let r = '{"erreur":"reseau"}';
+      for (const [i, u] of [...U, U[1]].entries()) {
+        if (i === 2) await wait(10000);
+        const c = new AbortController(), k = setTimeout(() => c.abort(), 20000);
+        try { const x = await fetch(u + '/api/interpreter', { ...post('data=' + encodeURIComponent(q), 'application/x-www-form-urlencoded'), signal: c.signal, credentials: 'omit' }), t = x.ok ? await x.text() : ''; const o = JSON.parse(t); if (Array.isArray(o.elements) && !o.remark) { clearTimeout(k); return rep(id, t); } } catch (e) { /* serveur suivant */ }
+        clearTimeout(k);
+      }
+      rep(id, r);
+    },
     itineraireCamion(id, corps, cle) { go('ors', 1000, id, 'https://api.openrouteservice.org/v2/directions/driving-hgv/geojson', post(corps, 'application/json', cle)); },
     naviguer() { window.sansGpsCamion(); },
     async envoyerBilan(t) { try { if (navigator.share) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); window.dire('Texte copié.'); } } catch (e) { /* annulé */ } },
