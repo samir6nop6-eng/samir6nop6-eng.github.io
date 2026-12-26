@@ -1598,8 +1598,8 @@ function home() {
   const stat = (i, a, b) => `<div class="tile">${ico(i)}<strong>${a}</strong><span class="soft">${b}</span></div>`;
   const step = (i, pic, name, st, kind, off) => `<button class="line" data-step="${i}" ${off ? 'disabled' : ''}>${ico(pic)}<span class="grow"><strong>${name}</strong></span>${badge(st, kind)}</button>`;
   return { h: `<div class="hero"><div class="brand">${LOGO}<span>Modern Delivery</span></div>${WAVE}<h1>${esc(t)}</h1><p>${esc(p)}</p>${q}</div>
-<div class="tiles">${stat('map-pin', n, n > 1 ? 'Arrêts' : 'Arrêt')}${stat('package', c, 'Colis')}${stat('weight', fr(w) + ' <small>kg</small>', payload() > 0 ? `sur ${fr(payload())} kg` : 'Poids')}${stat('route', R.res && !R.res.none ? fr(R.res.km) + ' <small>km</small>' : '–', 'Trajet')}</div>
-${rdvHome()}<div class="card flat" id="hTruck"></div>
+${rdvHome()}<div class="tiles">${stat('map-pin', n, n > 1 ? 'Arrêts' : 'Arrêt')}${stat('package', c, 'Colis')}${stat('weight', fr(w) + ' <small>kg</small>', payload() > 0 ? `sur ${fr(payload())} kg` : 'Poids')}${stat('route', R.res && !R.res.none ? fr(R.res.km) + ' <small>km</small>' : '–', 'Trajet')}</div>
+<div class="card flat" id="hTruck"></div>
 <div class="card flat">${step(0, 'file-text', 'Documents', n ? pl(n, 'arrêt') : 'À faire', n ? 'ok' : '')}${step(1, 'package', 'Chargement', R.res ? `${ok} sur ${n}` : 'À venir', R.res && ok === n ? 'ok' : R.res ? 'blue' : '', !R.res)}${step(2, 'navigation', 'Livraison', go ? `${k} sur ${out}` : 'À venir', go && !s ? 'ok' : go ? 'blue' : '', !R.res)}</div>${lateCard()}${setup()}${bossHome()}`, bar };
 }
 const noTour = () => ({ h: `<div class="empty">${ART2}<h1>Pas encore d’itinéraire</h1><p>${R.stops.length ? `Organise ton ${car()} pour calculer le trajet.` : 'Ajoute d’abord tes documents.'}</p></div>`, bar: R.stops.length && !cand.length ? btn('fRun', 'Organiser mon ' + car(), 'main') : tabBtn('colis', 'Voir les colis') });
