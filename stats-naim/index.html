@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#c9142a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stats Naïm"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png"><link rel="manifest" href="manifest.webmanifest">
+<title>Stats de Naïm</title>
+<style>
+@font-face{font-family:Anton;font-weight:400;font-display:swap;src:url(fonts/Anton-Regular.woff2) format('woff2')}@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/Barlow-Regular.woff2) format('woff2')}@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/Barlow-SemiBold.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(fonts/BarlowCondensed-SemiBold.woff2) format('woff2')}
+:root{--c0:#fff;--c1:#1b0d0f;--c2:#6d5558;--c3:#e7d9da;--c4:#fbf1f1;--c5:#b81025;--c6:#1b0d0f;--c7:#a58d90;--c8:#e9b800}@media(prefers-color-scheme:dark){:root{--c0:#160a0c;--c1:#fbf3f3;--c2:#c3a9ac;--c3:#43282c;--c4:#261417;--c5:#ff8590;--c6:#ffe000;--c7:#7d5c61;--c8:#ffe000}}
+:root{color-scheme:light dark;--bg:var(--c0);--ink:var(--c1);--mut:var(--c2);--line:var(--c3);--soft:var(--c4);--red:#c9142a;--redt:var(--c5);--yel:#ffe000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.n{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.08;margin:0}
+h2{font-size:28px}p{margin:0}
+.w{max-width:960px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--red);color:#fff;overflow:hidden}
+header .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px;align-items:end}
+.id{padding-block:24px;display:grid;gap:14px;align-self:center}
+h1{font-size:clamp(44px,11vw,84px)}
+.who{display:grid;gap:4px;justify-items:start}.who button{background:none;padding:4px 0;text-decoration:underline;text-align:left}.who p{font:600 19px/1.2 "Barlow Condensed",sans-serif}
+dl{margin:0;display:grid;gap:8px}dl div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+dt{order:2;font-size:15px}dd{margin:0;font:400 30px/1 Anton,sans-serif}
+#shirt{width:100%;max-width:420px;display:block;justify-self:end;margin-bottom:-8%}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:8px;padding:8px 16px;cursor:pointer;background:var(--soft);font-weight:600}
+button:disabled{opacity:.55}
+:focus-visible{outline:3px solid var(--c6);outline-offset:2px}
+header :focus-visible{outline-color:#fff}
+.go{background:var(--yel);color:#1b0d0f}
+select,input,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--c7);border-radius:8px;background:var(--bg);font-size:16px}
+header select{background:#8f0a1b;border-color:#ffffff80;color:#fff;font-weight:600}
+main{padding-block:24px 56px;display:grid;gap:36px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#info{background:var(--soft);padding:12px 14px;border-radius:8px;font-size:15px}
+#info button{background:none;padding:4px 0;margin-right:16px;text-decoration:underline;color:var(--redt)}
+ul{list-style:none;margin:12px 0 0;padding:0}
+#list li{border-top:1px solid var(--line)}
+#list button{width:100%;background:none;border-radius:0;text-align:left;font-weight:400;padding:14px 0;display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:12px;align-items:center}
+#list .n{font-size:26px}.s{color:var(--mut);font-size:14px;display:block}.t{font-weight:600;overflow-wrap:anywhere}
+.g{text-align:right;font-weight:600}.g b{color:var(--redt)}
+#months{display:flex;align-items:flex-end;gap:8px;height:170px;margin-top:14px}
+#months div{flex:1;max-width:76px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:14px}
+#months i{display:block;background:var(--red)}#months i.p{background:var(--c8)}
+.det{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:18px 16px;margin-top:14px}.det .n{font-size:34px;display:block}
+#clips li{padding:10px 0;border-top:1px solid var(--line);white-space:pre-line;overflow-wrap:anywhere}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(560px,100%);max-width:100%;max-height:94dvh;margin:auto auto 0;border-radius:16px 16px 0 0}
+@media(min-width:640px){dialog{margin:auto;border-radius:16px}}
+dialog::backdrop{background:#0009}
+form{padding:20px 16px;display:grid;gap:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label,.lab{display:grid;gap:4px;font-weight:600;font-size:15px}label input,label select,label textarea{font-weight:400}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px}.st input{text-align:center;padding:4px;font:400 22px Anton,sans-serif}.st button{padding:0;font-size:22px}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline}
+details .two{margin-top:8px}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;font-weight:600;font-size:15px;margin-bottom:4px}.ck{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid var(--c7);border-radius:8px;font-weight:400;font-size:16px}.ck input{width:22px;min-height:22px;height:22px;margin:0;accent-color:var(--red);flex:none}
+.foot{position:sticky;bottom:0;background:var(--bg);padding-block:10px;display:flex;gap:10px}.foot .go{flex:1}.foot{flex-wrap:wrap}#err{flex:0 0 100%}#rerr,#perr{flex:0 0 100%;color:var(--redt)}
+#err{color:var(--redt);font-weight:600}
+#vw .top{background:var(--red);color:#fff;padding:22px 16px;text-align:center;display:grid;gap:12px}
+#vw .sc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+#vw h2{font-size:19px;line-height:1.2;overflow-wrap:anywhere}#vw .big{font-size:54px;white-space:nowrap}
+#vw .in{padding:20px 16px 0;display:grid;gap:22px}#vw h3{margin:0;font-size:17px}#vw .det{margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+#vw .cl{white-space:pre-line;overflow-wrap:anywhere;margin-top:4px}#vw .foot{padding:12px 16px;margin-top:12px}
+#cv{width:100%;border-collapse:collapse;margin-top:12px}#cv th,#cv td{padding:9px 0 9px 12px;border-top:1px solid var(--line);text-align:right}#cv tr>:first-child{text-align:left;padding-left:0;font-weight:400}#cv thead th{border:0;font-weight:600;vertical-align:bottom}#cv td{font:400 22px/1.2 Anton,sans-serif}
+.ck:has(:checked){border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);font-weight:600}.warn{background:var(--soft);padding:12px 14px;border-radius:8px;margin-top:14px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:460px;margin:auto;background:#1b0d0f;color:#fff;border:1px solid #ffffff50;border-radius:10px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;z-index:9}
+#toast button{background:none;color:var(--yel)}[hidden]{display:none!important}
+header{padding-top:env(safe-area-inset-top)}main{padding-bottom:calc(56px + env(safe-area-inset-bottom))}.foot{padding-bottom:calc(10px + env(safe-area-inset-bottom))}#vw .foot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}#toast{bottom:calc(16px + env(safe-area-inset-bottom))}button{touch-action:manipulation}#inst{background:var(--yel);color:#1b0d0f;padding:14px 16px;border-radius:8px}#inst ol{margin:6px 0 0;padding-left:20px}
+</style></head><body>
+<header><div class="w"><div class="id"><div><h1>Naïm</h1></div><div class="who"><p>Attaquant, FC Lyon</p><p id="who" hidden></p><button id="pb" disabled>Compléter son profil</button></div>
+<select id="season" aria-label="Saison"></select><select id="team" aria-label="Équipe"><option value="">U17 et U16<option>U17 National<option>U16</select><dl id="tot"></dl></div>
+<svg id="shirt" viewBox="0 0 400 400" role="img" aria-label="Maillot de Naïm, le numéro est son nombre de buts">
+<path d="M122 28 38 74 2 178 70 204 88 160 84 400H316L312 160 330 204 398 178 362 74 278 28Q200 66 122 28Z" fill="#e8283f"/>
+<path d="M316 400 312 160 330 204 398 178 362 74 278 28Q262 36 246 41 286 190 262 400Z" fill="#b00f24"/>
+<path d="M2 178 70 204 75 190 7 164ZM398 178 330 204 325 190 393 164Z" fill="#fff"/>
+<path d="M122 28Q200 66 278 28L266 22Q200 48 134 22Z" fill="#fff"/>
+<path d="M88 160Q104 130 100 92M312 160Q296 130 300 92" fill="none" stroke="#8f0a1b" stroke-width="3"/>
+<text x="200" y="118" text-anchor="middle" fill="#fff" font-family="Anton,Impact,sans-serif" font-size="42" letter-spacing="3">NAÏM</text>
+<text id="num" x="200" y="300" text-anchor="middle" fill="#fff" font-family="Anton,Impact,sans-serif" font-size="190">0</text>
+<text id="numl" x="200" y="345" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="600" font-size="32">but</text></svg></div></header>
+<main class="w">
+<div id="inst" hidden><b>Installe l’appli avant d’ajouter un match</b><ol><li>Touche le bouton Partager de Safari.</li><li>Choisis «&nbsp;Sur l’écran d’accueil&nbsp;», puis «&nbsp;Ajouter&nbsp;».</li><li>Ouvre toujours l’appli avec son icône.</li></ol><p class="s" style="color:inherit;margin-top:6px">Un match ajouté ici, dans Safari, ne se retrouve pas dans l’appli installée.</p></div>
+<section><div class="bar"><h2>Matchs</h2><button class="go" id="add">Ajouter un match</button></div>
+<p id="todo" class="warn" hidden></p><p id="state" style="margin-top:14px">Chargement des matchs…</p><ul id="list"></ul></section>
+<section id="cvs" hidden><h2>Ses chiffres par équipe</h2><p class="s">Les mêmes cases que sur son CV.</p><table id="cv"></table><p class="s" id="cvn" style="margin-top:10px"></p><div style="margin-top:16px"><button id="copy">Envoyer le bilan</button></div></section>
+<section id="more" hidden><h2>Sa saison en détail</h2><div class="det" id="det"></div>
+<h2 style="margin-top:32px;font-size:22px">Buts et passes par mois</h2><p class="s">Rouge : buts. Jaune : passes décisives.</p><div id="months"></div></section>
+<section id="vid" hidden><div class="bar"><h2>Actions pour la vidéo</h2><button id="copyv">Copier la liste</button></div><ul id="clips"></ul></section>
+<div id="info" hidden><p id="infot"></p><button id="save">Envoyer une sauvegarde</button><button id="rest">Restaurer</button></div>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><form id="f" novalidate><h2 id="dt">Nouveau match</h2>
+<fieldset><legend>Équipe de Naïm ce jour-là</legend><div class="two"><label class="ck"><input type="radio" name="eqr" id="eq17" value="U17 National">U17 National</label><label class="ck"><input type="radio" name="eqr" id="eq16" value="U16">U16</label></div><input type="hidden" id="eq"></fieldset>
+<label>Adversaire<input id="adv" autocomplete="off" maxlength="60" list="advs"></label><datalist id="advs"></datalist>
+<div class="two"><label>Date<input id="date" type="date"></label><label>Compétition<select id="comp"><option>Championnat<option>Coupe<option>Amical<option>Tournoi</select></label>
+<label>Lieu<select id="lieu"><option>Domicile<option>Extérieur</select></label><label>Naïm était<select id="role"><option>Titulaire<option>Remplaçant<option value="Resté sur le banc">Sur le banc</select></label><div id="subw" hidden></div></div>
+<div class="two" id="main"></div><p class="s" id="mh" hidden>Minutes calculées sur un match de 90 minutes. Corrige si besoin.</p>
+<details id="plus"><summary>Ajouter plus de détails</summary><p class="s">Laisse vide ce que tu n'as pas compté.</p><div class="two" id="opt"></div></details>
+<label id="clipl">Actions à garder pour la vidéo<textarea id="clip" rows="3" maxlength="1500" placeholder="34e : but du pied gauche&#10;1 h 23 sur Veo : dribble et centre"></textarea></label>
+<div class="foot"><p id="err" role="alert" hidden></p><button type="button" id="del" hidden>Supprimer</button><button type="button" id="no">Annuler</button><button class="go" id="ok">Enregistrer</button></div></form></dialog>
+<dialog id="pd" aria-labelledby="pt"><form id="pf" novalidate><h2 id="pt">Profil de Naïm</h2>
+<label>Date de naissance<input id="nais" type="date" autocomplete="off"></label><p class="s" id="agel">Son âge se met à jour tout seul.</p>
+<fieldset><legend>Pied fort</legend><div class="two"><label class="ck"><input type="checkbox" id="pg">Gauche</label><label class="ck"><input type="checkbox" id="pdr">Droit</label></div><p class="s" style="margin-top:6px">Coche les deux s'il joue aussi bien des deux pieds.</p></fieldset>
+<div class="foot"><p id="perr" role="alert" hidden></p><button type="button" id="pno">Annuler</button><button class="go" id="pok">Enregistrer</button></div></form></dialog>
+<dialog id="vw" aria-label="Fiche du match"><div id="vb"></div><div class="foot"><button id="vno">Fermer</button><button class="go" id="ved">Modifier</button></div></dialog>
+<dialog id="rd" aria-labelledby="rt"><form id="rf"><h2 id="rt">Restaurer une sauvegarde</h2><label>Colle ici le texte de ta sauvegarde<textarea id="rtx" rows="6"></textarea></label><p id="rerr" role="alert" hidden></p><div class="foot"><button type="button" id="rno">Annuler</button><button class="go">Restaurer</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button hidden>Annuler</button></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const MAIN=[['pour','Buts FC Lyon',1],['contre','Buts adverses',1],['buts','Buts de Naïm',1],['passes','Passes décisives',1],['min','Minutes jouées',5]],
+OPT=[['tirs','Tirs'],['cadres','Tirs cadrés'],['drib','Dribbles réussis'],['recup','Ballons récupérés'],['fautes','Fautes subies'],['jaune','Cartons jaunes'],['rouge','Cartons rouges']];
+const SUB=['entree','Entré à la minute',5],NUM=[SUB,...MAIN,...OPT],KEY='naim-matchs-v1',ZERO=['pour','contre','buts','passes'];
+const box=([k,l,s=1])=>`<div class="lab" id="b_${k}"><label for="${k}">${l}</label><div class="st"><button type="button" data-k="${k}" data-d="${-s}" aria-label="${l} : moins">−</button><input id="${k}" inputmode="numeric" maxlength="3" placeholder="–" autocomplete="off"><button type="button" data-k="${k}" data-d="${s}" aria-label="${l} : plus">+</button></div></div>`;
+$('subw').innerHTML=box(SUB);$('main').innerHTML=MAIN.map(box).join('');$('opt').innerHTML=OPT.map(box).join('');
+let P={},pok=false,M=[],db=null,team='',auto=false,mode='load',edit=null,season=null,busy=false,tt;
+const EQ=['U17 National','U16'],BANC='Resté sur le banc',joue=m=>m.role!==BANC;
+const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date;return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const sea=d=>{const y=+d.slice(0,4);return +d.slice(5,7)>=7?y:y-1},pl=(n,w)=>n+' '+w+(n>1?'s':''),day=(d,o)=>new Date(d+'T12:00').toLocaleDateString('fr-FR',o);
+const ok=m=>m&&typeof m.id==='string'&&/^[\w-]{1,60}$/.test(m.id)&&/^\d{4}-\d\d-\d\d$/.test(m.date)&&typeof m.adv==='string';
+const clean=m=>{const r={id:m.id,date:m.date,eq:EQ.includes(m.eq)?m.eq:'',adv:m.adv.slice(0,60),comp:String(m.comp||''),lieu:String(m.lieu||''),role:String(m.role||''),clip:String(m.clip||'').slice(0,1500)};NUM.forEach(([k])=>r[k]=Number.isFinite(m[k])?m[k]:null);return r};
+const sum=(a,k)=>a.reduce((s,m)=>s+(m[k]||0),0),has=(a,k)=>a.filter(m=>m[k]!=null);
+const res=m=>m.pour==null||m.contre==null?'Score inconnu':m.pour>m.contre?'Victoire':m.pour<m.contre?'Défaite':'Nul';
+const dec=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
+const cur=(t=team)=>M.filter(m=>sea(m.date)===season&&(!t||m.eq===t)).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+const PKEY='naim-profil-v1',cleanP=p=>({nais:/^\d{4}-\d\d-\d\d$/.test(p?.nais)?p.nais:'',g:p?.g===true,d:p?.d===true});
+const age=n=>{const t=today();return +t.slice(0,4)-+n.slice(0,4)-(t.slice(5)<n.slice(5)?1:0)},pied=()=>P.g&&P.d?'pieds droit et gauche':P.g?'pied gauche':P.d?'pied droit':'';
+function drawP(){const w=[P.nais&&age(P.nais)+' ans',pied()].filter(Boolean).join(', ');$('who').textContent=w;$('who').hidden=!w;$('pb').disabled=!pok;$('pb').textContent=P.nais&&pied()?'Modifier son profil':'Compléter son profil'}
+const localP=()=>localStorage.setItem(PKEY,JSON.stringify(P));
+async function putP(p){p=cleanP(p);if(mode==='db')try{await db.doc('profil/naim').set(p)}catch(e){if(!deny(e)||M.length)throw e;try{localStorage.setItem(KEY+'-ici','1')}catch(x){}goLocal()}
+ const o=P;P=p;if(mode==='local')try{localP()}catch(e){P=o;throw e}drawP()}
+function draw(){
+ const now=sea(today()),ys=[...new Set([now,...M.map(m=>sea(m.date))])].sort((a,b)=>b-a);
+ if(!ys.includes(season))season=now;
+ $('season').innerHTML=ys.map(y=>`<option value="${y}"${y===season?' selected':''}>${y}-${y+1}</option>`).join('');
+ $('team').value=team;
+ const a=cur(),J=a.filter(joue),b=sum(a,'buts'),p=sum(a,'passes'),mn=sum(a,'min');
+ $('num').textContent=b;$('num').setAttribute('font-size',b>99?130:190);$('numl').textContent=b>1?'buts':'but';
+ $('tot').innerHTML=[[p,p>1?'passes décisives':'passe décisive'],[J.length,J.length>1?'matchs joués':'match joué'],[mn.toLocaleString('fr-FR'),'minutes']].map(([v,l])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('');
+ $('state').hidden=mode==='load'||mode==='err'?false:a.length>0;
+ if(mode!=='load'&&mode!=='err')$('state').textContent=team?`Aucun match en ${team} cette saison.`:'Aucun match cette saison. Ajoute le premier : ça prend moins d’une minute.';
+ const nq=mode==='load'||mode==='err'?0:cur('').filter(m=>!m.eq).length;$('todo').hidden=!nq;$('todo').textContent=nq>1?`${nq} matchs n’ont pas d’équipe. Touche-les, puis « Modifier », pour choisir U17 National ou U16.`:'Un match n’a pas d’équipe. Touche-le, puis « Modifier », pour choisir U17 National ou U16.';
+ table();
+ $('add').disabled=mode==='load'||mode==='err';
+ $('list').innerHTML=a.map(m=>`<li><button data-id="${esc(m.id)}"><span><span class="n">${m.pour??'–'}-${m.contre??'–'}</span><span class="s">${res(m)}</span></span><span><span class="t">${esc(m.adv)}</span><span class="s">${esc(day(m.date,{day:'numeric',month:'short'}))}, ${esc(m.eq||'équipe à préciser')}, ${esc(m.comp.toLowerCase())}${joue(m)&&m.min!=null?', '+m.min+' min':''}${m.role==='Remplaçant'?m.entree!=null?', entré à la '+m.entree+(m.entree===1?'re':'e'):', remplaçant':joue(m)?'':', resté sur le banc'}</span></span><span class="g">${m.buts?`<b>${pl(m.buts,'but')}</b><br>`:''}${m.passes?pl(m.passes,'passe'):''}</span></button></li>`).join('');
+ $('more').hidden=!J.length;
+ if(J.length){
+  const w=J.filter(m=>res(m)==='Victoire').length,t=has(J,'min'),tb=sum(t,'buts')+sum(t,'passes'),tm=sum(t,'min'),D=[[dec(b/J.length),b/J.length>=2?'buts par match':'but par match'],[b+p,'buts et passes cumulés']];
+  if(tb&&tm)D.push([Math.round(tm/tb),'minutes par but ou passe']);
+  D.push([w,w>1?'victoires':'victoire'],[a.filter(m=>m.role==='Titulaire').length,'fois titulaire']);
+  const c=a.filter(m=>m.tirs!=null&&m.cadres!=null);if(sum(c,'tirs'))D.push([Math.round(100*sum(c,'cadres')/sum(c,'tirs'))+' %','de tirs cadrés']);
+  [['drib','dribbles réussis par match'],['recup','ballons récupérés par match'],['fautes','fautes subies par match']].forEach(([k,l])=>{const h=has(J,k);if(h.length)D.push([dec(sum(h,k)/h.length),l])});
+  const j=sum(a,'jaune'),r=sum(a,'rouge');if(j)D.push([j,j>1?'cartons jaunes':'carton jaune']);if(r)D.push([r,r>1?'cartons rouges':'carton rouge']);
+  $('det').innerHTML=D.map(([v,l])=>`<div><span class="n">${v}</span>${l}</div>`).join('');
+  const mo={};[...a].reverse().forEach(m=>{const k=m.date.slice(0,7);mo[k]??=[0,0];mo[k][0]+=m.buts||0;mo[k][1]+=m.passes||0});
+  const mx=Math.max(1,...Object.values(mo).map(v=>v[0]+v[1]));
+  $('months').innerHTML=Object.entries(mo).map(([k,[x,y]])=>`<div><b>${x+y}</b><i class="p" style="height:${y/mx*68}%"></i><i style="height:${x/mx*68}%"></i><span>${esc(day(k+'-15',{month:'short'}))}</span></div>`).join('');
+ }
+ const v=a.filter(m=>m.clip.trim());$('vid').hidden=!v.length;
+ $('clips').innerHTML=v.map(m=>`<li><span class="t">${esc(m.adv)}</span><span class="s">${esc(day(m.date,{day:'numeric',month:'long'}))}</span>${esc(m.clip)}</li>`).join('');
+ $('advs').innerHTML=[...new Set(M.map(m=>m.adv))].map(x=>`<option value="${esc(x)}">`).join('');
+ if($('vw').open)sheet();
+ $('info').hidden=mode==='load'||mode==='err';
+ $('infot').textContent=mode==='db'?'Les matchs sont enregistrés en ligne et se retrouvent sur tous les appareils autorisés.':'Les matchs sont enregistrés sur cet appareil seulement. Après chaque match, envoie une sauvegarde à quelqu’un ou garde-la dans tes notes : si le téléphone est perdu, elle permet de tout retrouver.';
+}
+const LIG=[['Matchs joués',a=>a.length],['Titularisations',a=>a.filter(m=>m.role==='Titulaire').length],['Entrées en jeu',a=>a.filter(m=>m.role==='Remplaçant').length],['Minutes jouées',a=>sum(a,'min').toLocaleString('fr-FR')],['Buts',a=>sum(a,'buts')],['Passes décisives',a=>sum(a,'passes')]];
+function table(){const T=team?[team]:EQ,all=cur(),A=T.map(t=>cur(t).filter(joue)),sm=all.filter(m=>joue(m)&&m.min==null).length,bc=all.length-all.filter(joue).length;
+ $('cvs').hidden=!all.length;
+ $('cv').innerHTML=`<thead><tr><th scope="col"><span hidden>Statistique</span></th>${T.map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${LIG.map(([l,f])=>`<tr><th scope="row">${l}</th>${A.map(a=>`<td>${f(a)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ $('cvn').textContent=[sm&&`Minutes à compléter pour ${pl(sm,'match')} : le total est trop bas.`,bc&&`${pl(bc,'match')} sur le banc, sans entrer en jeu.`].filter(Boolean).join(' ');$('cvn').hidden=!sm&&!bc}
+function toast(s,undo){clearTimeout(tt);const[a,b]=$('toast').children;a.textContent=s;b.hidden=!undo;b.onclick=()=>{$('toast').hidden=true;undo()};$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,undo?8000:4000)}
+const local=()=>{localStorage.setItem(KEY,JSON.stringify(M))};
+const deny=e=>/permission|denied|forbidden|unauth|not.?allowed|403/i.test((e?.code||'')+' '+(e?.message||''));
+async function put(m){m=clean(m);if(mode==='db')try{await db.doc('matchs/'+m.id).set(m)}catch(e){if(!deny(e)||M.length)throw e;try{localStorage.setItem(KEY+'-ici','1')}catch(x){}goLocal()}
+ if(mode==='local'){const o=M;M=[...M.filter(x=>x.id!==m.id),m];try{local()}catch(e){M=o;throw e}}
+ else M=[...M.filter(x=>x.id!==m.id),m];draw()}
+async function rm(id){const o=M;if(mode==='db')await db.doc('matchs/'+id).delete();M=M.filter(x=>x.id!==id);if(mode!=='db')try{local()}catch(e){M=o;throw e}draw()}
+const val=k=>{const s=$(k).value.trim();return s===''?null:/^\d+$/.test(s)?+s:NaN};
+const read=()=>{const r={};['eq','adv','date','comp','lieu','role','clip',...NUM.map(x=>x[0])].forEach(k=>r[k]=$(k).value);return r};
+function fill(r){Object.entries(r).forEach(([k,v])=>{if($(k))$(k).value=v??''})}
+let seen=null;
+function sheet(){const m=M.find(x=>x.id===seen);if(!m)return $('vw').close();
+ const L=['FC Lyon',m.pour],A=[m.adv,m.contre],[x,y]=m.lieu==='Extérieur'?[A,L]:[L,A],w=(n,a,b)=>n>1?b:a;
+ const D=[[m.buts,w(m.buts,'but','buts')],[m.passes,w(m.passes,'passe décisive','passes décisives')],[m.min,w(m.min,'minute jouée','minutes jouées')],[m.tirs,w(m.tirs,'tir','tirs')],[m.cadres,w(m.cadres,'tir cadré','tirs cadrés')],[m.drib,w(m.drib,'dribble réussi','dribbles réussis')],[m.recup,w(m.recup,'ballon récupéré','ballons récupérés')],[m.fautes,w(m.fautes,'faute subie','fautes subies')],[m.jaune,w(m.jaune,'carton jaune','cartons jaunes')],[m.rouge,w(m.rouge,'carton rouge','cartons rouges')]].filter(d=>joue(m)&&d[0]!=null);
+ const role=!joue(m)?'Resté sur le banc, pas entré en jeu':m.role==='Remplaçant'?m.entree!=null?'Remplaçant, entré à la '+m.entree+(m.entree===1?'re':'e')+' minute':'Remplaçant':m.role;
+ $('vb').innerHTML=`<div class="top"><p>${esc(day(m.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</p><div class="sc"><h2>${esc(x[0])}</h2><span class="n big">${x[1]??'–'} - ${y[1]??'–'}</span><h2>${esc(y[0])}</h2></div><p>${esc(m.eq||'Équipe à préciser')}</p><p>${res(m)}, ${esc(m.comp.toLowerCase())}, ${m.lieu==='Extérieur'?'à l’extérieur':'à domicile'}</p></div>
+ <div class="in"><section><h3>Naïm</h3><p>${esc(role)}</p>${D.length?`<div class="det">${D.map(([v,l])=>`<div><span class="n">${v}</span>${l}</div>`).join('')}</div>`:''}</section>${m.clip.trim()?`<section><h3>Actions à garder pour la vidéo</h3><p class="cl">${esc(m.clip.trim())}</p></section>`:''}</div>`}
+function show(id){seen=id;sheet();if(!$('vw').open)$('vw').showModal();$('vw').scrollTop=0}
+$('pb').onclick=()=>{$('nais').value=P.nais||'';$('nais').max=today();$('pg').checked=!!P.g;$('pdr').checked=!!P.d;$('perr').hidden=true;$('pd').showModal()};
+$('pno').onclick=()=>$('pd').close();
+$('pf').onsubmit=async e=>{e.preventDefault();if(busy)return;const n=$('nais').value,no=s=>{$('perr').textContent=s;$('perr').hidden=false};
+ if($('nais').validity.badInput||(n&&(n>today()||age(n)<4||age(n)>60)))return no('Vérifie la date de naissance.');
+ busy=true;$('pok').disabled=true;try{await putP({nais:n,g:$('pg').checked,d:$('pdr').checked});$('pd').close();toast('Profil enregistré.')}catch(x){no(deny(x)?'Ce compte peut lire l’appli, mais pas la modifier. Demande à Sam de te mettre en « Éditeur ».':'Le profil n’a pas été enregistré. Vérifie ta connexion et réessaie.')}busy=false;$('pok').disabled=false};
+$('vno').onclick=()=>$('vw').close();$('ved').onclick=()=>{const m=M.find(x=>x.id===seen);$('vw').close();if(m)open(m)};
+$('vw').onclick=e=>{if(e.target===$('vw'))$('vw').close()};
+const PERSO=['b_buts','b_passes','b_min','plus','clipl'];
+const sub=()=>{const v=$('role').value;$('subw').hidden=v!=='Remplaçant';PERSO.forEach(k=>$(k).hidden=v===BANC);$('mh').hidden=v!=='Remplaçant'||!auto};
+const calc=()=>{const e=$('entree').value.trim();if($('role').value==='Remplaçant'&&/^\d+$/.test(e)&&+e<=90&&(auto||$('min').value==='')){$('min').value=90-e;auto=true}sub()};
+$('role').onchange=()=>{if($('min').value==='0'||(auto&&$('role').value!=='Remplaçant')){$('min').value='';auto=false}calc()};
+$('entree').oninput=calc;$('min').oninput=()=>{auto=false;sub()};
+['eq17','eq16'].forEach(k=>$(k).onchange=()=>$('eq').value=$(k).value);
+function open(m,draft){edit=m?.id||null;$('f').reset();auto=false;
+ fill(draft||m||{eq:'',date:today(),comp:'Championnat',lieu:'Domicile',role:'Titulaire',...Object.fromEntries(ZERO.map(k=>[k,0]))});['eq17','eq16'].forEach(k=>$(k).checked=$(k).value===$('eq').value);sub();
+ $('dt').textContent=edit?'Modifier le match':'Nouveau match';$('del').hidden=!edit;$('err').hidden=true;$('plus').open=OPT.some(([k])=>$(k).value!=='');$('dlg').showModal();$('dlg').scrollTop=0}
+const bad=(s,k)=>{$('err').textContent=s;$('err').hidden=false;if(k){if(OPT.some(o=>o[0]===k))$('plus').open=true;$(k).focus()}};
+$('add').onclick=()=>open();$('no').onclick=()=>$('dlg').close();
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.id)};
+$('season').onchange=e=>{season=+e.target.value;draw()};$('team').onchange=e=>{team=e.target.value;draw()};
+$('f').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const i=$(b.dataset.k),d=+b.dataset.d;if(i.value===''&&d<0)return;i.value=Math.min(200,Math.max(0,(+i.value||0)+d));if(i.id==='entree')calc();if(i.id==='min'){auto=false;sub()}});
+$('f').onsubmit=async e=>{e.preventDefault();if(busy)return;const r=read();r.adv=r.adv.trim();
+ if(!r.eq)return bad('Choisis l’équipe : U17 National ou U16.','eq17');if(!r.adv)return bad('Indique le nom de l’adversaire.','adv');if(!r.date)return bad('Choisis la date du match.','date');if(r.date>today())return bad('Cette date est dans le futur.','date');
+ if(r.role!=='Remplaçant')r.entree=$('entree').value='';const banc=r.role===BANC;if(banc){r.clip='';NUM.forEach(([k])=>{if(k!=='pour'&&k!=='contre')$(k).value=k==='buts'||k==='passes'||k==='min'?'0':''})}
+ for(const[k,l]of NUM){r[k]=val(k);if(Number.isNaN(r[k])||r[k]>200)return bad(l+' : écris un nombre entre 0 et 200.',k)}
+ if(r.pour!=null&&(r.buts||0)+(r.passes||0)>r.pour)return bad('Naïm a plus de buts et de passes que l’équipe n’a marqué de buts. Vérifie le score.','pour');
+ if(r.tirs!=null&&r.cadres!=null&&r.cadres>r.tirs)return bad('Il y a plus de tirs cadrés que de tirs.','cadres');
+ if(r.tirs!=null&&r.buts>r.tirs)return bad('Il y a plus de buts que de tirs.','tirs');
+ r.id=edit||Date.now().toString(36)+Math.random().toString(36).slice(2,7);busy=true;$('ok').disabled=true;$('ok').textContent='Enregistrement…';
+ try{season=sea(r.date);if(team&&team!==r.eq)team='';await put(r);const was=edit;$('dlg').close();if(was)show(was);toast(was?'Modification enregistrée.':'Match enregistré.')}catch(x){bad(deny(x)?'Ce compte peut lire l’appli, mais pas la modifier. Demande à Sam de te mettre en « Éditeur ».':'Le match n’a pas été enregistré. Vérifie ta connexion et réessaie.')}
+ busy=false;$('ok').disabled=false;$('ok').textContent='Enregistrer'};
+$('del').onclick=async()=>{if(busy)return;busy=true;const m=M.find(x=>x.id===edit);try{await rm(edit);$('dlg').close();toast('Match supprimé.',()=>put(m).catch(()=>toast('Impossible de le remettre. Réessaie.')))}catch(x){bad(deny(x)?'Ce compte peut lire l’appli, mais pas la modifier. Demande à Sam de te mettre en « Éditeur ».':'Le match n’a pas été supprimé. Réessaie.')}busy=false};
+const cp=async(s,o,sh)=>{if(sh&&navigator.share){try{await navigator.share({text:s});return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(s);toast(o)}catch(e){toast('La copie est bloquée sur cet appareil.')}};
+$('copy').onclick=()=>{const T=(team?[team]:EQ).map(t=>[t,cur(t).filter(joue)]).filter(x=>x[1].length),nq=team?[]:cur().filter(m=>!m.eq&&joue(m));if(nq.length)T.push(['Équipe à préciser',nq]);
+ if(!T.length)return toast('Aucun match joué à envoyer.');
+ cp(`Naïm, attaquant, FC Lyon${P.nais||pied()?'\n'+[P.nais&&'né en '+P.nais.slice(0,4),pied()].filter(Boolean).join(', '):''}\nSaison ${season}-${season+1}`+T.map(([t,a])=>{const mn=sum(a,'min'),ti=LIG[1][1](a),en=LIG[2][1](a),p=sum(a,'passes');return `\n\n${t}\n${pl(a.length,'match')} (${pl(ti,'titularisation')}, ${en} ${en>1?'entrées':'entrée'} en jeu)${mn?', '+mn+' minutes':''}\n${pl(sum(a,'buts'),'but')}, ${p} ${p>1?'passes décisives':'passe décisive'}`}).join(''),'Bilan copié.',1)};
+$('copyv').onclick=()=>cp(cur().filter(m=>m.clip.trim()).map(m=>`${day(m.date,{day:'numeric',month:'long',year:'numeric'})}, ${m.eq?m.eq+', ':''}contre ${m.adv}\n${m.clip.trim()}`).join('\n\n'),'Liste copiée.');
+$('save').onclick=()=>cp(JSON.stringify({matchs:M,profil:P}),'Sauvegarde copiée. Colle-la dans tes notes.',1);
+$('rest').onclick=()=>{$('rtx').value='';$('rerr').hidden=true;$('rd').showModal()};$('rno').onclick=()=>$('rd').close();
+$('rf').onsubmit=async e=>{e.preventDefault();let a,pp;try{a=JSON.parse($('rtx').value);if(!Array.isArray(a)){pp=a.profil&&cleanP(a.profil);a=a.matchs}if(!Array.isArray(a)||!a.every(ok)||!(a.length||pp))throw 0}catch(x){$('rerr').textContent='Ce texte n’est pas une sauvegarde valide. Colle-la en entier.';$('rerr').hidden=false;return}
+ try{for(const m of a)await put(m.eq?m:{...m,eq:M.find(x=>x.id===m.id)?.eq||''});if(pp&&pok&&(pp.nais||pp.g||pp.d))await putP({nais:pp.nais||P.nais,g:pp.g||pp.d?pp.g:P.g,d:pp.g||pp.d?pp.d:P.d});$('rd').close();toast('Données restaurées.')}catch(x){$('rerr').textContent='La restauration s’est arrêtée en route. Réessaie.';$('rerr').hidden=false}};
+function goLocal(){mode='local';try{M=(JSON.parse(localStorage.getItem(KEY))||[]).filter(ok).map(clean)}catch(e){M=[]}try{P=cleanP(JSON.parse(localStorage.getItem(PKEY))||{})}catch(e){P={}}pok=true;drawP();draw()}
+function fail(){mode='err';$('state').textContent='Les matchs ne se chargent pas. Vérifie ta connexion, puis rouvre la page.';draw()}
+async function start(d){draw();
+ try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ if(!db)goLocal();else{const to=setTimeout(()=>mode==='load'&&fail(),10000);
+  db.collection('profil').onSnapshot(s=>{if(mode==='local'||(s.metadata?.fromCache&&!s.docs.length))return;const x=s.docs.find(x=>x.id==='naim');P=x?cleanP(x.data()):{};pok=true;drawP()},()=>{});
+  db.collection('matchs').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length&&mode==='load')return;clearTimeout(to);let ici;try{ici=localStorage.getItem(KEY+'-ici')}catch(e){}if(mode==='local'||(ici&&!s.docs.length))return mode==='local'||goLocal();mode='db';M=s.docs.map(x=>({...x.data(),id:x.id})).filter(ok).map(clean);draw()},e=>{clearTimeout(to);deny(e)?goLocal():mode==='load'&&fail()})}
+ if(d?.p){$('pb').onclick();[$('nais').value,$('pg').checked,$('pdr').checked]=d.p}
+ if(d?.r){open(d.id?{id:d.id}:null,d.r)}}
+const std=navigator.standalone||matchMedia('(display-mode: standalone)').matches,ios=/iPhone|iPad|iPod/.test(navigator.userAgent);$('inst').hidden=std||!ios;
+navigator.storage?.persist?.().catch(()=>{});if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const hot=window.claude?.hot;hot?.snapshot(()=>$('dlg').open?{r:read(),id:edit}:$('pd').open?{p:[$('nais').value,$('pg').checked,$('pdr').checked]}:{});hot?.ready?hot.ready(start):start(hot?.data??{});
+}</script></body></html>
