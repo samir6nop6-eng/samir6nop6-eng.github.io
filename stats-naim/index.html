@@ -50,7 +50,7 @@ label,.lab{display:grid;gap:4px;font-weight:600;font-size:15px}label input,label
 summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline}
 details .two{margin-top:8px}
 fieldset{border:0;padding:0;margin:0}legend{padding:0;font-weight:600;font-size:15px;margin-bottom:4px}.ck{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid var(--c7);border-radius:8px;font-weight:400;font-size:16px}.ck input{width:22px;min-height:22px;height:22px;margin:0;accent-color:var(--red);flex:none}
-.foot{position:sticky;bottom:0;background:var(--bg);padding-block:10px;display:flex;gap:10px}.foot .go{flex:1}.foot{flex-wrap:wrap}#err{flex:0 0 100%}#rerr,#perr{flex:0 0 100%;color:var(--redt)}
+.foot{position:sticky;bottom:0;background:var(--bg);padding-block:10px;display:flex;gap:10px}.foot .go{flex:1}.foot{flex-wrap:wrap}#err{flex:0 0 100%}#rerr,#perr,#cerr{flex:0 0 100%;color:var(--redt)}
 #err{color:var(--redt);font-weight:600}
 #vw .top{background:var(--red);color:#fff;padding:22px 16px;text-align:center;display:grid;gap:12px}
 #vw .sc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
@@ -61,7 +61,7 @@ fieldset{border:0;padding:0;margin:0}legend{padding:0;font-weight:600;font-size:
 .ck:has(:checked){border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);font-weight:600}.warn{background:var(--soft);padding:12px 14px;border-radius:8px;margin-top:14px}
 #toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:460px;margin:auto;background:#1b0d0f;color:#fff;border:1px solid #ffffff50;border-radius:10px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;z-index:9}
 #toast button{background:none;color:var(--yel)}[hidden]{display:none!important}
-header{padding-top:env(safe-area-inset-top)}main{padding-bottom:calc(56px + env(safe-area-inset-bottom))}.foot{padding-bottom:calc(10px + env(safe-area-inset-bottom))}#vw .foot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}#toast{bottom:calc(16px + env(safe-area-inset-bottom))}button{touch-action:manipulation}#inst{background:var(--yel);color:#1b0d0f;padding:14px 16px;border-radius:8px}#inst ol{margin:6px 0 0;padding-left:20px}
+header{padding-top:env(safe-area-inset-top)}main{padding-bottom:calc(56px + env(safe-area-inset-bottom))}.foot{padding-bottom:calc(10px + env(safe-area-inset-bottom))}#vw .foot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}#toast{bottom:calc(16px + env(safe-area-inset-bottom))}button{touch-action:manipulation}.code{background:var(--soft);border-radius:8px;padding:14px;margin-top:12px;font-size:25px;text-align:center;letter-spacing:.04em;user-select:all;-webkit-user-select:all}#inst{background:var(--yel);color:#1b0d0f;padding:14px 16px;border-radius:8px}#inst ol{margin:6px 0 0;padding-left:20px}
 </style></head><body>
 <header><div class="w"><div class="id"><div><h1>Naïm</h1></div><div class="who"><p>Attaquant, FC Lyon</p><p id="who" hidden></p><button id="pb" disabled>Compléter son profil</button></div>
 <select id="season" aria-label="Saison"></select><select id="team" aria-label="Équipe"><option value="">U17 et U16<option>U17 National<option>U16</select><dl id="tot"></dl></div>
@@ -82,6 +82,7 @@ header{padding-top:env(safe-area-inset-top)}main{padding-bottom:calc(56px + env(
 <section id="more" hidden><h2>Sa saison en détail</h2><div class="det" id="det"></div>
 <h2 style="margin-top:32px;font-size:22px">Buts et passes par mois</h2><p class="s">Rouge : buts. Jaune : passes décisives.</p><div id="months"></div></section>
 <section id="vid" hidden><div class="bar"><h2>Actions pour la vidéo</h2><button id="copyv">Copier la liste</button></div><ul id="clips"></ul></section>
+<section id="par" hidden><h2>Partage</h2><p id="ps" class="s" role="status" style="margin-top:6px"></p><div id="pc" class="code n" hidden></div><div class="bar" style="justify-content:flex-start;margin-top:12px"><button class="go" id="pcree">Créer un code d’accès</button><button id="pai">J’ai déjà un code</button><button class="go" id="penv" hidden>Envoyer le code</button><button id="pquit" hidden>Arrêter le partage ici</button></div></section>
 <div id="info" hidden><p id="infot"></p><button id="save">Envoyer une sauvegarde</button><button id="rest">Restaurer</button></div>
 </main>
 <dialog id="dlg" aria-labelledby="dt"><form id="f" novalidate><h2 id="dt">Nouveau match</h2>
@@ -98,6 +99,7 @@ header{padding-top:env(safe-area-inset-top)}main{padding-bottom:calc(56px + env(
 <fieldset><legend>Pied fort</legend><div class="two"><label class="ck"><input type="checkbox" id="pg">Gauche</label><label class="ck"><input type="checkbox" id="pdr">Droit</label></div><p class="s" style="margin-top:6px">Coche les deux s'il joue aussi bien des deux pieds.</p></fieldset>
 <div class="foot"><p id="perr" role="alert" hidden></p><button type="button" id="pno">Annuler</button><button class="go" id="pok">Enregistrer</button></div></form></dialog>
 <dialog id="vw" aria-label="Fiche du match"><div id="vb"></div><div class="foot"><button id="vno">Fermer</button><button class="go" id="ved">Modifier</button></div></dialog>
+<dialog id="cd" aria-labelledby="ct"><form id="cf" novalidate><h2 id="ct">Entrer un code d’accès</h2><label>Code reçu<input id="cin" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX"></label><p class="s">Les matchs de ce téléphone et ceux du code seront réunis.</p><p id="cerr" role="alert" hidden></p><div class="foot"><button type="button" id="cno">Annuler</button><button class="go" id="cok">Rejoindre</button></div></form></dialog>
 <dialog id="rd" aria-labelledby="rt"><form id="rf"><h2 id="rt">Restaurer une sauvegarde</h2><label>Colle ici le texte de ta sauvegarde<textarea id="rtx" rows="6"></textarea></label><p id="rerr" role="alert" hidden></p><div class="foot"><button type="button" id="rno">Annuler</button><button class="go">Restaurer</button></div></form></dialog>
 <div id="toast" role="status" hidden><span></span><button hidden>Annuler</button></div>
 <script>{
@@ -112,16 +114,20 @@ const EQ=['U17 National','U16'],BANC='Resté sur le banc',joue=m=>m.role!==BANC;
 const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date;return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const sea=d=>{const y=+d.slice(0,4);return +d.slice(5,7)>=7?y:y-1},pl=(n,w)=>n+' '+w+(n>1?'s':''),day=(d,o)=>new Date(d+'T12:00').toLocaleDateString('fr-FR',o);
 const ok=m=>m&&typeof m.id==='string'&&/^[\w-]{1,60}$/.test(m.id)&&/^\d{4}-\d\d-\d\d$/.test(m.date)&&typeof m.adv==='string';
-const clean=m=>{const r={id:m.id,date:m.date,eq:EQ.includes(m.eq)?m.eq:'',adv:m.adv.slice(0,60),comp:String(m.comp||''),lieu:String(m.lieu||''),role:String(m.role||''),clip:String(m.clip||'').slice(0,1500)};NUM.forEach(([k])=>r[k]=Number.isFinite(m[k])?m[k]:null);return r};
+const clean=m=>{const r={id:m.id,date:m.date,eq:EQ.includes(m.eq)?m.eq:'',adv:m.adv.slice(0,60),comp:String(m.comp||''),lieu:String(m.lieu||''),role:String(m.role||''),clip:String(m.clip||'').slice(0,1500),u:Number.isSafeInteger(m.u)&&m.u>0?m.u:0};NUM.forEach(([k])=>r[k]=Number.isFinite(m[k])?m[k]:null);return r};
 const sum=(a,k)=>a.reduce((s,m)=>s+(m[k]||0),0),has=(a,k)=>a.filter(m=>m[k]!=null);
 const res=m=>m.pour==null||m.contre==null?'Score inconnu':m.pour>m.contre?'Victoire':m.pour<m.contre?'Défaite':'Nul';
 const dec=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
 const cur=(t=team)=>M.filter(m=>sea(m.date)===season&&(!t||m.eq===t)).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
-const PKEY='naim-profil-v1',cleanP=p=>({nais:/^\d{4}-\d\d-\d\d$/.test(p?.nais)?p.nais:'',g:p?.g===true,d:p?.d===true});
+const API='https://samir6nop6-eng-github-io.samir6nop6.workers.dev',DKEY='naim-suppr-v1',CKEY='naim-code-v1',AB='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';let D={},code='',cles=null,sync=false,encore=false,sale=false,ssl='',spt;
+const cleanD=x=>Object.fromEntries(Object.entries(x&&typeof x==='object'?x:{}).filter(([k,v])=>/^[\w-]{1,60}$/.test(k)&&Number.isSafeInteger(v)&&v>0));
+// heure de modification, toujours plus grande que tout ce qui a deja ete vu, meme si un telephone est mal regle
+const nowu=()=>Math.max(Date.now(),1+Math.max(0,P.u||0,...M.map(m=>m.u||0),...Object.values(D)));
+const PKEY='naim-profil-v1',cleanP=p=>({nais:/^\d{4}-\d\d-\d\d$/.test(p?.nais)?p.nais:'',g:p?.g===true,d:p?.d===true,u:Number.isSafeInteger(p?.u)&&p.u>0?p.u:0});
 const age=n=>{const t=today();return +t.slice(0,4)-+n.slice(0,4)-(t.slice(5)<n.slice(5)?1:0)},pied=()=>P.g&&P.d?'pieds droit et gauche':P.g?'pied gauche':P.d?'pied droit':'';
 function drawP(){const w=[P.nais&&age(P.nais)+' ans',pied()].filter(Boolean).join(', ');$('who').textContent=w;$('who').hidden=!w;$('pb').disabled=!pok;$('pb').textContent=P.nais&&pied()?'Modifier son profil':'Compléter son profil'}
-const localP=()=>localStorage.setItem(PKEY,JSON.stringify(P));
-async function putP(p){p=cleanP(p);if(mode==='db')try{await db.doc('profil/naim').set(p)}catch(e){if(!deny(e)||M.length)throw e;try{localStorage.setItem(KEY+'-ici','1')}catch(x){}goLocal()}
+const localP=()=>{localStorage.setItem(PKEY,JSON.stringify(P));pousse()};
+async function putP(p){p=cleanP(p);p.u=nowu();if(mode==='db')try{await db.doc('profil/naim').set(p)}catch(e){if(!deny(e)||M.length)throw e;try{localStorage.setItem(KEY+'-ici','1')}catch(x){}goLocal()}
  const o=P;P=p;if(mode==='local')try{localP()}catch(e){P=o;throw e}drawP()}
 function draw(){
  const now=sea(today()),ys=[...new Set([now,...M.map(m=>sea(m.date))])].sort((a,b)=>b-a);
@@ -155,7 +161,7 @@ function draw(){
  $('advs').innerHTML=[...new Set(M.map(m=>m.adv))].map(x=>`<option value="${esc(x)}">`).join('');
  if($('vw').open)sheet();
  $('info').hidden=mode==='load'||mode==='err';
- $('infot').textContent=mode==='db'?'Les matchs sont enregistrés en ligne et se retrouvent sur tous les appareils autorisés.':'Les matchs sont enregistrés sur cet appareil seulement. Après chaque match, envoie une sauvegarde à quelqu’un ou garde-la dans tes notes : si le téléphone est perdu, elle permet de tout retrouver.';
+ $('infot').textContent=mode==='db'?'Les matchs sont enregistrés en ligne et se retrouvent sur tous les appareils autorisés.':code?'Les matchs sont sur ce téléphone et en ligne. Une sauvegarde de temps en temps reste une bonne idée.':'Les matchs sont enregistrés sur cet appareil seulement. Après chaque match, envoie une sauvegarde à quelqu’un ou garde-la dans tes notes : si le téléphone est perdu, elle permet de tout retrouver.';
 }
 const LIG=[['Matchs joués',a=>a.length],['Titularisations',a=>a.filter(m=>m.role==='Titulaire').length],['Entrées en jeu',a=>a.filter(m=>m.role==='Remplaçant').length],['Minutes jouées',a=>sum(a,'min').toLocaleString('fr-FR')],['Buts',a=>sum(a,'buts')],['Passes décisives',a=>sum(a,'passes')]];
 function table(){const T=team?[team]:EQ,all=cur(),A=T.map(t=>cur(t).filter(joue)),sm=all.filter(m=>joue(m)&&m.min==null).length,bc=all.length-all.filter(joue).length;
@@ -163,12 +169,12 @@ function table(){const T=team?[team]:EQ,all=cur(),A=T.map(t=>cur(t).filter(joue)
  $('cv').innerHTML=`<thead><tr><th scope="col"><span hidden>Statistique</span></th>${T.map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${LIG.map(([l,f])=>`<tr><th scope="row">${l}</th>${A.map(a=>`<td>${f(a)}</td>`).join('')}</tr>`).join('')}</tbody>`;
  $('cvn').textContent=[sm&&`Minutes à compléter pour ${pl(sm,'match')} : le total est trop bas.`,bc&&`${pl(bc,'match')} sur le banc, sans entrer en jeu.`].filter(Boolean).join(' ');$('cvn').hidden=!sm&&!bc}
 function toast(s,undo){clearTimeout(tt);const[a,b]=$('toast').children;a.textContent=s;b.hidden=!undo;b.onclick=()=>{$('toast').hidden=true;undo()};$('toast').hidden=false;tt=setTimeout(()=>$('toast').hidden=true,undo?8000:4000)}
-const local=()=>{localStorage.setItem(KEY,JSON.stringify(M))};
+const local=()=>{localStorage.setItem(KEY,JSON.stringify(M));localStorage.setItem(DKEY,JSON.stringify(D));pousse()};
 const deny=e=>/permission|denied|forbidden|unauth|not.?allowed|403/i.test((e?.code||'')+' '+(e?.message||''));
-async function put(m){m=clean(m);if(mode==='db')try{await db.doc('matchs/'+m.id).set(m)}catch(e){if(!deny(e)||M.length)throw e;try{localStorage.setItem(KEY+'-ici','1')}catch(x){}goLocal()}
+async function put(m){m=clean(m);m.u=nowu();if(mode==='db')try{await db.doc('matchs/'+m.id).set(m)}catch(e){if(!deny(e)||M.length)throw e;try{localStorage.setItem(KEY+'-ici','1')}catch(x){}goLocal()}
  if(mode==='local'){const o=M;M=[...M.filter(x=>x.id!==m.id),m];try{local()}catch(e){M=o;throw e}}
  else M=[...M.filter(x=>x.id!==m.id),m];draw()}
-async function rm(id){const o=M;if(mode==='db')await db.doc('matchs/'+id).delete();M=M.filter(x=>x.id!==id);if(mode!=='db')try{local()}catch(e){M=o;throw e}draw()}
+async function rm(id){const o=M;D[id]=nowu();if(mode==='db')await db.doc('matchs/'+id).delete();M=M.filter(x=>x.id!==id);if(mode!=='db')try{local()}catch(e){M=o;throw e}draw()}
 const val=k=>{const s=$(k).value.trim();return s===''?null:/^\d+$/.test(s)?+s:NaN};
 const read=()=>{const r={};['eq','adv','date','comp','lieu','role','clip',...NUM.map(x=>x[0])].forEach(k=>r[k]=$(k).value);return r};
 function fill(r){Object.entries(r).forEach(([k,v])=>{if($(k))$(k).value=v??''})}
@@ -221,7 +227,39 @@ $('save').onclick=()=>cp(JSON.stringify({matchs:M,profil:P}),'Sauvegarde copiée
 $('rest').onclick=()=>{$('rtx').value='';$('rerr').hidden=true;$('rd').showModal()};$('rno').onclick=()=>$('rd').close();
 $('rf').onsubmit=async e=>{e.preventDefault();let a,pp;try{a=JSON.parse($('rtx').value);if(!Array.isArray(a)){pp=a.profil&&cleanP(a.profil);a=a.matchs}if(!Array.isArray(a)||!a.every(ok)||!(a.length||pp))throw 0}catch(x){$('rerr').textContent='Ce texte n’est pas une sauvegarde valide. Colle-la en entier.';$('rerr').hidden=false;return}
  try{for(const m of a)await put(m.eq?m:{...m,eq:M.find(x=>x.id===m.id)?.eq||''});if(pp&&pok&&(pp.nais||pp.g||pp.d))await putP({nais:pp.nais||P.nais,g:pp.g||pp.d?pp.g:P.g,d:pp.g||pp.d?pp.d:P.d});$('rd').close();toast('Données restaurées.')}catch(x){$('rerr').textContent='La restauration s’est arrêtée en route. Réessaie.';$('rerr').hidden=false}};
-function goLocal(){mode='local';try{M=(JSON.parse(localStorage.getItem(KEY))||[]).filter(ok).map(clean)}catch(e){M=[]}try{P=cleanP(JSON.parse(localStorage.getItem(PKEY))||{})}catch(e){P={}}pok=true;drawP();draw()}
+// --- partage entre telephones : tout est chiffre ici avant de partir ---
+const enc=new TextEncoder,hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),b64=u=>{let s='';for(const x of u)s+=String.fromCharCode(x);return btoa(s)},db64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt());
+const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,''),joli=c=>c.match(/.{5}/g).join('-'),bonc=c=>c.length===20&&[...c].every(x=>AB.includes(x));
+const nouvc=()=>[...crypto.getRandomValues(new Uint8Array(20))].map(x=>AB[x%32]).join('');
+const prep=async c=>({id:hex(await crypto.subtle.digest('SHA-256',enc.encode('naim-id:'+c))),k:await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',enc.encode('naim-cle:'+c)),'AES-GCM',false,['encrypt','decrypt'])});
+const ferme=async(k,o)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(o)))),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);return b64(u)};
+const ouvre=async(k,s)=>{const u=db64(s);return etat(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12)))))};
+const etat=x=>({m:(Array.isArray(x?.m)?x.m:[]).filter(ok).map(clean).sort((a,b)=>a.id<b.id?-1:1),d:Object.fromEntries(Object.entries(cleanD(x?.d)).sort()),p:cleanP(x?.p)});
+const plus=(a,b)=>(a.u||0)-(b.u||0)||(JSON.stringify(a)>JSON.stringify(b)?1:-1);
+function fus(a,b){const d={...a.d};for(const k in b.d)d[k]=Math.max(d[k]||0,b.d[k]);const o={};for(const m of[...a.m,...b.m])if(!o[m.id]||plus(m,o[m.id])>0)o[m.id]=m;return etat({m:Object.values(o).filter(m=>!(d[m.id]>=m.u&&d[m.id])),d,p:plus(a.p,b.p)>0?a.p:b.p})}
+const ici=()=>etat({m:M,d:D,p:P}),eg=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const appel=async(id,o)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(API+'/c/'+id,{cache:'no-store',signal:c.signal,...o});return{s:r.status,j:await r.json().catch(()=>({}))}}finally{clearTimeout(t)}};
+function garde(e){if(eg(e,ici()))return;M=e.m;D=e.d;P=e.p;localStorage.setItem(KEY,JSON.stringify(M));localStorage.setItem(DKEY,JSON.stringify(D));localStorage.setItem(PKEY,JSON.stringify(P));drawP();draw()}
+// neuf : on cree le carnet ; joint : on rejoint un carnet qui doit exister
+async function echange(c,neuf){let r=neuf?{s:404}:await appel(c.id);
+ for(let i=0;i<6;i++){let v=0,dist=null;if(r.s===200||r.s===409){dist=await ouvre(c.k,r.j.d);v=r.j.v}else if(r.s!==404||!neuf)throw{s:r.s};
+  const e=dist?fus(ici(),dist):ici();if(dist)garde(e);if(dist&&eg(e,dist))return;
+  r=await appel(c.id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({d:await ferme(c.k,e),base:v})});if(r.s===200)return}throw{s:409}}
+function drawS(){if(!API)return;$('par').hidden=mode!=='local';const c=!!code;$('pcree').hidden=$('pai').hidden=c;$('penv').hidden=$('pquit').hidden=$('pc').hidden=!c;$('pc').textContent=c?joli(code):'';
+ $('ps').textContent=c?(ssl||'Synchronisation…')+' Garde bien ce code : il redonne tous les matchs sur un autre téléphone.':'Avec un code d’accès, les matchs sont gardés en ligne, chiffrés, et se retrouvent sur chaque téléphone qui a le code.'}
+async function synchro(){if(!API||!code||mode!=='local')return;if(sync){encore=true;return}sync=true;const c0=code;
+ try{do{encore=false;sale=false;cles=cles||await prep(c0);await echange(cles)}while(encore&&code===c0);ssl='À jour à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'.'}
+ catch(e){sale=true;ssl=e?.s===404?'Ce carnet n’existe plus en ligne. Tes matchs sont toujours sur ce téléphone.':'Pas de connexion au carnet en ligne. Les matchs sont gardés ici et partiront plus tard.'}sync=false;drawS()}
+function pousse(){if(!code)return;clearTimeout(spt);spt=setTimeout(synchro,400)}
+const lie=c=>{localStorage.setItem(CKEY,c);code=c;ssl='';drawS();draw()};
+$('pcree').onclick=async()=>{if(busy)return;busy=true;$('pcree').disabled=true;try{const c=nouvc(),k=await prep(c);await echange(k,true);cles=k;lie(c);ssl='À jour.';drawS();toast('Code créé. Envoie-le à la personne qui suit les matchs.')}catch(e){toast('Le code n’a pas été créé. Vérifie ta connexion et réessaie.')}busy=false;$('pcree').disabled=false};
+$('pai').onclick=()=>{$('cin').value='';$('cerr').hidden=true;$('cd').showModal()};$('cno').onclick=()=>$('cd').close();
+$('cf').onsubmit=async e=>{e.preventDefault();if(busy)return;const c=norm($('cin').value),no=s=>{$('cerr').textContent=s;$('cerr').hidden=false};if(!bonc(c))return no('Ce code n’est pas complet ou contient une erreur. Il a 20 lettres et chiffres.');
+ busy=true;$('cok').disabled=true;try{const k=await prep(c);await echange(k);cles=k;lie(c);ssl='À jour.';drawS();$('cd').close();toast('C’est relié. Les matchs sont là.')}catch(x){no(x?.s===404?'Aucun carnet avec ce code. Vérifie chaque caractère.':'Impossible de joindre le carnet en ligne. Vérifie ta connexion et réessaie.')}busy=false;$('cok').disabled=false};
+$('penv').onclick=()=>cp(`Code d’accès aux stats de Naïm : ${joli(code)}\nOuvre l’appli, puis « J’ai déjà un code » dans la partie Partage.\nhttps://samir6nop6-eng.github.io/stats-naim/`,'Code copié.',1);
+$('pquit').onclick=()=>{const c=code,k=cles;localStorage.removeItem(CKEY);code='';cles=null;drawS();draw();toast('Partage arrêté sur ce téléphone. Les matchs y restent.',()=>{cles=k;lie(c);synchro()})};
+if(API){addEventListener('online',synchro);document.addEventListener('visibilitychange',()=>document.visibilityState==='visible'&&synchro());setInterval(()=>document.visibilityState==='visible'&&synchro(),45000)}
+function goLocal(){mode='local';try{M=(JSON.parse(localStorage.getItem(KEY))||[]).filter(ok).map(clean)}catch(e){M=[]}try{P=cleanP(JSON.parse(localStorage.getItem(PKEY))||{})}catch(e){P={}}try{D=cleanD(JSON.parse(localStorage.getItem(DKEY))||{});code=API&&bonc(localStorage.getItem(CKEY)||'')?localStorage.getItem(CKEY):''}catch(e){}pok=true;drawP();draw();drawS();synchro()}
 function fail(){mode='err';$('state').textContent='Les matchs ne se chargent pas. Vérifie ta connexion, puis rouvre la page.';draw()}
 async function start(d){draw();
  try{db=await window.claude?.use?.('db')}catch(e){db=null}
