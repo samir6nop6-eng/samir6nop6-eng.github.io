@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Modern Delivery</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Modern Delivery"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#142B49"><meta name="format-detection" content="telephone=no,address=no,date=no"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' data: blob: https://data.geopf.fr https://photon.komoot.io https://valhalla1.openstreetmap.de https://overpass-api.de https://overpass.private.coffee https://api.openrouteservice.org; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Modern Delivery</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Modern Delivery"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#142B49"><meta name="format-detection" content="telephone=no,address=no,date=no"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png">
 <link rel="stylesheet" href="leaflet.css"><style>@font-face{font-family:"Inter";font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}@font-face{font-family:"Inter";font-weight:500;src:url(fonts/inter-latin-500-normal.woff2)}@font-face{font-family:"Inter";font-weight:600;src:url(fonts/inter-latin-600-normal.woff2)}@font-face{font-family:"Inter";font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}
 :root{color-scheme:light;--deep:#142B49;--blue:#2475D5;--orange:#FF9638;--green:#20A66A;--red:#DC4545;--yellow:#F2BB43;--grey:#8494A8;
 --bg:#F3F6FA;--card:#fff;--ink:#142B49;--soft:#53657C;--line:#E2E8F0;--fill:#EAF0F8;--link:#1C64BA;--field:#8C9BAE;--okink:#0E6B42;--okbg:#DDF3E8;--noink:#B22E2E;--nobg:#FCE6E6;--askink:#6B4A00;--askbg:#FDF1D3;--blbg:#E1EDFB;--map:#E6EDF6;--maproad:#F6F9FC;--bar:#BCD0E8;--shadow:0 1px 2px rgba(20,43,73,.06),0 6px 18px rgba(20,43,73,.07)}
@@ -157,7 +157,7 @@ window.WEB = true;
     dire(t, coupe) { if (!V) return false; if (coupe) V.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; if (voix) u.voice = voix; V.speak(u); return true; },
     bip(bon) { if (!son) return; const o = son.createOscillator(), g = son.createGain(), t = son.currentTime; o.frequency.value = bon ? 1500 : 320; g.gain.setValueAtTime(0.3, t); g.gain.exponentialRampToValueAtTime(0.001, t + (bon ? 0.15 : 0.45)); o.connect(g).connect(son.destination); o.start(); o.stop(t + 0.5); },
     google(id) { setTimeout(() => rep(id, '{"erreur":"absent"}'), 0); },
-    adresse(id, q, a, b) { go('ign', 260, id, 'https://data.geopf.fr/geocodage/search?limit=5&q=' + encodeURIComponent(q) + near(a, b)); },
+    adresse(id, q, a, b) { go('ign' + (this.voie = ((this.voie || 0) + 1) % 4), 120, id, 'https://data.geopf.fr/geocodage/search?limit=5&q=' + encodeURIComponent(q) + near(a, b)); },
     lieux(id, q, a, b) { go('osm', 1000, id, 'https://photon.komoot.io/api/?limit=5&lang=fr&q=' + encodeURIComponent(q) + near(a, b)); },
     camion(id, service, corps) { const u = 'https://valhalla1.openstreetmap.de/' + service, g = u + '?json=' + encodeURIComponent(corps); if (g.length < 7000) go('route', 1000, id, g); else go('route', 1000, id, u, post(corps, 'application/json')); },
     // Contrôle des ponts : serveur principal, puis serveur de secours, puis un dernier essai.
@@ -222,7 +222,7 @@ function health(e) {
   return L;
 }
 const worst = (e) => Math.max(...health(e).map((x) => (x[2] === null || x[2] === undefined ? 0 : x[5])), ...e.codes.map((c) => codeOf(c)[1]), 0);
-const stateWord = (e) => (e.codes.length ? `${e.codes.length} code${e.codes.length > 1 ? 's' : ''} défaut` : ['Rien à signaler', 'Un point à surveiller', 'Arrête-toi dès que possible'][worst(e)]);
+const stateWord = (e) => (worst(e) === 2 ? 'Arrêt nécessaire' : e.codes.length ? `${e.codes.length} code${e.codes.length > 1 ? 's' : ''} défaut` : ['Rien à signaler', 'Un point à surveiller', 'Arrête-toi dès que possible'][worst(e)]);
 const arc = (v, max, g0, g1, big, unit, name) => { const a = (x) => Math.PI * (1 - Math.max(0, Math.min(1, x / max))), P = (x, r) => `${(60 + r * Math.cos(a(x))).toFixed(1)} ${(62 - r * Math.sin(a(x))).toFixed(1)}`, seg = (x, y, c, w) => `<path d="M${P(x, 50)}A50 50 0 0 1 ${P(y, 50)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`; return `<div class="dial"><svg viewBox="0 0 120 70" aria-hidden="true">${seg(0, max, 'rgba(255,255,255,.18)', 9)}${g1 ? seg(g0, g1, 'rgba(32,166,106,.75)', 3).replaceAll('50 50 0', '50 50 0') : ''}${v > 0 ? seg(0, v, 'var(--orange)', 9) : ''}</svg><strong>${v === null ? '–' : fr(v)}</strong><span>${name}</span></div>`; };
 
 const allCodes = (d) => [...new Set([...d.confirmes, ...d.attente, ...d.permanents, ...d.anciens])];
@@ -533,10 +533,13 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-l]
 const RKEY = 'tournee-reelle-1';
 const freshR = () => ({ stops: [], start: null, back: true, res: null, next: 1, phase: 'docs', day: '' });
 let R = freshR(), cand = [], busy = '', note = '', wiping = false, noGps = false, asks = 0, wait = {}, posWait = null, ocr = null;
-try { const o = JSON.parse(localStorage.getItem(RKEY)); if (o && Array.isArray(o.stops)) R = { ...R, ...o }; } catch (e) {}
+try { const o = JSON.parse(localStorage.getItem(RKEY)); if (o && Array.isArray(o.stops)) { o.stops = o.stops.filter((s) => s && s.id && typeof s.label === 'string' && Number.isFinite(s.lat) && Number.isFinite(s.lon)); o.stops.forEach((s) => { s.from ||= {}; s.name ||= ''; }); if (!o.stops.length) { o.res = null; o.phase = 'docs'; } if (o.res && !Array.isArray(o.res.line)) o.res = null; R = { ...R, ...o }; } } catch (e) {}
 // Les versions précédentes gardaient un trajet voiture : on ne le montre plus.
 if (R.res && !/^(camion|ors)$/.test(R.res.src)) R.res = { none: true, km: 0, min: null, line: [], shut: [] };
-const keep = () => { try { localStorage.setItem(RKEY, JSON.stringify(R)); } catch (e) {} };
+let full = false;
+const keep = () => { try { localStorage.setItem(RKEY, JSON.stringify(R)); full = false; } catch (e) { if (!full) { full = true; trouble('Mémoire du téléphone pleine : la tournée ne s’enregistre plus. Garde l’appli ouverte et libère de la place.'); } } };
+function trouble(t) { let b = $('panne'); if (!b) { b = document.createElement('div'); b.id = 'panne'; b.setAttribute('role', 'alert'); b.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:99;background:#8E1F1F;color:#fff;padding:14px 16px;border-radius:14px;font-weight:600'; b.onclick = () => b.remove(); document.body.append(b); } b.textContent = t + ' (Touche pour fermer.)'; }
+window.addEventListener('error', (e) => { if (!e.error) return; trouble('Un problème est survenu, ta tournée est gardée. Si l’écran ne répond plus, ferme et rouvre l’appli.'); });
 window.reponse = (id, t) => { const f = wait[id]; delete wait[id]; if (f) { let o; try { o = JSON.parse(t); } catch (e) { o = { erreur: 'format' }; } f(o); } };
 const ask = (fn, ...args) => new Promise((ok) => { const id = ++asks; wait[id] = ok; Prise[fn](id, ...args); });
 window.dire = (t) => { note = t; render(); };
@@ -556,17 +559,67 @@ function cells(blocks) {
     const hs = w.map((x) => x.bbox.y1 - x.bbox.y0).sort((x, y) => x - y), h = hs[Math.floor(hs.length / 2)];
     let c = null;
     for (const x of w) {
-      if (!c || x.bbox.x0 - c.x1 > 1.1 * h) { c = { t: x.text, ...x.bbox, h }; out.push(c); }
-      else { c.t += ' ' + x.text; c.x1 = x.bbox.x1; c.y0 = Math.min(c.y0, x.bbox.y0); c.y1 = Math.max(c.y1, x.bbox.y1); }
+      if (!c || x.bbox.x0 - c.x1 > 1.1 * h) { c = { t: x.text, ...x.bbox, h, w: [{ t: x.text, ...x.bbox, o: x }] }; out.push(c); }
+      else { c.t += ' ' + x.text; c.w.push({ t: x.text, ...x.bbox, o: x }); c.x1 = x.bbox.x1; c.y0 = Math.min(c.y0, x.bbox.y0); c.y1 = Math.max(c.y1, x.bbox.y1); }
     }
   }
+  return tidy(out);
+}
+// Tableau : on cherche la ligne de titres, puis chaque mot va dans la colonne où il tombe.
+let HEADS = null;
+const TITLES = [['no', /^n[°ºo]?\.?$/i], ['trav', /^(?:trav[ée]es?|quai|emplacement|empl\.?|rack)$/i], ['nom', /^(?:clients?|destinataires?|nom|raison)$/i], ['adr', /^(?:adresses?|rue)$/i], ['ville', /^(?:villes?|cp|commune|localit[ée])$/i], ['n', /^(?:colis|nbcolis)$/i], ['kg', /^(?:poids|kgs?)$/i], ['cons', /^(?:consignes?|observations?|remarques?|instructions?|horaires?)$/i]];
+const CANON = { trav: ['travee', 'travees', 'quai', 'emplacement', 'rack'], nom: ['client', 'clients', 'destinataire', 'destinataires'], adr: ['adresse', 'adresses'], ville: ['ville', 'commune', 'localite'], n: ['colis'], kg: ['poids'], cons: ['consigne', 'consignes', 'observations', 'observation', 'remarques', 'instructions', 'horaire', 'horaires'] };
+const editD = (a, b) => { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++) q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = q; } return p[b.length]; };
+// Un titre mal lu d'une ou deux lettres compte quand même.
+const titleOf = (t) => { const e = TITLES.find((x) => x[1].test(t.replace(/[^A-Za-zÀ-ÿ°º]/g, ''))); if (e) return e[0]; const p = plainText(t).replace(/ /g, ''); if (p.length < 4) return ''; let k = '', low = 9; for (const c in CANON) for (const w of CANON[c]) { const d = editD(p, w); if (d <= (w.length > 9 ? 3 : w.length > 6 ? 2 : 1) && d < low) { low = d; k = c; } } return k; };
+function findHeads(C) {
+  const mid = (c) => (c.y0 + c.y1) / 2, all = C.flatMap((c) => (c.w || []).map((w) => ({ ...w, h: c.h }))), W = [];
+  // Deux titres collés : « Emplacementcolis ».
+  for (const w of all) { if (w.t.length > 8 && !titleOf(w.t) && !/\d/.test(w.t)) { let cut = 0; for (let i = 4; i < w.t.length - 3 && !cut; i++) if (titleOf(w.t.slice(0, i)) && titleOf(w.t.slice(i)) && titleOf(w.t.slice(0, i)) !== titleOf(w.t.slice(i))) cut = i; if (cut) { const x = w.x0 + (w.x1 - w.x0) * cut / w.t.length; W.push({ ...w, t: w.t.slice(0, cut), x1: x }, { ...w, t: w.t.slice(cut), x0: x }); continue; } } W.push(w); }
+  const name = (w) => (/\d/.test(w.t) ? '' : titleOf(w.t)), K = W.map((w) => [w, name(w)]).filter((x) => x[1] && x[1] !== 'no'); let best = null;
+  for (const [a] of K) { const L = K.filter(([w]) => Math.abs(mid(w) - mid(a)) < a.h * 0.8).sort((x, y) => x[0].x0 - y[0].x0), n = new Set(L.map((x) => x[1])).size; if (n >= 4 && n >= 0.8 * L.length - 1 && (!best || n > best.n)) best = { n, y: mid(a), L }; }
+  if (!best) return null; let out = [];
+  for (const [w, k] of best.L) { const p = out[out.length - 1]; if (p && p.k === k) { p.x1 = w.x1; continue; } if (out.some((o) => o.k === k)) continue; const nb = k === 'n' && W.find((q) => /^(?:nb|nbre|nombre)\.?$/i.test(q.t) && Math.abs(mid(q) - best.y) < w.h * 0.8 && q.x1 < w.x0 && w.x0 - q.x1 < 1.6 * w.h); out.push({ k, x0: nb ? nb.x0 : w.x0, x1: w.x1, y0: w.y0, y1: w.y1, h: w.h, t: w.t }); }
+  // Un titre inconnu garde sa colonne, pour ne pas mélanger son contenu avec la voisine.
+  W.filter((w) => Math.abs(mid(w) - best.y) < w.h * 0.8 && w.t.replace(/[^A-Za-zÀ-ÿ]/g, '').length > 3 && !name(w)).forEach((w, i) => { if (!out.some((o) => w.x0 < o.x1 + 0.9 * w.h && w.x1 > o.x0 - 0.9 * w.h)) out.push({ k: 'x' + i, x0: w.x0, x1: w.x1, y0: w.y0, y1: w.y1, h: w.h, t: w.t }); }); out.sort((p, q) => p.x0 - q.x0);
+  const no = W.find((w) => name(w) === 'no' && Math.abs(mid(w) - best.y) < w.h * 0.9 && w.x1 < out[0].x0); if (no) out.unshift({ k: 'no', ...no });
+  return { n: best.n, y: best.y, H: out };
+}
+const colAt = (T, w) => { const x = (w.x0 + w.x1) / 2; let k = ''; for (const h of T.H) if (x >= h.x0 - 0.7 * h.h) k = h.k; return k; };
+function tidy(C) {
+  const f = findHeads(C); if (f && (!HEADS || f.n >= HEADS.n)) HEADS = f; const T = HEADS; if (!T) return C; const out = []; out.T = T;
+  for (const c of C) {
+    if ((c.y0 + c.y1) / 2 < T.y + c.h * 0.7 || !c.w) { out.push(c); continue; } let cur = null;
+    for (const w of c.w) { const k = colAt(T, w); if (cur && (cur.k === k || w.x0 - cur.x1 < 0.3 * c.h)) { cur.t += ' ' + w.t; cur.w.push(w); cur.x1 = w.x1; cur.y0 = Math.min(cur.y0, w.y0); cur.y1 = Math.max(cur.y1, w.y1); } else { cur = { t: w.t, x0: w.x0, x1: w.x1, y0: w.y0, y1: w.y1, h: c.h, w: [w], k }; out.push(cur); } }
+  }
+  // Morceaux d'une même case, séparés par un grand blanc : on les recolle.
+  const mid = (c) => (c.y0 + c.y1) / 2; for (let i = 0; i < out.length; i++) { const c = out[i]; if (!c || !/^(?:ville|adr|nom|cons|kg)$/.test(c.k || '')) continue; for (let j = i + 1; j < out.length; j++) { const d = out[j]; if (!d || d.k !== c.k || Math.abs(mid(c) - mid(d)) > Math.min(c.h, d.h) * 0.6) continue; const [a, b] = c.x0 < d.x0 ? [c, d] : [d, c]; out[i] = Object.assign(c, { t: a.t + ' ' + b.t, w: [...a.w, ...b.w], x0: Math.min(a.x0, b.x0), x1: Math.max(a.x1, b.x1), y0: Math.min(a.y0, b.y0), y1: Math.max(a.y1, b.y1), h: Math.max(a.h, b.h) }); out[j] = null; } }
+  { const z = out.filter(Boolean); out.length = 0; out.push(...z); }
+  // Colonne sans titre connu mais remplie de codes comme B12 : c'est la travée.
+  if (!T.H.some((h) => h.k === 'trav')) for (const h of T.H.filter((q) => /^x/.test(q.k))) { const L = out.filter((c) => c.k === h.k); if (L.length > 2 && L.filter((c) => /^[A-Za-z]{1,2}[- ]?[\dOIl]{1,3}$/.test(c.t)).length > L.length * 0.6) { L.forEach((c) => { c.k = 'trav'; }); h.k = 'trav'; break; } }
   return out;
 }
 function addresses(blocks) {
-  const C = cells(blocks), out = [], mid = (c) => (c.y0 + c.y1) / 2;
+  const C = cells(blocks), hh = C.map((c) => c.h).sort((a, b) => a - b), hm1 = hh[hh.length >> 1] || 1, out = [], mid = (c) => (c.y0 + c.y1) / 2;
   const row = (p) => C.filter((c) => c !== p && c.x1 <= p.x0 + p.h && Math.abs(mid(c) - mid(p)) < p.h).sort((a, b) => b.x1 - a.x1);
   const above = (p, far) => C.filter((c) => c !== p && mid(c) < mid(p) - p.h * 0.5 && p.y0 - c.y1 < far * p.h && Math.abs(c.x0 - p.x0) < 3 * p.h).sort((a, b) => mid(b) - mid(a));
+  const T = C.T, inCol = (p, k) => C.filter((c) => c.k === k && Math.abs(mid(c) - mid(p)) < p.h * 0.95).sort((a, b) => a.x0 - b.x0);
   const label = (t) => /destinataire|livraison|livrer|client|exp[ée]diteur|[ée]metteur|bordereau|adresse|^t[ée]l(?![a-zà-ÿ])|t[ée]l[ée]phone/i.test(t);
+  // Dans un tableau, nom, adresse et ville sont sur la même ligne, jamais celle du dessus. Sans numéro lisible, le chauffeur vérifie.
+  if (T && T.H.some((h) => h.k === 'adr') && T.H.some((h) => h.k === 'ville')) {
+    const low = C.find((c) => /^\W*totaux?\b/i.test(c.t) && mid(c) > T.y + c.h * 3), V = C.filter((c) => c.k === 'ville' && !/^\W*totaux?\b/i.test(c.t)), N = {};
+    V.forEach((c) => { const m = POSTAL.exec(c.t); if (m) { const k = m[1].replace(/\s/g, '') + '|' + trim(m[2]); N[k] = (N[k] || 0) + 1; } }); const top = (Object.entries(N).sort((x, y) => y[1] - x[1])[0] || ['', 0]), [mc, mv] = top[0].split('|'), sure = top[1] >= Math.max(2, V.length * 0.4);
+    for (const p of C.filter((c) => c.k === 'adr' && /[a-zà-ÿ]{3}/i.test(c.t) && (!low || mid(c) < mid(low) - c.h * 0.5))) {
+      const v = inCol(p, 'ville')[0], nm = trim(inCol(p, 'nom').map((c) => c.t).join(' ').replace(/^[^A-Za-zÀ-ÿ0-9]+/, '')); if (!v && !nm) continue;
+      // Pied de page, signature, mentions : ni ville reconnue, ni numéro de rue. Ce n'est pas une livraison.
+      const town = (t) => sure && editD(plainText(t).replace(/[\d ]/g, ''), plainText(mv).replace(/[\d ]/g, '')) <= 2; if (!(v && (POSTAL.test(v.t) || town(v.t))) && !(NUMBER.test(p.t) && nm)) continue;
+      const m = v && POSTAL.exec(v.t); let code = m ? m[1].replace(/\s/g, '') : '', city = m ? trim(m[2]) : '', ask = false;
+      // Même ville mais code postal mal lu : celui des autres lignes.
+      if (sure && code !== mc && v && editD(plainText(v.t).replace(/[\d ]/g, ''), plainText(mv).replace(/[\d ]/g, '')) <= 2) { code = mc; city = mv; } if (!code) { if (!v && !sure) continue; code = sure ? mc : ''; city = sure ? mv : trim((v || { t: '' }).t); ask = true; }
+      const t = trim(p.t), z = NUMBER.exec(t); out.push({ code, read: trim(`${z ? trim(z[1]) : t} ${code} ${city}`), numAsk: ask || !z, name: nm.length > 2 && !label(nm) ? nm : '', sender: false, x0: p.x0, y: mid(p), h: Math.min(p.h, 1.6 * hm1), n: null, kg: null });
+    }
+    if (out.length) return out;
+  }
   for (const p of C) {
     const m = POSTAL.exec(p.t); if (!m) continue;
     const code = m[1].replace(/\s/g, ''), city = trim(m[2].replace(/\s+(t[ée]l|colis|poids|france|cedex).*$/i, ''));
@@ -576,7 +629,7 @@ function addresses(blocks) {
     const before = trim(from.t.slice(0, from.t.indexOf(st[1])).replace(/^(?:\d+\s+)?(?:[A-Z]{1,2}[- ]?[\dO]{1,3}\s+)?/, ''));
     const near = [before, ...above(from, 1.8).slice(0, 1).map((c) => c.t), ...row(from).slice(0, 1).map((c) => c.t)].filter((t) => !NUMBER.test(t) && !POSTAL.test(t)).map((t) => trim(t.replace(/^(?:\d+\s+)?(?:[A-Z]{1,2}[- ]?[\dO]{1,3}\s+)?/, '')));
     const head = above(from, 14).find((c) => /destinataire|livraison|livrer|exp[ée]diteur|[ée]metteur/i.test(c.t));
-    out.push({ code, read: `${trim(st[1])} ${code} ${city}`, name: near.find((t) => /^[^\d]{3,40}$/.test(t) && !label(t)) || '', sender: !!head && /exp[ée]diteur|[ée]metteur/i.test(head.t), x0: from.x0, y: mid(p), h: p.h, n: null, kg: null });
+    out.push({ code, read: `${trim(st[1])} ${code} ${city}`, name: near.find((t) => /^[^\d]{3,40}$/.test(t) && !label(t)) || '', sender: !!head && /exp[ée]diteur|[ée]metteur/i.test(head.t), x0: from.x0, y: p.h > 1.6 * hm1 && from !== p && from.h <= 1.6 * hm1 ? mid(from) : mid(p), h: Math.min(p.h, 1.6 * hm1), n: null, kg: null });
   }
   return out;
 }
@@ -585,6 +638,9 @@ const HR = '(\\d{1,2})\\s*(?:[hH:]|heures?)\\s*(\\d{2})?';
 const hm = (h, m) => { const v = +h * 60 + (+m || 0); return +h < 24 && (+m || 0) < 60 ? v : null; };
 const hhmm = (m) => { m = Math.round(m); return `${Math.floor(m / 60) % 24} h ${String(m % 60).padStart(2, '0')}`; };
 function windowOf(t) {
+  // « Pas avant 10 h » et « fermé de 12 h à 14 h » veulent dire le contraire de ce que disent les heures seules.
+  { const no = new RegExp('(?:pas|jamais|rien|non)\\s+(avant|apr[èe]s)\\s*' + HR, 'i').exec(t); if (no) { const v = hm(no[2], no[3]); if (v !== null) return /avant/i.test(no[1]) ? [v, 1440] : [0, v]; }
+    if (/ferm[ée]|sauf|pause|absent/i.test(t)) { const f = new RegExp('(?:ferm[ée]e?s?|ferme|absente?)\\s+(avant|apr[èe]s|[àa]|d[èe]s|jusqu.?[àa])\\s*' + HR + '(?!\\s*(?:-|–|à|et))', 'i').exec(t), v = f && hm(f[2], f[3]); return !f || v === null ? null : /avant|jusqu/i.test(f[1]) ? [v, 1440] : [0, v]; } }
   let m = new RegExp(HR + '\\s*(?:-|–|à|a|et|/)\\s*' + HR, 'i').exec(t); if (m) { const a = hm(m[1], m[2]), b = hm(m[3], m[4]); if (a !== null && b !== null && b > a) return [a, b]; }
   const one = (w) => { const k = new RegExp('(?:' + w + ')\\s*' + HR, 'i').exec(t); return k ? hm(k[1], k[2]) : null; };
   const lo = one('apr[èe]s|[àa] partir de|d[èe]s'), hi = one('avant|jusqu.?[àa]|max\\.?|au plus tard');
@@ -595,8 +651,8 @@ function windowOf(t) {
 }
 const palOf = (t) => { const m = /(\d{1,2})\s*pal(?:ettes?)?\b/i.exec(t); return m && +m[1] ? +m[1] : null; };
 const volOf = (t) => { const m = /(\d{1,2}(?:[.,]\d{1,2})?)\s*m[3³]/i.exec(t); return m ? parseFloat(m[1].replace(',', '.')) : null; };
-const COLIS = /(\d{1,3})\s*colis\b|\bcolis\s*:?\s*(\d{1,3})\b/i, KILO = /(\d{1,5}(?:[.,]\d{1,2})?)\s*kgs?\b/i;
-const kilo = (t) => { const m = KILO.exec(t); return m ? parseFloat(m[1].replace(',', '.')) : null; };
+const COLIS = /(\d{1,3})\s*colis\b|\bcolis\s*:?\s*(\d{1,3})\b/i, KILO = /(?<![\d.,])(\d{1,2}[ \u00a0\u202f]\d{3}(?:[.,]\d{1,2})?|\d{1,5}(?:[.,]\d{1,2})?)\s*kgs?\b/i, toKg = (t) => { const v = parseFloat(String(t).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); return v <= 26000 ? v : null; };
+const kilo = (t) => { const m = KILO.exec(t); return m ? toKg(m[1]) : null; };
 const count = (t) => { const m = COLIS.exec(t); return m ? +(m[1] || m[2]) : null; };
 // Travée du dépôt où attend la marchandise : « Travée B12 », ou une cellule sous la colonne « Travée ».
 const TRAV = /(?:trav(?:[ée]es?)?\.?|quai|emplacement|empl\.?|rack)\s*(?:n[°o]\s*)?[:.]?\s*([A-Z]{1,2}\s?[-.\/]?\s?[\dOIl]{1,3}[A-Z]?|\d{1,3}(?:[-.\/]\d{1,3})?[A-Z]?)(?!\s*[\dhH:])/i;
@@ -608,7 +664,8 @@ function bays(C, list, H0) {
   for (const a of list) {
     const row = C.filter((c) => Math.abs(mid(c) - a.y) < a.h * 0.9); let v = null;
     for (const c of row) { const m = TRAV.exec(c.t); if (m && (v = travClean(m[1]))) break; }
-    if (!v) for (const h of H) { const [x0, x1] = spot(h), in1 = row.filter((c) => mid(c) > mid(h) && c.x0 < x1 + 1.2 * h.h && c.x1 > x0 - 1.2 * h.h).sort((p, q) => Math.abs(p.x0 - x0) - Math.abs(q.x0 - x0));
+    const mine = C.T && C.T.H.some((h) => h.k === 'trav') ? row.filter((c) => c.k === 'trav') : null; if (!v && mine) for (const c of mine) for (const t of [c.t.replace(/\s/g, ''), ...c.t.split(/\s+/)]) if (!v) v = travClean(t);
+    if (!v && !mine) for (const h of H) { const [x0, x1] = spot(h), in1 = row.filter((c) => mid(c) > mid(h) && c.x0 < x1 + 1.2 * h.h && c.x1 > x0 - 1.2 * h.h).sort((p, q) => Math.abs(p.x0 - x0) - Math.abs(q.x0 - x0));
       for (const c of in1) { // la cellule seule, ou collée au numéro de ligne et au nom du client
         const w = c.t.split(/\s+/), k = (c.x1 - c.x0) / Math.max(1, c.t.length); let at = c.x0;
         for (const t of w) { const cx = at + t.length * k / 2; at += (t.length + 1) * k; if (cx > x0 - h.h && cx < x1 + h.h && (v = travClean(t))) break; } if (v) break; } if (v) break; }
@@ -618,9 +675,11 @@ function bays(C, list, H0) {
 }
 // Sur un même document, les travées s'écrivent toutes pareil : un zéro lu deux fois se corrige, le reste se signale.
 function sameBays(list) {
+  // « 618 » au milieu de codes comme B12 : le G ou le B a été pris pour un chiffre.
+  { const Z = list.filter((c) => c.trav), l = Z.filter((c) => /^[A-Z]\d{1,2}$/.test(c.trav)).length; if (l > 1) Z.forEach((c) => { if (/^[01568]\d{2}$/.test(c.trav)) { c.trav += ' ?'; c.travOk = true; } }); }
   const L = list.filter((c) => c.trav), form = (t) => t.replace(/[A-Z]/g, 'L').replace(/\d/g, '9'), N = {}; if (L.length < 3) return; L.forEach((c) => { N[form(c.trav)] = (N[form(c.trav)] || 0) + 1; });
   const [f, k] = Object.entries(N).sort((a, b) => b[1] - a[1])[0]; if (k < L.length / 2) return;
-  L.forEach((c) => { if (form(c.trav) === f) return; const t = c.trav.replace('00', '0'); c.trav = form(t) === f ? t : c.trav + ' ?'; });
+  L.forEach((c) => { if (c.travOk || form(c.trav) === f) return; const t = c.trav.replace('00', '0'); c.trav = form(t) === f ? t : c.trav + ' ?'; });
 }
 // Lit les colis et le poids : sur la ligne de l’adresse dans un bordereau, sur toute la page s’il n’y a qu’un destinataire.
 function quantities(blocks, list, part, H0) {
@@ -628,8 +687,9 @@ function quantities(blocks, list, part, H0) {
   const heads = (re) => C.filter((c) => c.t.length < 24 && re.test(c.t) && !/\d/.test(c.t));
   const hc = [...heads(/colis/i), ...((H0 && H0.n) || [])], hk = [...heads(/poids|\bkg\b/i), ...((H0 && H0.kg) || [])];
   const under = (c, H) => H.some((h) => mid(c) > mid(h) + h.h * 0.5 && cx(c) > h.x0 - 1.5 * h.h && cx(c) < h.x1 + 1.5 * h.h);
-  const plain = (c) => /^\d{1,5}(?:[.,]\d{1,2})?$/.test(c.t.trim()) ? parseFloat(c.t.replace(',', '.')) : null;
-  const pick = (cellsIn, re, H, whole) => { for (const c of cellsIn) { const v = re(c.t); if (v !== null) return v; } for (const c of cellsIn) if (under(c, H)) { const v = plain(c); if (v !== null && (!whole || v < 1000)) return v; } return null; };
+  const plain = (c) => /^(?:\d{1,5}|\d{1,2}[ \u00a0\u202f]\d{3})(?:[.,]\d{1,2})?$/.test(c.t.trim()) ? toKg(c.t) : null;
+  const pick = (cellsIn, re, H, whole) => { for (const c of cellsIn) { const v = re(c.t); if (v !== null) return v; } for (const c of cellsIn) if (own(c, H)) { const v = plain(c); if (v !== null && (!whole || v < 1000)) return v; } return null; };
+  const T = C.T, own = (c, H) => (T && T.H.some((h) => h.k === 'n') && T.H.some((h) => h.k === 'kg') && c.k ? c.k === (H === hc ? 'n' : 'kg') : under(c, H) && (H === hc ? hk : hc).every((o) => { const d = (h) => Math.min(Math.abs(h.x0 - c.x0), Math.abs(h.x1 - c.x1), Math.abs((h.x0 + h.x1) / 2 - cx(c))); return !under(c, [o]) || H.some((h) => d(h) <= d(o)); }));
   const to = list.filter((a) => !a.sender);
   for (const a of list) {
     const line = C.filter((c) => Math.abs(mid(c) - a.y) < a.h && c.x0 > a.x0);
@@ -643,13 +703,17 @@ function quantities(blocks, list, part, H0) {
     for (const t of T) { const line = [t, ...C.filter((c) => c !== t && c.x0 > t.x0 && Math.abs(mid(c) - mid(t)) < t.h)]; list.tn ??= pick(line, count, hc, false); list.tk ??= pick(line, kilo, hk); }
     const go = C.map((c) => /d[ée]part/i.test(c.t) && new RegExp(HR).exec(c.t)).find(Boolean); if (go) list.leave = hm(go[1], go[2]);
   }
-  if (!part && to.length === 1 && to[0].n === null && to[0].kg === null) {
+  if (!part && !C.T && to.length === 1 && to[0].n === null && to[0].kg === null) {
     const total = C.filter((c) => /total/i.test(c.t)), rows = total.flatMap((t) => [t, ...C.filter((c) => c !== t && c.x0 > t.x0 && Math.abs(mid(c) - mid(t)) < t.h)]);
     const add = (re, H) => { const v = C.filter((c) => under(c, H) && !rows.includes(c)).map((c) => { const k = re(c.t); return k === null ? plain(c) : k; }).filter((x) => x !== null); return v.length ? v.reduce((x, y) => x + y, 0) : null; };
     const n = pick(rows, count, hc, true) ?? add(count, hc) ?? pick(C, count, []), k = pick(rows, kilo, hk) ?? add(kilo, hk) ?? pick(C, kilo, []);
     to[0].n = n; to[0].kg = k;
+    // Une ligne d'article avec un poids mais sans nombre de colis (ou l'inverse) : la somme serait fausse, on demande.
+    if (hc.length && hk.length && !rows.length) { const L = (H) => C.filter((c) => own(c, H) && plain(c) !== null), a = L(hc), b = L(hk), alone = (p, q) => p.some((c) => !q.some((e) => Math.abs(mid(e) - mid(c)) < c.h * 0.9)); if (a.length && b.length) { if (alone(b, a)) to[0].n = null; if (alone(a, b)) to[0].kg = null; } }
+    for (const c of C) if (!to[0].win && !/d[ée]part|date|imprim|[ée]dit/i.test(c.t)) { const w = windowOf(c.t); if (w) { to[0].win = w; to[0].note ||= trim(c.t); } }
   }
   bays(C, list, H0);
+  if (C.T) for (const a of list) { a.conf = {}; for (const k of ['n', 'kg', 'trav']) { const L = C.filter((c) => c.k === k && Math.abs(mid(c) - a.y) < a.h * 0.9).flatMap((c) => c.w).filter((w) => /\d/.test(w.t)); if (L.length) a.conf[k] = Math.round(Math.min(...L.map((w) => (w.o && w.o.confidence) ?? 100))); } }
   for (const a of list) if (a.n !== null && (a.n < 1 || a.n > 999 || a.n % 1)) a.n = null;
   return list;
 }
@@ -682,14 +746,18 @@ function rank(list, q) {
   const pts = (x) => (code && x.cp === code ? 4 : code && x.cp ? -4 : 0) + (no ? (new RegExp('^' + no + '\\b').test(x.label) ? 3 : -1) : 0) + (x.also ? 1 : 0) + (R.start && crow(R.start, x) < NEAR ? 2 : 0) + (x.src === 'Google' ? 0.5 : 0);
   return list.map((x, i) => [pts(x) - i * 0.05, x]).sort((a, b) => b[0] - a[0]).map((p) => p[1]).slice(0, 5);
 }
-const known = (h) => R.stops.find((s) => s.label === h.label || (metres(s, h) < 15 && plainText(s.label).split(' ')[0] === plainText(h.label).split(' ')[0]));
+const known = (h) => R.stops.find((s) => !(s.done && R.day && R.day !== today()) && (s.label === h.label || (metres(s, h) < 15 && plainText(s.label).split(' ')[0] === plainText(h.label).split(' ')[0])));
+const SHORT = { dr: 'docteur', st: 'saint', ste: 'sainte', gal: 'general', mal: 'marechal', pdt: 'president', cdt: 'commandant' }, WAYS = /^(?:rue|avenue|av|ave|boulevard|bd|blvd|place|chemin|impasse|allee|allees|route|rte|cours|quai|square|montee|passage|voie|esplanade|promenade|faubourg|bis|ter|quater|les|des|aux|sur|parc|zone)$/;
+const roadWords = (t) => plainText(t.replace(/\b\d{5}\b.*$/, '')).split(' ').map((w) => SHORT[w] || w).filter((w) => w.length > 2 && !/^\d/.test(w) && !WAYS.test(w));
+function sameRoad(a, b) { const A = roadWords(a), B = roadWords(b); if (!A.length || !B.length) return true; return A.filter((w) => B.some((x) => x === w || editD(w, x) <= (w.length > 6 ? 2 : w.length > 4 ? 1 : 0))).length >= A.length * 0.6; }
 async function locateAddress(c) {
-  let o = await search(c.read, ['google', 'adresse']);
+  let o = await (c.pre || search(c.read, ['google', 'adresse'])); c.pre = null;
   if (!o.list.length && c.name) o = await search(`${c.name} ${c.read.replace(/^.*?(\d{5})/, '$1')}`, ['google', 'lieux']);
   c.opts = rank(o.list, c.read); c.hit = c.opts[0] || null; c.more = false;
   const h = c.hit, code = (c.read.match(/\b\d{5}\b/) || [])[0], no = (c.read.match(/^\s*(\d{1,4})\b/) || [])[1];
   c.sure = !!h && h.num && (!code || h.cp === code) && (!no || new RegExp('^' + no + '\\b').test(h.label)) && (h.also || h.src === 'Google' || h.score >= 0.7);
-  c.why = !h ? (o.down ? 'Pas de réponse. Vérifie Internet.' : 'Adresse introuvable, corrige-la.') : c.sure ? '' : 'À vérifier avant d’ajouter';
+  const other = !!h && !sameRoad(c.read, h.label); if (c.numAsk || other) c.sure = false;
+  c.why = !h ? (o.down ? 'Pas de réponse. Vérifie Internet.' : 'Adresse introuvable, corrige-la.') : c.sure ? '' : other ? 'La rue trouvée n’est pas celle du bordereau' : c.numAsk ? 'Numéro de rue mal lu : compare avec le bordereau' : 'À vérifier avant d’ajouter';
   c.dup = !!h && !!known(h);
   c.on = !!h && c.sure && !c.sender && !c.dup;
 }
@@ -705,9 +773,12 @@ function clean(c, keepBars, wide) {
   for (let by = 0; by < bh; by++) for (let bx = 0; bx < bw; bx++) { hist.fill(0); let n = 0; for (let y = by * B; y < Math.min(H, by * B + B); y += 2) for (let q = bx * B; q < Math.min(W, bx * B + B); q += 2) { hist[g[y * W + q]]++; n++; } let a = 0, v = 255; while (v > 0 && (a += hist[v]) < n * 0.15) v--; bg[by * bw + bx] = Math.max(40, v); }
   for (let y = 0; y < H; y++) { const fy = Math.max(0, Math.min(bh - 1.001, y / B - 0.5)), y0 = fy | 0, ty = fy - y0; for (let q = 0; q < W; q++) { const fx = Math.max(0, Math.min(bw - 1.001, q / B - 0.5)), x0 = fx | 0, tx = fx - x0, i = y0 * bw + x0, i2 = Math.min(bh - 1, y0 + 1) * bw + x0, r = Math.min(bw - 1, x0 + 1) - x0; const b = (bg[i] * (1 - tx) + bg[i + r] * tx) * (1 - ty) + (bg[i2] * (1 - tx) + bg[i2 + r] * tx) * ty; g[y * W + q] = Math.min(255, g[y * W + q] / b * 262); } }
   // Angle de la feuille : celui où les lignes de texte tombent le mieux à l'horizontale.
-  const s = Math.max(1, Math.round(W / 1000)), P = []; for (let y = 0; y < H; y += s) for (let q = 0; q < W; q += s) if (g[y * W + q] < 150) P.push(q - W / 2, y - H / 2);
+  const s = Math.max(1, Math.round(W / 1000)), P = [], tone = Array.from(bg).sort((a, b) => a - b), dim = tone[Math.floor(tone.length * 0.6)] * 0.62, out = (bx, by) => { for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const X = bx + i, Y = by + j; if (X >= 0 && Y >= 0 && X < bw && Y < bh && bg[Y * bw + X] < dim) return true; } return false; }, skip = new Uint8Array(bw * bh);
+  for (let by = 0; by < bh; by++) for (let bx = 0; bx < bw; bx++) skip[by * bw + bx] = bx < 1 || by < 1 || bx > bw - 3 || by > bh - 3 || out(bx, by) ? 1 : 0;
+  for (let y = 0; y < H; y += s) for (let q = 0; q < W; q += s) if (g[y * W + q] < 150 && !skip[((y / B) | 0) * bw + ((q / B) | 0)]) P.push(q - W / 2, y - H / 2);
   const score = (a) => { const sn = Math.sin(a), cs = Math.cos(a), n = Math.ceil((H + W) / s) + 2, r = new Float32Array(n), o = n / 2; for (let i = 0; i < P.length; i += 2) r[(((P[i + 1] * cs - P[i] * sn) / s) + o) | 0]++; let t = 0; for (let i = 1; i < n; i++) t += (r[i] - r[i - 1]) ** 2; return t; };
-  let best = 0, top = score(0) * 1.02; for (const [w, st] of [[8, 0.5], [0.5, 0.1]]) { const m = best; for (let d = m - w; d <= m + w + 1e-6; d += st) { const t = score(d * Math.PI / 180); if (t > top) { top = t; best = d; } } }
+  let best = 0, top = score(0); const flat = top * 1.02; for (const [w, st] of [[8, 0.2], [0.2, 0.05]]) { const m = best; for (let d = m - w; d <= m + w + 1e-6; d += st) { const t = score(d * Math.PI / 180); if (t > top) { top = t; best = d; } } }
+  if (top < flat) best = 0;
   for (let j = 0, i = 0; j < g.length; j++, i += 4) p.data[i] = p.data[i + 1] = p.data[i + 2] = g[j]; x.putImageData(p, 0, 0);
   // Feuille très penchée : on cherche jusqu'à 42 degrés.
   if (wide) { best = 0; top = 0; for (let d = -42; d <= 42; d += 0.5) { const t = score(d * Math.PI / 180); if (t > top) { top = t; best = d; } } const m = best; for (let d = m - 0.5; d <= m + 0.5; d += 0.1) { const t = score(d * Math.PI / 180); if (t > top) { top = t; best = d; } } }
@@ -719,12 +790,121 @@ function clean(c, keepBars, wide) {
   for (let j = 0, i = 0; j < g.length; j++, i += 4) if (kill[j]) p.data[i] = p.data[i + 1] = p.data[i + 2] = 255; x.putImageData(p, 0, 0);
 }
 const wordsOf = (blocks) => { let n = 0; for (const b of blocks || []) for (const p of b.paragraphs) for (const l of p.lines) for (const w of l.words) if (w.confidence > 70 && /[a-zà-ÿ0-9]{3}/i.test(w.text)) n++; return n; };
+// --- Relecture ciblée : on compte les signes à l'encre dans la case, puis on relit les cases douteuses.
+// Un « 11 » lu « 1 », ou un chiffre seul jamais lu, se voit tout de suite.
+function inkIn(cv, x0, y0, x1, y1, h) {
+  x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); x1 = Math.min(cv.width, Math.ceil(x1)); y1 = Math.min(cv.height, Math.ceil(y1)); const W = x1 - x0, H = y1 - y0; if (W < 4 || H < 4) return [];
+  const d = cv.getContext('2d', { willReadFrequently: true }).getImageData(x0, y0, W, H).data, on = (x, y) => d[(y * W + x) * 4] < 170, seen = new Uint8Array(W * H), out = [];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { if (seen[y * W + x] || !on(x, y)) continue;
+    const st = [[x, y]], b = { x0: x, x1: x, y0: y, y1: y, n: 0 }; seen[y * W + x] = 1;
+    while (st.length) { const [u, v] = st.pop(); b.n++; b.x0 = Math.min(b.x0, u); b.x1 = Math.max(b.x1, u); b.y0 = Math.min(b.y0, v); b.y1 = Math.max(b.y1, v); for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) { const p = u + i, q = v + j; if (p >= 0 && q >= 0 && p < W && q < H && !seen[q * W + p] && on(p, q)) { seen[q * W + p] = 1; st.push([p, q]); } } }
+    out.push({ x0: b.x0 + x0, x1: b.x1 + x0 + 1, y0: b.y0 + y0, y1: b.y1 + y0 + 1, n: b.n }); }
+  // Signes seulement : ni poussière, ni reste de trait, ni bout de la ligne voisine.
+  return out.filter((b) => b.y1 - b.y0 > h * 0.55 && b.y1 - b.y0 < h * 2 && b.x1 - b.x0 > 1 && b.x1 - b.x0 < h * 2 && (b.y1 - b.y0) / (b.x1 - b.x0) < 12 && b.y0 > y0 && b.y1 < y1).sort((a, b) => a.x0 - b.x0);
+}
+// Une virgule entre deux chiffres : petit signe posé en bas de la ligne.
+function commaIn(cv, B, h) {
+  const b = boxOf(B), x0 = Math.max(0, b.x0), y0 = Math.max(0, b.y0), W = b.x1 - x0, H = Math.min(cv.height - y0, Math.round(b.y1 - y0 + h * 0.4)), d = cv.getContext('2d', { willReadFrequently: true }).getImageData(x0, y0, W, H).data;
+  for (let i = 1; i < B.length; i++) { const l = B[i - 1].x1 - x0, r = B[i].x0 - x0; if (r - l < h * 0.12) continue; let low = 0, high = 0; for (let y = 0; y < H; y++) for (let x = l; x < r; x++) if (d[(y * W + x) * 4] < 175) { if (y > (b.y1 - y0) * 0.72) low++; else high++; } if (low >= Math.max(4, h * h * 0.012) && high <= low * 0.25) return true; } return false;
+}
+const boxOf = (B) => ({ x0: Math.min(...B.map((b) => b.x0)), x1: Math.max(...B.map((b) => b.x1)), y0: Math.min(...B.map((b) => b.y0)), y1: Math.max(...B.map((b) => b.y1)) });
+function bigger(cv, b, px = 46) { const h = b.y1 - b.y0, k = Math.min(5, px / h), m = 5, o = 26, z = document.createElement('canvas'), w = b.x1 - b.x0; z.width = Math.round((w + 2 * m) * k + 2 * o); z.height = Math.round((h + 2 * m) * k + 2 * o); const x = z.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, z.width, z.height); x.imageSmoothingQuality = 'high'; x.drawImage(cv, b.x0 - m, b.y0 - m, w + 2 * m, h + 2 * m, o, o, (w + 2 * m) * k, (h + 2 * m) * k); return z; }
+// Seul le « 1 » est aussi étroit : si la lecture échoue sur « 11 », la forme suffit.
+const ones = (B) => (B.length && Math.min(...B.map((g) => g.y1 - g.y0)) > Math.max(12, 0.85 * Math.max(...B.map((g) => g.y1 - g.y0))) && B.every((g) => (g.x1 - g.x0) < (g.y1 - g.y0) * 0.52) ? '1'.repeat(B.length) : '');
+// Signe par signe, deux avis d'accord pour chacun.
+async function byOne(P, B, chars) { let o = ''; for (const g of B) { const N = []; for (const px of [46, 62]) N.push((await P.cell(bigger(P.page(), g, px), '10', chars)).replace(/\s/g, '')); if (N[0].length === 1 && N[0] === N[1]) o += N[0]; else if (ones([g])) o += '1'; else return ''; } return o; }
+// Lit un groupe de signes à trois tailles. Une réponse compte seulement si elle a autant de caractères que de signes à l'encre.
+// Rend les réponses, la plus fréquente d'abord : deux avis différents seront départagés par le total du bordereau, ou par le chauffeur.
+async function readInk(P, B, chars, old) {
+  const cv = P.page(), b = boxOf(B), N = {}; for (const [px, mode] of [[46, '7'], [34, '8'], [62, B.length === 1 ? '10' : '7']]) { const t = (await P.cell(bigger(cv, b, px), mode, chars)).replace(/\s/g, ''); if (t.length === B.length) N[t] = (N[t] || 0) + 1; }
+  const L = Object.entries(N).sort((x, y) => y[1] - x[1]); return L.length && (L[0][1] > 1 || L.length > 1) ? Object.assign(L.map((x) => x[0]), { split: L[0][1] < 2 || L.length > 1 }) : [(old == null || /^1*$/.test(String(old)) ? ones(B) : '') || await byOne(P, B, chars)].filter(Boolean);
+}
+// Les signes d'une colonne sur une ligne : le groupe le plus proche du titre, sans déborder sur les cellules voisines.
+function inkUnder(P, C, a, head) {
+  const mid = (c) => (c.y0 + c.y1) / 2, h = a.h, inH = (c) => c.x1 > head.x0 - 1.2 * head.h && c.x0 < head.x1 + 1.2 * head.h; let l = head.x0 - 2.2 * head.h, r = head.x1 + 2.2 * head.h;
+  const tops = C.filter((c) => c !== head && head.y0 > -1e5 && Math.abs(mid(c) - mid(head)) < head.h); for (const t of tops) { if (t.x1 <= head.x0) l = Math.max(l, t.x1 - t.h); if (t.x0 >= head.x1) r = Math.min(r, t.x0 - 0.2 * t.h); }
+  if (head.k && C.T) { const i = C.T.H.indexOf(head), nx = C.T.H[i + 1], pv = C.T.H[i - 1]; l = head.x0 - 0.7 * head.h; r = nx ? nx.x0 - 0.25 * head.h : head.x1 + 4 * head.h; if (pv) l = Math.max(l, pv.x1); }
+  const cy = a.y; for (const c of C) if (Math.abs(mid(c) - cy) < h * 0.9 && !(head.k && c.k ? c.k === head.k : inH(c))) { if (c.x1 <= head.x0) l = Math.max(l, c.x1 + 2); if (c.x0 >= head.x1) r = Math.min(r, c.x0 - 2); }
+  const B = inkIn(P.page(), l, cy - h * 0.95, r, cy + h * 0.95, h), G = []; for (const b of B) { const g = G[G.length - 1]; if (g && b.x0 - g[g.length - 1].x1 < h * (head.k === 'kg' ? 1.6 : 0.7)) g.push(b); else G.push([b]); }
+  const cx = (head.x0 + head.x1) / 2, far = (g) => { const b = boxOf(g); return Math.max(0, b.x0 - cx, cx - b.x1); }; return G.sort((p, q) => far(p) - far(q))[0] || null;
+}
+const letters = (t) => String(t).replace(/[^0-9A-Za-zÀ-ÿ]/g, '');
+const formOf = (t) => t.replace(/[A-Z]/g, 'L').replace(/\d/g, '9');
+// Un « 11 rue » lu « 1 rue » mène à la mauvaise porte. On compare chaque numéro à l'encre avant de chercher l'adresse.
+const ROAD = new RegExp('^' + STREET, 'i');
+async function checkNumbers(P, first) {
+  if (!first.cell || !first.page) return; const cv = first.page(); P.doubt = [];
+  for (const c of cells(P)) for (let i = 0; i < c.w.length; i++) {
+    if (!ROAD.test(c.w[i].t) || c.w[i].t.length < 2) continue; let k = i - 1; if (k > 0 && /^(?:bis|ter|quater|[a-d]),?$/i.test(c.w[k].t)) k--;
+    const lost = i === 0, w = lost ? c.w[0] : c.w[k]; if (!w || (!lost && !/\d/.test(w.t) && !(k === 0 && letters(w.t).length < 4))) continue; if (/\d\s*[-\/]\s*\d|[a-z]$/i.test(w.t) && /\d/.test(w.t)) continue;
+    const y = (w.y0 + w.y1) / 2, h = c.h, left = k > 0 ? c.w[k - 1].x1 + 1 : w.x0 - 3.2 * h, right = lost ? w.x0 - 1 : c.w[k + 1].x0 - 1, all = inkIn(cv, left, y - h * 0.95, right, y + h * 0.95, h), B = []; let edge = right;
+    for (const b of all.reverse()) { if (edge - b.x1 > h * 0.75) break; B.unshift(b); edge = b.x0; }
+    if (!B.length || B.length > 4 || (/^\d+$/.test(letters(w.t)) && letters(w.t).length === B.length)) continue;
+    const t = await readInk(first, B, '0123456789', letters(w.t).replace(/[Il]/g, '1')), ok = t.length === 1 && !t.split && /^[1-9]\d*$/.test(t[0]);
+    if (ok) w.o.text = lost ? t[0] + ' ' + w.t : t[0]; else if (/\d/.test(w.t)) P.doubt.push(y);
+  }
+}
+async function recheck(P, list, off) {
+  if (!P.cell || !P.page || list.length < 2) return; const C = cells(P), mid = (c) => (c.y0 + c.y1) / 2, rows = list.filter((a) => !a.sender), top = Math.min(...rows.map((a) => a.y));
+  const head = (re) => C.filter((c) => c.t.length < 18 && re.test(c.t) && !/\d/.test(c.t) && mid(c) < top).sort((a, b) => mid(b) - mid(a))[0];
+  const Th = (k) => (C.T ? C.T.H.find((h) => h.k === k) : null);
+  const Hq = { n: Th('n') || head(/^\W*(?:nb|nbre|nombre)?\.?\s*(?:de\s+)?colis\W*$/i), kg: Th('kg') || head(/^\W*(?:poids|kg)\b/i) }, Ht = Th('trav') || head(/^\W*(?:trav[ée]es?|emplacement|quai|rack)\W*$/i);
+  // « 340 kg » dans la case : seuls les signes placés avant l'unité comptent. Sans unité repérée, on garde la première lecture.
+  const UNIT = /^(?:kgs?|colis|col)\.?$/i, below = (H) => C.filter((c) => mid(c) > mid(H) && c.x1 > H.x0 - H.h && c.x0 < H.x1 + H.h), unit = {}; for (const k of ['n', 'kg']) unit[k] = !!Hq[k] && below(Hq[k]).filter((c) => /\d\s*(?:kgs?|colis)\b/i.test(c.t)).length > 1;
+  const inkUnit = (Q, L, a, H) => { const c = below(H).find((x) => Math.abs(mid(x) - a.y) < a.h * 0.9 && x.w.some((w) => UNIT.test(w.t))); if (!c) return null; const u = c.w.find((w) => UNIT.test(w.t)), G = inkIn(Q.page(), c.x0 - 1.6 * a.h, a.y - a.h * 0.95, u.x0 - 1, a.y + a.h * 0.95, a.h), out = []; let edge = u.x0; for (const b of G.reverse()) { if (edge - b.x1 > a.h * 0.75) break; out.unshift(b); edge = b.x0; } return out.length ? out : null; };
+  for (const a of rows) {
+    if (off()) {
+      const B = {}; for (const k of ['n', 'kg']) B[k] = Hq[k] && (unit[k] ? inkUnit(P, C, a, Hq[k]) : inkUnder(P, C, a, Hq[k]));
+      // Le même nombre ne peut pas être à la fois les colis et le poids : il va à la colonne la plus proche.
+      if (B.n && B.kg && Math.abs(boxOf(B.n).x0 - boxOf(B.kg).x0) < a.h) { const x = (boxOf(B.n).x0 + boxOf(B.n).x1) / 2, d = (h) => Math.abs((h.x0 + h.x1) / 2 - x), k = d(Hq.n) < d(Hq.kg) ? 'kg' : 'n'; B[k] = null; if (a[k] === a[k === 'n' ? 'kg' : 'n']) { a[k] = null; a.alt[k] = []; } }
+      for (const k of ['n', 'kg']) {
+        const g = B[k]; if (k === 'kg' && g && g.length > 1 && a.kg != null && a.kg % 1 === 0 && commaIn(P.page(), g, a.h)) { a.kg = null; a.alt.kg = []; continue; }
+        if (!g || g.length > 5 || (a[k] != null && (a[k] % 1 || String(a[k]).length === g.length))) continue;
+        const rd = await readInk(P, g, '0123456789', a[k]), v = [...new Set(rd.map(Number))].filter((x) => x > 0 && (k === 'kg' || x < 1000));
+        // Mieux vaut une case à compléter qu'un chiffre faux.
+        a[k] = v.length === 1 && !rd.split ? v[0] : null; a.alt[k] = v;
+      }
+    }
+    await checkHour(P, C, a);
+  }
+  // Travées : sur un document elles s'écrivent presque toutes pareil. Celles qui sortent du modèle sont relues, lettres et chiffres à part.
+  const F = {}; rows.forEach((a) => { if (a.trav) F[formOf(a.trav)] = (F[formOf(a.trav)] || 0) + 1; }); const [f, k] = Object.entries(F).sort((x, y) => y[1] - x[1])[0] || ['', 0]; if (!Ht || k < 2 || k < rows.length / 2 || !/^L*9+$/.test(f)) return;
+  const nl = f.replace(/9/g, '').length; for (const a of rows) {
+    const unsure = !!a.trav && formOf(a.trav) === f; if (unsure && !(a.conf && a.conf.trav < 50)) continue; const B = inkUnder(P, C, a, Ht); if (!B || B.length > 8) continue;
+    const cv = P.page(), A = B.slice(0, nl), D = B.slice(nl); if (!D.length) continue; const pick = async (G, chars) => { const N = {}; for (const [px, m] of G.length === 1 ? [[46, '10'], [34, '10'], [62, '10'], [46, '7']] : [[46, '7'], [34, '8'], [62, '7']]) { const t = (await P.cell(bigger(cv, boxOf(G), px), m, chars)).replace(/\s/g, ''); if (t) N[t] = (N[t] || 0) + 1; } const L = Object.entries(N).sort((x, y) => y[1] - x[1]); return L.length && L[0][1] > 1 ? L[0][0] : chars[0] === '0' ? ones(G) : ''; };
+    const v = (nl ? await pick(A, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') : '') + await pick(D, '0123456789');
+    // Lecture hésitante : une relecture en grand qui donne la même travée lève le doute.
+    if (unsure) { if (v === a.trav) a.conf.trav = 95; continue; }
+    if (formOf(v) === f || (/^L*9+$/.test(formOf(v)) && v.length === B.length && formOf(v).replace(/9/g, '').length === nl)) { a.trav = v; a.travOk = true; }
+  }
+}
+// Horaire : chaque nombre lu doit avoir autant de chiffres que de signes à l'encre. Sinon on relit, et on prévient si le doute reste.
+async function checkHour(P, C, a) {
+  const L = C.filter((c) => Math.abs((c.y0 + c.y1) / 2 - a.y) < a.h && c.x0 > a.x0 && /\d\s*(?:h|heures?)(?![a-zà-ÿ])/i.test(c.t)); if (L.length !== 1) return; const c = L[0]; let bad = false, W = c.w.map((w) => w.t);
+  for (let i = 0; i < c.w.length; i++) {
+    const w = c.w[i]; if (!/\d/.test(w.t) || w.t.length > 12) continue; const p = c.w[i - 1], q = c.w[i + 1], B = inkIn(P.page(), p ? (p.x1 + 1) : w.x0 - c.h * 0.6, a.y - a.h * 0.95, q ? q.x0 - 1 : w.x1 + c.h * 0.6, a.y + a.h * 0.95, c.h);
+    if (!B.length || B.length === letters(w.t).length) continue; const t = B.length < 6 ? (await readInk(P, B, /h/i.test(w.t) ? '0123456789h' : '0123456789'))[0] : null; if (t && /^\d{1,2}(?:h\d{0,2})?$/.test(t)) W[i] = t;
+    else { const u = (await P.cell(bigger(P.page(), boxOf(B)), '7', '0123456789h-:')).replace(/\s/g, ''); if (letters(u).length === B.length && windowOf('avant ' + u)) W[i] = u; else bad = true; }
+  }
+  const t = W.join(' '), win = windowOf(t); if (win && t !== c.t) { a.win = win; if (a.note) a.note = a.note.replace(c.t, t); }
+  if (bad || !win) { a.winAsk = c.t; a.win = null; }
+}
+// Une livraison au milieu de la nuit est presque toujours une heure mal lue : on demande, on ne corrige pas en silence.
+const oddHour = (w) => !!w && (w.some((m) => m % 5) || (w[1] < 1440 && w[1] < 300) || w[0] >= 1320);
+let ocrWait = null;
+function readyOcr() {
+  if (ocr) return Promise.resolve(); return ocrWait ??= (async () => {
+    if (!window.Tesseract) await script('ocr/tesseract.min.js');
+    const base = new URL('ocr/', location.href).href;
+    ocr = await Tesseract.createWorker('fra', 1, { workerPath: base + 'worker.min.js', corePath: base + `tesseract-core-${SIMD() ? 'simd-' : ''}lstm.wasm.js`, langPath: base.slice(0, -1), gzip: false, workerBlobURL: false, cacheMethod: 'none', logger: (m) => { if (m.status === 'recognizing text' && busy) { busy = `Lecture de la photo, ${Math.round(m.progress * 100)} %`; render(); } } });
+  })().finally(() => { ocrWait = null; });
+}
 async function readPhoto(from) {
   let im = from || shotCv; const fresh1 = !from; shotCv = null; if (!im) { im = new Image(); im.src = photoUrl(); await im.decode(); }
-  const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, k = Math.min(from ? 1 : 1.6, 2400 / Math.max(iw, ih)), look = fresh1 ? seePhoto(im) : null; let c, x;
+  const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, k = Math.min(from ? 1 : 2, 3600 / Math.max(iw, ih)), look = fresh1 ? seePhoto(im) : null; let c, x;
   // Prépare la page, tournée de « turn » quarts de tour si besoin.
   const page = async (turn, wide) => {
-    c = document.createElement('canvas'); const a = Math.round(iw * k), b = Math.round(ih * k); c.width = turn % 2 ? b : a; c.height = turn % 2 ? a : b;
+    HEADS = null; c = document.createElement('canvas'); const a = Math.round(iw * k), b = Math.round(ih * k); c.width = turn % 2 ? b : a; c.height = turn % 2 ? a : b;
     x = c.getContext('2d'); x.save(); x.translate(c.width / 2, c.height / 2); x.rotate(turn * Math.PI / 2); x.drawImage(im, -a / 2, -b / 2, a, b); x.restore(); let straight = null; clean(c, fresh1 ? (s) => { straight = s; } : null, wide);
     // Les codes-barres sont lus d’abord, puis effacés : leurs traits gêneraient la lecture du texte.
     const bars = straight ? await pageBars(straight) : []; x.fillStyle = '#fff';
@@ -734,19 +914,18 @@ async function readPhoto(from) {
   // Presque noir : lire ne donnerait que du bruit.
   if (look && look.white < 45) { const z = []; Object.assign(z, { again: async () => [], turn: async () => null, bars: [], look, words: 0 }); return z; }
   let bars = await page(0);
-  if (!ocr) {
-    if (!window.Tesseract) await script('ocr/tesseract.min.js');
-    const base = new URL('ocr/', location.href).href;
-    ocr = await Tesseract.createWorker('fra', 1, { workerPath: base + 'worker.min.js', corePath: base + `tesseract-core-${SIMD() ? 'simd-' : ''}lstm.wasm.js`, langPath: base.slice(0, -1), gzip: false, workerBlobURL: false, cacheMethod: 'none', logger: (m) => { if (m.status === 'recognizing text' && busy) { busy = `Lecture de la photo, ${Math.round(m.progress * 100)} %`; render(); } } });
-  }
+  await readyOcr();
   const read = async (mode) => { await ocr.setParameters({ tessedit_pageseg_mode: mode }); return (await ocr.recognize(c, {}, { blocks: true, text: false })).data.blocks; };
   const first = await read('11');
   // Rien trouvé sur une photo pourtant correcte : la feuille est peut-être penchée, à l'envers ou sur le côté. « good » dit si la lecture est utile.
   first.turn = async (good) => {
     if (!look || look.ink < 40 || look.sharp < 0.4) return null; busy = 'Je redresse la photo'; render();
-    for (const [turn, wide] of [[0, true], [2], [1], [3]]) { const b2 = await page(turn, wide), f2 = await read('11'); if (good(f2)) { Object.assign(f2, { again: read, bars: b2, look, words: wordsOf(f2) }); return f2; } }
+    for (const [turn, wide] of [[0, true], [2], [1], [3]]) { const b2 = await page(turn, wide), f2 = await read('11'); if (good(f2)) { Object.assign(f2, { again: read, cell: first.cell, page: first.page, bars: b2, look, words: wordsOf(f2) }); return f2; } }
     return null;
   };
+  // Relit un petit cadre agrandi, avec les seuls caractères possibles.
+  first.cell = async (z, mode, chars) => { await ocr.setParameters({ tessedit_pageseg_mode: mode, tessedit_char_whitelist: chars || '' }); const t = (await ocr.recognize(z, {}, { text: true })).data.text.trim(); await ocr.setParameters({ tessedit_char_whitelist: '' }); return t; };
+  first.page = () => c;
   first.again = read; first.bars = bars; first.look = look; first.words = wordsOf(first);
   return first;
 }
@@ -768,8 +947,8 @@ function sched(o, t0) {
 const price = (o) => { let t = 0, w = 0, l = 0, p = R.start; for (const s of o) { t += leg(p, s); p = s; } if (o.some((s) => s.win)) for (const x of sched(o, price.t0)) { w += x.wait; l += x.late; } return t + (R.back ? leg(p, R.start) : 0) + w * 60 * 0.5 + (l ? 3600 + l * 60 * 40 : 0) + 1e8 * late(o); };
 const stampEta = () => { if (R.start) sched(R.stops.filter((s) => !s.done)).forEach((x) => { x.s.eta = Math.round(x.at); x.s.late = Math.round(x.late); }); };
 function improve(o) {
-  let best = price(o), go = true;
-  while (go) { go = false; for (let i = 0; i < o.length - 1; i++) for (let j = i + 1; j < o.length; j++) {
+  let best = price(o), go = true; const stop = Date.now() + 4000;
+  while (go) { go = false; for (let i = 0; i < o.length - 1 && Date.now() < stop; i++) for (let j = i + 1; j < o.length; j++) {
     const a = [...o.slice(0, i), ...o.slice(i, j + 1).reverse(), ...o.slice(j + 1)], b = o.slice(), c = o.slice(); b.splice(j, 0, b.splice(i, 1)[0]); c.splice(i, 0, c.splice(j, 1)[0]);
     for (const x of [a, b, c]) { const k = price(x); if (k < best - 1e-9) { o = x; best = k; go = true; } }
   } }
@@ -798,7 +977,8 @@ async function run() {
   const best = [...(ok.length ? bestOrder(ok) : []), ...shut], path = best.filter((s) => !shut.includes(s));
   R.stops = [...done, ...best];
   const safe = path.length ? await safeRoad([R.start, ...path, ...(R.back ? [R.start] : [])], []) : null, r = safe && safe.r, warn = safe && safe.warn;
-  R.res = r ? { km: r.km, min: r.min, line: light(r.geo), src: r.src, warn, out: safe.out, shut: shut.map((s) => s.id), box: box() } : { none: true, km: 0, min: null, line: [], shut: shut.map((s) => s.id) };
+  const rough = !M;
+  R.res = r ? { rough, km: r.km, min: r.min, line: light(r.geo), src: r.src, warn, out: safe.out, shut: shut.map((s) => s.id), box: box() } : { none: true, km: 0, min: null, line: [], shut: shut.map((s) => s.id) };
   note = from; stampEta();
   const Zn = zonesOf(); if (!going && R.stops.some((s, i) => s.z && Math.abs(s.z - Zn[i]) > 0)) note = 'L’ordre a changé. Vérifie la place des colis déjà chargés.';
   busy = ''; R.phase = going ? 'go' : 'load'; S.view = going ? 'tournee' : 'colis'; S.sub = 'load'; keep(); render(); scrollTo(0, 0);
@@ -939,7 +1119,10 @@ const TKEY = 'camion-1';
 let T = { brand: '', model: '', version: '', people: '1' }, tNote = '';
 try { T = { ...T, ...JSON.parse(localStorage.getItem(TKEY) || '{}') }; } catch (e) {}
 const keepT = () => { if (Prise.regimeMax) Prise.regimeMax(revs().m); try { localStorage.setItem(TKEY, JSON.stringify(T)); } catch (e) {} };
-const tv = (k) => num(T[k] || '');
+// Bornes d'un véhicule réel jusqu'à 19 t. Une valeur hors bornes n'est jamais utilisée dans un calcul.
+const RANGE = { f2: [1000, 44000], g1: [600, 30000], people: [0, 9], serv: [0, 120], prix: [0.3, 5], h: [1.5, 4.5], len: [2.5, 18.75], w: [1.4, 2.6], load: [1, 14], vol: [1, 100] };
+const tv = (k) => { const v = num(T[k] || ''), r = RANGE[k]; return r && (v < r[0] || v > r[1]) ? NaN : v; };
+document.addEventListener('change', (e) => { const k = e.target.dataset && e.target.dataset.t, r = RANGE[k]; if (!r || !T[k]) return; setTimeout(() => { const v = num(T[k]), f = TF.find((q) => q[0] === k), g = tv('g1') >= tv('f2'); tNote = !(v >= r[0] && v <= r[1]) ? `${f ? f[1] : 'Valeur'} : « ${T[k]} » est impossible. Attendu entre ${fr(r[0], r[0] % 1 ? 1 : 0)} et ${fr(r[1], r[1] % 1 ? 2 : 0)}. Je ne m’en sers pas.` : (k === 'f2' || k === 'g1') && g ? 'Le poids à vide (G.1) doit être plus petit que le PTAC (F.2). Vérifie la carte grise.' : ''; drawTruckR(); }, 0); });
 // Régime à ne pas dépasser et zone verte : plus le camion est lourd, plus son moteur tourne bas.
 const revs = () => { const v = tv('f2') || 0; return isVan() ? { m: 2500, max: 3500, g: [1200, 2300] } : v > 12000 ? { m: 1800, max: 2500, g: [900, 1500] } : v > 7500 ? { m: 2000, max: 2700, g: [1000, 1700] } : { m: 2200, max: 3000, g: [1000, 2000] }; };
 // Charge utile = PTAC (F.2) − poids à vide (G.1) − personnes à bord, 75 kg chacune.
@@ -1070,9 +1253,13 @@ async function truckAsk(service, body) {
 }
 const at = (s) => ({ lat: +s.lat.toFixed(6), lon: +s.lon.toFixed(6), ...(s.heading == null ? {} : { heading: s.heading, heading_tolerance: 60 }) });
 async function truckTimes(todo) {
-  const all = [R.start, ...todo], P = all.map(at); if (all.length > 50) return null;
-  const o = await truckAsk('sources_to_targets', { sources: P, targets: P }), m = o.sources_to_targets; if (!Array.isArray(m)) return null;
-  const out = {}; all.forEach((a, i) => { out[a.id || 0] = {}; all.forEach((b, j) => { const x = m[i] && m[i][j]; out[a.id || 0][b.id || 0] = x && x.time != null ? x.time : null; }); });
+  const all = [R.start, ...todo], P = all.map(at), N = all.length <= 50 ? 50 : 40; if (all.length > 121) return null;
+  const out = {}; all.forEach((x) => { out[x.id || 0] = {}; });
+  // Au-delà de 49 arrêts, le tableau des temps est demandé par morceaux.
+  for (let i = 0; i < all.length; i += N) for (let j = 0; j < all.length; j += N) {
+    const o = await truckAsk('sources_to_targets', { sources: P.slice(i, i + N), targets: P.slice(j, j + N) }), m = o.sources_to_targets; if (!Array.isArray(m)) return null;
+    all.slice(i, i + N).forEach((x, p) => all.slice(j, j + N).forEach((y, q) => { const t = m[p] && m[p][q]; out[x.id || 0][y.id || 0] = t && t.time != null ? t.time : null; }));
+  }
   return out;
 }
 function shape(s) { const out = []; let i = 0, y = 0, x = 0; const next = () => { let r = 0, k = 0, b; do { b = s.charCodeAt(i++) - 63; r |= (b & 31) << k; k += 5; } while (b >= 32); return r & 1 ? ~(r >> 1) : r >> 1; }; while (i < s.length) { y += next(); x += next(); out.push([x / 1e6, y / 1e6]); } return out; }
@@ -1169,10 +1356,10 @@ function banIn(a, b) {
   return null;
 }
 function banCard() {
-  if (!(tv('f2') > 7500)) return '';
+  if (isVan() || !(tons() > 7.5)) return ''; const si = tv('f2') > 0 ? 'Camion de plus de 7,5 t' : 'Si ton camion dépasse 7,5 t';
   const now = new Date(), left = R.stops.filter((s) => !s.done && s.eta != null), base = plusDays(now, 0), end = left.length && R.res ? new Date(base.getTime() + (Math.max(...left.map((s) => s.eta)) + (tv('serv') || 8) + 30) * 60000) : new Date(now.getTime() + 2 * 3600000), b = banIn(now, new Date(Math.max(end, now.getTime() + 2 * 3600000)));
   const day = (d) => (dayId(d) === dayId(now) ? '' : ` ${d.toLocaleDateString('fr-FR', { weekday: 'long' })}`);
-  if (b) return `<div class="card warn bad top"><h2>${b.from <= now ? 'Interdit de rouler en ce moment' : `Interdit de rouler dès${day(b.from)} 22 h`}</h2><p>Camion de plus de 7,5 t, ${b.why}. Jusqu’à${day(b.to)} 22 h, sauf dérogation. ${b.from <= now ? 'Vois avec ton responsable avant de partir.' : 'Rentre avant.'}</p></div>`;
+  if (b) return `<div class="card warn bad top"><h2>${b.from <= now ? 'Interdit de rouler en ce moment' : `Interdit de rouler dès${day(b.from)} 22 h`}</h2><p>${si}, ${b.why}. Jusqu’à${day(b.to)} 22 h, sauf dérogation. ${b.from <= now ? 'Vois avec ton responsable avant de partir.' : 'Rentre avant.'}</p></div>`;
   const m = now.getMonth() * 100 + 100 + now.getDate(), T1 = now.getDay() === 6 && ((m >= 201 && m <= 315) || (m >= 701 && m <= 831)) && now.getHours() < 19;
   return T1 ? '<div class="card warn"><h2>Samedi : vérifie Bison Futé</h2><p>Certains samedis d’hiver et d’été sont interdits en journée aux plus de 7,5 t.</p></div>' : '';
 }
@@ -1293,7 +1480,7 @@ function countIn(s, code) {
 let map = null, lay = null, meDot = null, drawnMap = '';
 const mapEl = document.createElement('div'); mapEl.id = 'mapbox';
 function mount(on) {
-  const h = $('lm'); if (!h) return; const moved = mapEl.parentNode !== h; if (moved) h.appendChild(mapEl);
+  const h = $('lm'); if (!h) return; if (!window.L) { if (!h.textContent) h.innerHTML = '<p class="soft gap">La carte s’affichera au retour du réseau.</p>'; return; } const moved = mapEl.parentNode !== h; if (moved) h.appendChild(mapEl);
   if (!map) { map = L.map(mapEl, { zoomControl: false, zoomSnap: 0.25 }); map.attributionControl.setPrefix(''); L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM&TILEMATRIX={z}&TILECOL={x}&TILEROW={y}', { minZoom: 6, maxZoom: 18, attribution: '© IGN, © OpenStreetMap' }).addTo(map); lay = L.layerGroup().addTo(map); map.setView([46.6, 2.5], 6); map.on('dragstart', () => { G.free = Date.now(); }); }
   map.invalidateSize(false);
   const r = G.on && G.r, key = JSON.stringify([on && on.id, r ? G.key : R.res.km, R.stops.map((s) => [s.id, s.done]), (R.res.warn || []).length]); if (key === drawnMap && !moved) return;
@@ -1360,7 +1547,7 @@ function visit(dt) {
 }
 function passed(s) { s.done = 'ok'; s.t1 = nowMin(); G.r = null; G.arr = 0; G.still = 0; G.ask = 0; G.loading = false; G.req++; const n = cur(); if (G.on) say(n ? `Prochain arrêt : ${nameOf(n)}.` : 'Tous les arrêts sont faits.', true); liveEta(); keep(); render(); if (G.on) askRoute(); }
 // Heures d'arrivée recalculées sur la position réelle.
-function liveEta() { const todo = R.stops.filter((s) => !s.done); if (!todo.length) return; let t = nowMin() + (G.on && G.r ? G.leftMin || 0 : todo[0] && G.pos ? crow(G.pos, todo[0]) * 2.4 : 0), p = todo[0]; todo.forEach((s, i) => { if (i) t += leg(p, s) / 60; s.eta = Math.round(t); s.late = s.win && t > s.win[1] ? Math.round(t - s.win[1]) : 0; t = Math.max(t, s.win ? s.win[0] : 0) + stay(s); p = s; }); }
+function liveEta() { const todo = R.stops.filter((s) => !s.done); if (!todo.length) return; let t = nowMin() + (G.on && G.r ? G.leftMin || 0 : G.pos ? crow(G.pos, todo[0]) * 2.4 : (() => { const l = R.stops.filter((s) => s.done && s.done !== 'miss').pop() || R.start; return l ? leg(l, todo[0]) / 60 : 0; })()), p = todo[0]; todo.forEach((s, i) => { if (i) t += leg(p, s) / 60; s.eta = Math.round(t); s.late = s.win && t > s.win[1] ? Math.round(t - s.win[1]) : 0; t = Math.max(t, s.win ? s.win[0] : 0) + stay(s); p = s; }); }
 window.posVive = (lat, lon, acc, spd, brg) => {
   if (!G.on) return; const now = Date.now(), o = G.pos, dt = o ? Math.min(30, (now - o.t) / 1000) : 0; if (o && spd == null) spd = dt > 0.5 ? Math.min(35, crow(o, { lat, lon }) * 1000 / dt) : o.spd;
   G.pos = { lat, lon, acc: acc || 20, spd: spd || 0, brg: brg != null && spd > 1 ? brg : o ? o.brg : brg, t: now }; G.wait = false;
@@ -1376,7 +1563,7 @@ function drawHud() {
   put('hudb', G.on && G.r && g && !G.arr ? `<strong>${esc(g.depot ? 'Dépôt' : nameOf(g))}</strong><span>${distText(G.left || 0)}, arrivée ${hhmm(nowMin() + (G.leftMin || 0))}</span>` : '');
 }
 // --- Parcours du chauffeur : 1 Documents, 2 Charger, 3 Livrer. Une seule action principale à la fois.
-let edit = 0, typing = false, label = null, sugg = [], turn = 0, timer = 0, carry = null, fresh = [], last = '';
+let tapAt = 0, edit = 0, typing = false, label = null, sugg = [], turn = 0, timer = 0, carry = null, fresh = [], last = '';
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 const stopBy = (k) => R.stops.find((s) => s.id === +k);
 const nameOf = (s) => s.name || s.label.split(',')[0];
@@ -1395,9 +1582,9 @@ const rank1 = (s) => R.stops.filter((x) => x.done !== 'miss').indexOf(s) + 1;
 let sure = '';
 // Chaque arrêt retient quel document l'a apporté, pour pouvoir supprimer ce document ensuite.
 const addStop = (c, h) => {
-  let s = known(h);
+  let s = known(h); if (s && s.done) s = null; // déjà livré : c'est une nouvelle livraison
   if (s) { if (c.n) s.n = (s.n || 0) + c.n; if (c.kg) s.kg = (s.kg || 0) + c.kg; if (c.pal) s.pal = (s.pal || 0) + c.pal; s.win ??= c.win || null; s.note ||= c.note || ''; if (c.trav && !(s.trav || '').split(', ').includes(c.trav)) s.trav = s.trav ? s.trav + ', ' + c.trav : c.trav; s.from ??= { m: {} }; }
-  else { R.day = R.stops.length && R.day ? R.day : today(); s = { id: c.id || R.next++, n: c.n ?? null, kg: c.kg ?? null, in: 0, label: h.label, lat: h.lat, lon: h.lon, name: c.name || h.name || '', from: {}, note: c.note || '', win: c.win || null, pal: c.pal || null, vol: c.vol || null, frag: !!c.frag, trav: c.trav || '' }; R.stops.push(s); R.res = null; }
+  else { R.day = R.stops.some((x) => !x.done) && R.day ? R.day : today(); s = { id: c.id || R.next++, n: c.n ?? null, kg: c.kg ?? null, in: 0, label: h.label, lat: h.lat, lon: h.lon, name: c.name || h.name || '', from: {}, note: c.note || '', win: c.win || null, winAsk: c.win ? '' : c.winAsk || '', pal: c.pal || null, vol: c.vol || null, frag: !!c.frag, trav: c.trav || '', conf: c.conf || null }; R.stops.push(s); R.res = null; }
   const k = c.doc || 'm', p = s.from[k] || {}; s.from[k] = { n: (p.n || 0) + (c.n || 0), kg: (p.kg || 0) + (c.kg || 0) }; (c.codes || []).forEach((x) => learn(x, s.id, true));
   return s;
 };
@@ -1415,7 +1602,10 @@ function dropDoc(k) {
   });
   cand = cand.filter((c) => c.doc !== k); R.docs = R.docs.filter((d) => d.id !== k); R.res = null; last = ''; edit = 0; fresh = [];
 }
-const blank = () => { fail = null; R = { ...freshR(), back: R.back }; cand = []; fresh = []; last = ''; edit = 0; label = null; typing = false; carry = null; };
+// La tournée effacée reste récupérable 12 heures.
+const BKEY = 'tournee-effacee', wiped = () => { try { const o = JSON.parse(localStorage.getItem(BKEY)); return o && Date.now() - o.t < 432e5 && o.R && Array.isArray(o.R.stops) && o.R.stops.length ? o : null; } catch (e) { return null; } };
+function unwipe() { const o = wiped(); if (!o || R.stops.length) return; R = { ...freshR(), ...o.R }; note = 'Tournée récupérée.'; try { localStorage.removeItem(BKEY); } catch (e) { /* rien */ } }
+const blank = () => { gate = null; if (R.stops.length) try { localStorage.setItem(BKEY, JSON.stringify({ t: Date.now(), R })); } catch (e) { /* plein */ } fail = null; R = { ...freshR(), back: R.back }; cand = []; fresh = []; last = ''; edit = 0; label = null; typing = false; carry = null; };
 
 
 window.photoPrete = async () => {
@@ -1424,7 +1614,7 @@ window.photoPrete = async () => {
   if (R.mode === 'plate') return platePhoto();
   S.view = 'colis'; S.sub = 'docs'; R.phase = 'docs'; busy = 'Je lis le document'; note = ''; edit = 0; typing = false; fail = null; render();
   const P = R.parts && R.parts.kind === 'doc' ? R.parts : null; if (R.redo) { dropDoc(R.redo); R.redo = ''; }
-  let d = null; try { d = await readDoc(P); } catch (e) { d = null; }
+  let d = null; let late = 0; try { d = await Promise.race([readDoc(P), new Promise((ok, ko) => { late = setTimeout(() => ko(new Error('temps')), 150000); })]); } catch (e) { d = null; if (e && e.message === 'temps') { try { ocr && ocr.terminate(); } catch (x) { /* déjà arrêté */ } ocr = null; } } clearTimeout(late);
   Prise.effacerPhoto(); busy = '';
   const none = !d || !d.found.some((c) => !c.sender), why = d && d.look ? reasons(d.look, d.words, 'doc') : [{ k: 'illisible', t: 'Image illisible', x: 'Le fichier est abîmé ou d’un format inconnu. Reprends la photo.', s: 'again' }];
   if (P) {
@@ -1440,17 +1630,25 @@ async function readDoc(part) {
   let blocks = await readPhoto(); if (!addresses(blocks).length && blocks.look && blocks.look.white >= 45) { const any = blocks.words >= 3 && addresses(await blocks.again('6')).length; if (!any && (blocks.words < 15 || !part)) { const t = await blocks.turn((b) => addresses(b).length); if (t) blocks = t; else blocks.done = true; } }
   const prev = part ? joinParts(part.got) : []; let H0 = null;
   const get = (b) => { const l = addresses(b); if (part && prev.length) H0 = colsFrom(b, l, prev) || null; return quantities(b, l, !!part, H0); };
-  const found = get(blocks), rows = () => found.filter((c) => !c.sender), sum = (k) => rows().reduce((t, c) => t + (c[k] || 0), 0);
+  const nums = async (b) => { try { await checkNumbers(b, blocks); } catch (e) { /* lecture d'origine */ } return b; }, doubt = (l, b) => { l.forEach((a) => { if ((b.doubt || []).some((y) => Math.abs(y - a.y) < a.h * 1.5)) a.numAsk = true; }); return l; };
+  if (!blocks.done) await nums(blocks);
+  const found = doubt(get(blocks), blocks), rows = () => found.filter((c) => !c.sender), sum = (k) => rows().reduce((t, c) => t + (c[k] || 0), 0);
   found.forEach((c) => { c.alt = { n: [c.n], kg: [c.kg] }; }); const off = () => !part && ((found.tn != null && sum('n') !== found.tn) || (found.tk != null && Math.abs(sum('kg') - found.tk) > 0.6));
+  const again1 = async () => { busy = 'Je relis les chiffres'; render(); try { await recheck(blocks, found, () => part || (found.tn == null && found.tk == null) || off()); } catch (e) { /* la première lecture reste */ } };
+  const table = !blocks.done && blocks.words >= 3 && HEADS && rows().length > 1; if (table) await again1(); let more = false;
   for (const mode of ['4', '6']) {
     if (found.length && !off() && !found.some((c) => !c.sender && (c.n === null || c.kg === null || (!c.name && found.length > 1)))) break;
     if (blocks.words < 3 || blocks.done) break; // rien à lire : inutile d'insister
-    const other = get(await blocks.again(mode)); found.tn ??= other.tn; found.tk ??= other.tk; found.leave ??= other.leave;
+    more = true; const b2 = await nums(await blocks.again(mode)), other = doubt(get(b2), b2); found.tn ??= other.tn; found.tk ??= other.tk; found.leave ??= other.leave;
     for (const c of found) { const o = other.find((x) => x.code === c.code && Math.abs(x.y - c.y) < c.h * 1.5 && x.sender === c.sender); if (o) { c.alt.n.push(o.n); c.alt.kg.push(o.kg); for (const k of ['n', 'kg', 'win', 'pal', 'vol', 'trav']) c[k] ??= o[k]; c.name ||= o.name; c.note ||= o.note; c.frag ||= o.frag; } }
     // Une ligne sautée par la première lecture est reprise dans la suivante.
-    for (const o of other) if (!found.some((c) => Math.abs(o.y - c.y) < c.h * 1.5 && Math.abs(o.x0 - c.x0) < c.h * 8)) { o.alt = { n: [o.n], kg: [o.kg] }; found.push(o); }
+    for (const o of other) if (!found.some((c) => Math.abs(o.y - c.y) < Math.max(c.h, o.h) * 1.5 && Math.abs(o.x0 - c.x0) < c.h * 8)) { o.alt = { n: [o.n], kg: [o.kg] }; found.push(o); }
   }
+  if (!blocks.done && blocks.words >= 3 && (more || !table)) await again1();
+  for (const c of found) if (oddHour(c.win)) { c.winAsk = winText(c.win); c.win = null; }
   linkBars(blocks.bars, found); found.sort((a, b) => a.y - b.y);
+  // Lignes régulières d'un tableau : un trou double veut dire qu'une ligne n'a pas été lue.
+  { const Y = rows(), g = Y.slice(1).map((c, i) => c.y - Y[i].y), m = g.slice().sort((a, b) => a - b)[g.length >> 1]; if (g.length > 4 && g.filter((v) => Math.abs(v - m) < m * 0.15).length > g.length * 0.6) { const i = g.findIndex((v) => v > m * 1.7); if (i >= 0) found.hole = Y[i].name || Y[i].read; } }
   return { found, look: blocks.look, words: blocks.words };
 }
 async function finishDoc(found, why) {
@@ -1465,17 +1663,17 @@ async function finishDoc(found, why) {
     sameBays(rows());
     // Deux lignes pour le même client sur un document : on additionne.
     const list = [], gap = (found.tn != null && sum('n') !== found.tn) || (found.tk != null && Math.abs(sum('kg') - found.tk) > 0.6);
-    for (const c of found) { if (c.sender) continue; const t = list.find((x) => x.read.toLowerCase() === c.read.toLowerCase()); if (!t) list.push(c); else { if (c.n) t.n = (t.n || 0) + c.n; if (c.kg) t.kg = (t.kg || 0) + c.kg; if (c.pal) t.pal = (t.pal || 0) + c.pal; t.win ??= c.win; if (c.trav && t.trav !== c.trav) t.trav = t.trav ? t.trav + ', ' + c.trav : c.trav; t.note ||= c.note; t.codes = [...(t.codes || []), ...(c.codes || [])]; } }
+    for (const c of found) { if (c.sender) continue; const t = list.find((x) => x.read.toLowerCase() === c.read.toLowerCase()); if (!t) list.push(c); else { if (c.n) t.n = (t.n || 0) + c.n; if (c.kg) t.kg = (t.kg || 0) + c.kg; if (c.pal) t.pal = (t.pal || 0) + c.pal; t.win ??= c.win; t.winAsk ||= c.winAsk; if (c.trav && t.trav !== c.trav) t.trav = t.trav ? t.trav + ', ' + c.trav : c.trav; t.note ||= c.note; t.codes = [...(t.codes || []), ...(c.codes || [])]; } }
     if (!list.length) { fail = { kind: 'doc', why: [{ k: 'texte', t: 'Aucune adresse trouvée sur ces photos', x: 'Il faut un numéro, une rue et un code postal imprimés. Tu peux aussi taper les adresses.', s: 'again' }] }; busy = ''; keep(); render(); scrollTo(0, 0); return; }
     if (found.leave != null) R.leave ??= found.leave;
-    fresh = []; let doubt = 0; const doc = 'd' + R.next++;
+    fresh = []; let doubt = 0; const doc = 'd' + R.next++; list.forEach((c) => { c.pre = search(c.read, ['google', 'adresse']); c.pre.catch(() => {}); });
     for (let i = 0; i < list.length; i++) {
       busy = `Je vérifie l’adresse ${i + 1} sur ${list.length}`; render();
       const c = list[i]; c.id = R.next++; c.doc = doc; await locateAddress(c);
       if (c.on) { addStop(c, c.hit); fresh.push(c.id); } else { cand.push(c); doubt++; }
     }
     const again = list.length > 1 && list.every((c) => c.dup && !c.on);
-    if (!again) (R.docs ??= []).push({ id: doc, t: new Date().toTimeString().slice(0, 5), tn: found.tn ?? null, tk: found.tk ?? null });
+    if (!again) (R.docs ??= []).push({ id: doc, t: new Date().toTimeString().slice(0, 5), tn: found.tn ?? null, tk: found.tk ?? null, hole: found.hole || '' });
     if (again) { cand = cand.filter((c) => !list.includes(c)); note = 'Ce document est déjà dans la tournée.'; }
     else {
       note = fresh.length ? `${pl(fresh.length, 'arrêt')} ajouté${fresh.length > 1 ? 's' : ''}${doubt ? `, ${doubt} à vérifier` : ''}.` : '';
@@ -1500,16 +1698,31 @@ const zoneOf = (s) => s.z || zonesOf()[R.stops.indexOf(s)];
 const freeze = (s) => { if (s.pos && s.pos[2]) return; const q = plan().box.get(s); s.z = zoneOf(s); if (q) s.pos = [q.a, q.b, q.r]; R.trav = s.trav || ''; };
 const cur = () => R.stops.find((s) => !s.done);
 // On charge à l’envers : le dernier livré d’abord.
-// Dans une même rangée, tout reste accessible : on finit donc la travée où l'on se trouve déjà.
-const toLoad = () => { const L = R.stops.slice().reverse().filter((s) => !isIn(s)), a = L[0]; if (!a || !R.trav || a.trav === R.trav || a.in) return a; const B = plan().box, r = B.get(a); return L.find((s) => s.trav === R.trav && r && B.get(s) && Math.abs(B.get(s).a - r.a) < 0.01 && Math.abs(B.get(s).b - r.b) < 0.01) || a; };
+// Distance au dépôt : même allée, l'écart entre numéros ; sinon on revient à l'entrée des allées (travée 1) et on change d'allée.
+const bayPos = (t) => { const m = /([A-Z]*)\D*(\d+)/.exec(String(t || '').split(',')[0]); return m ? [m[1], +m[2]] : null; };
+const bayFar = (a, b) => { const p = bayPos(a), q = bayPos(b); if (!p || !q) return a === b ? 0 : 30; if (p[0] === q[0]) return Math.abs(p[1] - q[1]); const n = (x) => [...x].reduce((t, c) => t * 26 + c.charCodeAt(0) - 64, 0); return p[1] + q[1] + 3 * Math.abs(n(p[0]) - n(q[0])); };
+// Les rangées gardent leur ordre, de la cabine aux portes. Dans une rangée, les lots sont côte à côte : on prend la travée la plus proche.
+function loadSeq() {
+  const L = R.stops.slice().reverse().filter((s) => !isIn(s)); if (!L.length) return []; const B = plan().box, G = []; let at = R.trav || '';
+  for (const s of L) { const q = B.get(s), g = G[G.length - 1]; if (g && q && g.q && Math.abs(g.q.a - q.a) < 0.01 && Math.abs(g.q.b - q.b) < 0.01) g.l.push(s); else G.push({ q, l: [s] }); }
+  const out = [], half = L.find((s) => s.in && !isIn(s));
+  for (const g of G) {
+    // Une rangée a peu de lots : on essaie tous les ordres jusqu'à 6, sinon le plus proche à chaque fois.
+    let best = null, low = 1e9; const l = g.l, go = (left, last, d, p) => { if (d >= low) return; if (!left.length) { low = d; best = p; return; } for (const s of left) go(left.filter((x) => x !== s), s.trav || last, d + (at || p.length ? bayFar(last, s.trav || last) : 0), [...p, s]); };
+    if (l.length < 7) go(l, at, 0, []); else { best = []; const left = l.slice(); let p = at; while (left.length) { const s = left.reduce((x, y) => (bayFar(p, y.trav) < bayFar(p, x.trav) ? y : x)); best.push(s); left.splice(left.indexOf(s), 1); p = s.trav || p; } }
+    out.push(...best); at = (best[best.length - 1] || {}).trav || at;
+  }
+  return half ? [half, ...out.filter((s) => s !== half)] : out;
+}
+const toLoad = () => loadSeq()[0];
 
 const kmText = () => R.res.none ? '' : `, ${fr(R.res.km)} km`;
 function limits() {
   const r = R.res; if (!r) return '';
   if (!r.none && r.box && !!r.box.vl !== isVan()) return `<div class="card warn bad top"><h2>Véhicule changé</h2><p>Ce trajet a été calculé pour un ${r.box.vl ? 'fourgon' : 'poids lourd'}. Recalcule-le avant de partir.</p><button id="fRun">Recalculer</button></div>`;
   if (r.none) return '<div class="card warn top"><h2>Itinéraire non calculé</h2><p>L’ordre est seulement estimé. Vérifie Internet et recommence.</p><button id="fRun">Calculer en camion</button></div>';
-  const w = r.warn, no = (w || []).filter((x) => x.lvl === 2).length, shut = (r.shut || []).map(stopBy).filter((s) => s && !s.done);
-  let h = '';
+  const est = r.rough ? '<div class="card warn top"><h2>Ordre de tournée estimé</h2><p>Les temps de trajet n’ont pas été reçus : l’ordre est calculé à vol d’oiseau. Recalcule avec du réseau.</p><button id="fRun">Recalculer</button></div>' : '', w = r.warn, no = (w || []).filter((x) => x.lvl === 2).length, shut = (r.shut || []).map(stopBy).filter((s) => s && !s.done);
+  let h = est;
   if (shut.length) h += `<div class="card warn top"><h2>Pas d’accès connu en ${car()}</h2>${shut.map((s) => `<p><strong>${esc(nameOf(s))}</strong></p>`).join('')}<p>Appelle le client avant d’y aller.</p></div>`;
   if (!w) h += '<div class="card warn top"><h2>Second contrôle non fait</h2><p>L’itinéraire tient compte de ton gabarit, mais les ponts et les limites n’ont pas été revérifiés.</p></div>';
   else if (w.length) h += `<div class="card warn top${no ? ' bad' : ''}"><h2>${no ? `${pl(no, 'passage')} interdit${no > 1 ? 's' : ''} à ton ${car()}` : 'Passages à vérifier'}</h2><ul class="list">${w.map((x) => `<li><strong>${esc(x.name)}</strong> : ${esc(x.text)}</li>`).join('')}</ul></div>`;
@@ -1521,10 +1734,12 @@ const winText = (w) => (w[0] && w[1] < 1440 ? `${hhmm(w[0])} à ${hhmm(w[1])}` :
 function weight() {
   const P = plan(), L = P.B.L, tk = P.kg, max = payload(), no = R.stops.filter((s) => s.kg == null && !s.miss).length;
   if (max > 0 && tk > max) return `<div class="card warn bad"><h2>${isVan() ? 'Fourgon' : 'Camion'} en surcharge</h2><p>${fr(tk)} kg prévus pour ${fr(max)} kg possibles. Ne pars pas comme ça.</p></div>`;
+  const f2 = tv('f2'), most = f2 > 0 ? f2 * 0.7 : isVan() ? 2000 : 0;
+  if (!(max > 0) && most && tk > most) return `<div class="card warn bad"><h2>${isVan() ? 'Fourgon' : 'Camion'} très probablement en surcharge</h2><p>${fr(tk)} kg prévus : c’est plus que ce qu’un ${car()} ${f2 > 0 ? `de ${fr(f2 / 1000, 1)} t` : 'de 3,5 t'} peut porter. Vérifie la carte grise avant de partir.</p><button data-go="vehicule">Remplir la carte grise</button></div>`;
   if (P.used > L * 1.03) return `<div class="card warn"><h2>Ça risque de ne pas rentrer</h2><p>Il faut environ ${fr(P.used, 1)} m de plancher pour ${fr(L, 1)} m${P.B.guess ? ' supposés' : ''}. Gerbe ce qui peut l’être ou prévois un second tour.</p></div>`;
   if (tk > Math.max(500, (max || 0) * 0.12) && P.cg > L * 0.62) return '<div class="card warn"><h2>Trop de poids à l’arrière</h2><p>Avance les palettes et les colis lourds vers la cabine : l’essieu avant doit rester chargé.</p></div>';
   if (tk > Math.max(1500, (max || 0) * 0.35) && P.cg < L * 0.24) return `<div class="card warn"><h2>Poids concentré à l’avant</h2><p>Le centre de la charge est à ${fr(P.cg, 1)} m de la cabine. Étale les lots lourds vers le milieu pour soulager l’essieu avant.</p></div>`;
-  return `<p class="soft foot">${fr(tk)} kg${max > 0 ? ` sur ${fr(max)} kg possibles` : ''}, environ ${fr(P.used, 1)} m de plancher sur ${fr(L, 1)} m${P.B.guess ? ' supposés' : ''}${no ? `. Poids inconnu pour ${pl(no, 'arrêt')}` : ''}.</p>`;
+  return `<p class="soft foot">${fr(tk)} kg${max > 0 ? ` sur ${fr(max)} kg possibles` : ''}, environ ${fr(P.used, 1)} m de plancher sur ${fr(L, 1)} m${P.B.guess ? ' supposés' : ''}${no ? `. Poids inconnu pour ${pl(no, 'arrêt')}` : ''}.</p>${max > 0 || !tk ? '' : '<div class="card warn"><h2>Surcharge non contrôlée</h2><p>Je ne connais pas la charge maximale de ton véhicule.</p><button data-go="vehicule">Remplir la carte grise</button></div>'}`;
 }
 const VAL = { n: 'n', k: 'kg', p: 'pal' };
 const field = (s, k, t) => `<label>${t}<input data-q="${k}${s.id}" inputmode="${k === 'k' ? 'decimal' : 'numeric'}" autocomplete="off" value="${s[VAL[k]] == null ? '' : String(s[VAL[k]]).replace('.', ',')}" placeholder="${k === 'p' ? '0' : '?'}"></label>`;
@@ -1538,12 +1753,12 @@ function docs() {
   let h = '';
   if (bad) {
     const o = bad.opts || [];
-    h = `${soft}<div class="card warn"><p>À vérifier${cand.length > 1 ? `, encore ${cand.length}` : ''}</p><h2>${bad.dup ? 'Déjà dans la tournée' : o.length ? 'Quelle est la bonne adresse ?' : 'Adresse introuvable'}</h2><p>Lu : ${esc([bad.name, bad.read].filter(Boolean).join(', '))}</p>${bad.dup ? `<button class="pick" data-merge="1">Ajouter ${bad.n ? pl(bad.n, 'colis') : 'ses colis'} à cet arrêt</button>` : o.slice(0, 3).map((x, i) => `<button class="pick" data-pick="${i}"><strong>${esc(x.name || x.label)}</strong>${x.name ? `<span>${esc(x.label)}</span>` : ''}</button>`).join('')}</div>${typing ? searchBox() : ''}`;
+    h = `${soft}<div class="card warn"><p>À vérifier${cand.length > 1 ? `, encore ${cand.length}` : ''}</p><h2>${bad.dup ? 'Déjà dans la tournée' : o.length ? 'Quelle est la bonne adresse ?' : 'Adresse introuvable'}</h2><p>Lu : ${esc([bad.name, bad.read].filter(Boolean).join(', '))}</p>${bad.why && !bad.dup ? `<p class="tip">${ico('triangle-alert')}${esc(bad.why)}</p>` : ''}${bad.dup ? `<button class="pick" data-merge="1">Ajouter ${bad.n ? pl(bad.n, 'colis') : 'ses colis'} à cet arrêt</button>` : o.slice(0, 3).map((x, i) => `<button class="pick" data-pick="${i}"><strong>${esc(x.name || x.label)}</strong>${x.name ? `<span>${esc(x.label)}</span>` : ''}</button>`).join('')}</div>${typing ? searchBox() : ''}`;
     return { h, bar: btn('fType', typing ? 'Fermer la recherche' : 'Chercher une autre adresse', typing || bad.dup || o.length ? '' : 'main') + btn('fSkip', 'Ignorer') + (bad.doc ? `<button data-doc="${bad.doc}">${sure === bad.doc ? 'Confirmer' : 'Jeter la photo'}</button>` : '') };
   }
   if (typing) return { h: searchBox(), bar: btn('fType', 'Fermer') };
-  if (!n) return { h: `<div class="empty">${ART}<h1>Photographie tes documents</h1><p>Bordereau ou bons de livraison, un par un.</p></div>${setup()}`, bar: btn('fShot', 'Prendre une photo', 'main') + btn('fPick', 'Galerie') + btn('fType', 'Taper') };
-  h = `<div class="head"><div class="row"><h1>${pl(n, 'arrêt')}</h1><button id="fZero" class="mini ${sure === 'all' ? 'danger' : 'white'}">${ico('trash-2')}${sure === 'all' ? 'Confirmer ?' : 'Tout effacer'}</button></div><p>${sumText()}</p></div>${soft}${checkCards()}<div class="card flat">${R.stops.map((s) => `<div class="item ${fresh.includes(s.id) ? 'new' : ''}"><button class="line" data-edit="${s.id}" aria-expanded="${edit === s.id}"><span><strong>${esc(nameOf(s))}</strong>${s.name ? `<span class="soft">${esc(s.label)}</span>` : ''}${s.trav ? `<span class="soft tag">${ico('map-pin')}${esc(bayOf(s))}</span>` : ''}${s.win || s.pal || s.frag ? `<span class="soft tag">${ico('clock-3')}${esc([s.win ? winText(s.win) : '', s.pal ? pl(s.pal, 'palette') : '', s.frag ? 'fragile' : ''].filter(Boolean).join(', '))}</span>` : ''}</span><span class="qt ${s.n ? '' : 'ask'}">${s.n ? pl(s.n, 'colis') : 'Colis ?'}</span></button>${edit === s.id ? `<div class="edit"><div class="three">${field(s, 'n', 'Colis')}${field(s, 'k', 'Kilos')}<label>Travée<input data-q="t${s.id}" autocapitalize="characters" autocomplete="off" value="${esc(s.trav || '')}" placeholder="B12"></label></div><div class="three">${field(s, 'p', 'Palettes')}${timeField(s, 'a', 'Après')}${timeField(s, 'b', 'Avant')}</div><div class="two"><button data-prio="${s.id}" aria-pressed="${!!s.prio}">${s.prio ? 'En premier : oui' : 'Livrer en premier'}</button><button data-del="${s.id}">Retirer</button></div></div>` : ''}</div>`).join('')}</div><button id="fType" class="link">${ico('keyboard')}<span>Taper une adresse</span></button><label class="card field"><span>${ico('clock-3')}Départ prévu</span><input type="time" id="fLeave" value="${clockIn(R.leave)}"></label>${docList()}${setup()}`;
+  if (!n) return { h: `<div class="empty">${ART}<h1>Photographie tes documents</h1><p>Bordereau ou bons de livraison, un par un.</p>${wiped() ? `<button id="fUnwipe" class="wide">Récupérer la tournée effacée (${pl(wiped().R.stops.length, 'arrêt')})</button>` : ''}</div>${setup()}`, bar: btn('fShot', 'Prendre une photo', 'main') + btn('fPick', 'Galerie') + btn('fType', 'Taper') };
+  h = `<div class="head"><div class="row"><h1>${pl(n, 'arrêt')}</h1><button id="fZero" class="mini ${sure === 'all' ? 'danger' : 'white'}">${ico('trash-2')}${sure === 'all' ? 'Confirmer ?' : 'Tout effacer'}</button></div><p>${sumText()}</p></div>${soft}${checkCards()}<div class="card flat">${R.stops.map((s) => `<div class="item ${fresh.includes(s.id) ? 'new' : ''}"><button class="line" data-edit="${s.id}" aria-expanded="${edit === s.id}"><span><strong>${esc(nameOf(s))}</strong>${s.name ? `<span class="soft">${esc(s.label)}</span>` : ''}${s.trav ? `<span class="soft tag">${ico('map-pin')}${esc(bayOf(s))}</span>` : ''}${s.winAsk ? `<span class="tip">${ico('triangle-alert')}Horaire à vérifier : lu « ${esc(s.winAsk)} »</span>` : ''}${lowBay(s) ? `<span class="tip">${ico('triangle-alert')}Travée à vérifier</span>` : ''}${s.win || s.pal || s.frag ? `<span class="soft tag">${ico('clock-3')}${esc([s.win ? winText(s.win) : '', s.pal ? pl(s.pal, 'palette') : '', s.frag ? 'fragile' : ''].filter(Boolean).join(', '))}</span>` : ''}</span><span class="qt ${s.n ? '' : 'ask'}">${s.n ? pl(s.n, 'colis') : 'Colis ?'}</span></button>${edit === s.id ? `<div class="edit"><div class="three">${field(s, 'n', 'Colis')}${field(s, 'k', 'Kilos')}<label>Travée<input data-q="t${s.id}" autocapitalize="characters" autocomplete="off" value="${esc(s.trav || '')}" placeholder="B12"></label></div><div class="three">${field(s, 'p', 'Palettes')}${timeField(s, 'a', 'Après')}${timeField(s, 'b', 'Avant')}</div><div class="two"><button data-prio="${s.id}" aria-pressed="${!!s.prio}">${s.prio ? 'En premier : oui' : 'Livrer en premier'}</button><button data-del="${s.id}" class="${sure === 'del' + s.id ? 'danger' : ''}">${sure === 'del' + s.id ? 'Confirmer ?' : 'Retirer'}</button></div></div>` : ''}</div>`).join('')}</div><button id="fType" class="link">${ico('keyboard')}<span>Taper une adresse</span></button><label class="card field"><span>${ico('clock-3')}Départ prévu</span><input type="time" id="fLeave" value="${clockIn(R.leave)}"></label>${docList()}${setup()}`;
   return { h, bar: btn('fRun', 'Organiser mon ' + car(), 'main') + btn('fShot', 'Photo suivante') };
 }
 const sumText = () => { const c = R.stops.reduce((t, s) => t + (s.n || 0), 0), k = R.stops.reduce((t, s) => t + (s.kg || 0), 0), m = R.stops.filter((s) => !s.n).length; return [c ? pl(c, 'colis') : '', k ? fr(k) + ' kg' : ''].filter(Boolean).join(', ') + (m ? `${c || k ? '. ' : ''}Touche un arrêt pour compléter ses colis.` : ''); };
@@ -1551,18 +1766,25 @@ const setup = () => (payload() > 0 && tv('h') && !isEst('h')) || T.later === tod
 const searchBox = () => '<form class="card" id="sForm"><label for="sText"><h2>Adresse ou entreprise</h2></label><input id="sText" class="text" autocomplete="off" enterkeyhint="search" placeholder="Rue ou nom, et ville"><button type="submit" class="dark wide">Chercher</button><div id="sOut" aria-live="polite"></div></form>';
 
 function checkCards() {
-  return (R.docs || []).filter(docStops).map((d) => { const g = gapOf(d); if (d.tn == null && d.tk == null) return ''; if (!g.n && !g.kg) return `<div class="card good"><h2>Total du bordereau vérifié</h2><p>${[d.tn != null ? pl(d.tn, 'colis') : '', d.tk != null ? fr(d.tk) + ' kg' : ''].filter(Boolean).join(', ')}</p></div>`;
+  const hole = (d) => (d.hole ? `<div class="card warn"><h2>Une ligne semble oubliée</h2><p>Regarde sur le papier juste après ${esc(d.hole)}, puis ajoute l’adresse à la main si elle manque.</p></div>` : '');
+  return (R.docs || []).filter(docStops).map((d) => hole(d) + ((d) => { const g = gapOf(d); if (d.tn == null && d.tk == null) return ''; if (!g.n && !g.kg) return `<div class="card good"><h2>Total du bordereau vérifié</h2><p>${[d.tn != null ? pl(d.tn, 'colis') : '', d.tk != null ? fr(d.tk) + ' kg' : ''].filter(Boolean).join(', ')}</p></div>`;
     const bad = R.stops.filter((s) => s.from && s.from[d.id] && ((g.n && !s.n) || (g.kg && s.kg == null)));
-    return `<div class="card warn bad"><h2>La lecture ne tombe pas juste</h2>${g.n ? `<p>Colis : ${docSum(d, 'n')} lus, ${d.tn} sur le bordereau.</p>` : ''}${g.kg ? `<p>Poids : ${fr(docSum(d, 'kg'))} kg lus, ${fr(d.tk)} kg sur le bordereau.</p>` : ''}<p>${bad.length ? `Complète : ${bad.map((s) => esc(nameOf(s))).join(', ')}.` : 'Compare chaque ligne avec le papier, ou reprends la photo.'}</p></div>`; }).join('');
+    return `<div class="card warn bad"><h2>La lecture ne tombe pas juste</h2>${g.n ? `<p>Colis : ${docSum(d, 'n')} lus, ${d.tn} sur le bordereau.</p>` : ''}${g.kg ? `<p>Poids : ${fr(docSum(d, 'kg'))} kg lus, ${fr(d.tk)} kg sur le bordereau.</p>` : ''}<p>${bad.length ? `Complète : ${bad.map((s) => esc(nameOf(s))).join(', ')}.` : 'Compare chaque ligne avec le papier, ou reprends la photo.'}</p></div>`; })(d)).join('');
 }
 const docList = () => { const l = (R.docs || []).filter(docStops); return !l.length ? '' : `<div class="card"><h2>${ico('file-text')}Documents photographiés</h2>${l.map((x) => { const k = docStops(x); return `<div class="line"><span><strong>Photo de ${x.t}</strong><span class="soft">${pl(k, 'arrêt')}</span></span><button data-doc="${x.id}" class="mini ${sure === x.id ? 'danger' : ''}">${sure === x.id ? 'Confirmer' : 'Supprimer'}</button></div>`; }).join('')}<p class="soft">Supprimer une photo retire aussi ses arrêts.</p></div>`; };
-// Le tour du dépôt : quoi prendre dans chaque travée, dans l'ordre où le camion se remplit.
+// Le tour du dépôt, de deux façons : tout poser sur le quai en un seul tour, ou charger au fur et à mesure.
 function bayPlan() {
-  const L = R.stops.slice().reverse().filter((s) => !isIn(s) && !s.miss), B = {}; if (!L.some((s) => s.trav)) return '';
-  L.forEach((s, i) => { const k = s.trav || 'Travée inconnue'; (B[k] ??= { i, l: [] }).l.push(s); });
-  const E = Object.entries(B).sort((a, b) => a[1].i - b[1].i);
-  return `<details id="dBay" class="card flat"><summary>${ico('map-pin')}À prendre au dépôt (${pl(E.length, 'travée')})</summary><p class="soft">Dans l’ordre du chargement. Prépare une travée entière sur le quai si tu as la place.</p>${E.map(([k, v]) => `<div class="line bayl"><span class="bayn">${esc(k)}</span><span class="grow">${v.l.map((s) => `<span class="block"><strong>${esc(nameOf(s))}</strong> <span class="soft">${[what(s), s.pal ? pl(s.pal, 'palette') : '', 'zone ' + zoneOf(s)].filter(Boolean).join(', ')}</span></span>`).join('')}</span></div>`).join('')}</details>`;
+  const L = loadSeq(); if (!L.some((s) => s.trav)) return ''; const no = new Map(L.map((s, i) => [s, i + 1])), direct = !!T.direct, E = [];
+  if (direct) for (const s of L) { const k = s.trav || 'Travée inconnue', g = E[E.length - 1]; if (g && g[0] === k) g[1].push(s); else E.push([k, [s]]); }
+  else {
+    const B = {}; L.forEach((s) => (B[s.trav || 'Travée inconnue'] ??= []).push(s)); const key = Object.keys(B).map((k) => [k, bayPos(k)]), al = [...new Set(key.filter((k) => k[1]).map((k) => k[1][0]))].sort((x, y) => x.localeCompare(y));
+    // Une allée à l'aller, la suivante au retour : on ne repasse jamais deux fois au même endroit.
+    key.sort((x, y) => { if (!x[1] || !y[1]) return x[1] ? -1 : y[1] ? 1 : 0; const i = al.indexOf(x[1][0]), j = al.indexOf(y[1][0]); return i - j || (i % 2 ? y[1][1] - x[1][1] : x[1][1] - y[1][1]); }).forEach(([k]) => E.push([k, B[k]]));
+  }
+  const tab = (v, t) => `<button data-quai="${v}" aria-pressed="${direct === !!v}"><strong>${t}</strong></button>`;
+  return `<details id="dBay" class="card flat"><summary>${ico('map-pin')}À prendre au dépôt (${pl(new Set(L.map((s) => s.trav || '?')).size, 'travée')})</summary><div class="seg2" role="group">${tab(0, 'Tout sur le quai')}${tab(1, 'Charger direct')}</div><p class="soft">${direct ? `${pl(E.length, 'passage')} en travée, dans l’ordre du camion.` : `Un seul tour, ${pl(E.length, 'passage')} en travée. Pose les lots sur le quai, puis charge-les du n° 1 au n° ${L.length}.`}</p>${E.map(([k, l]) => `<div class="line bayl"><span class="bayn">${esc(k)}</span><span class="grow">${l.map((s) => `<span class="block"><strong>${esc(nameOf(s))}</strong> <span class="soft">${[`n° ${no.get(s)}`, what(s), s.pal ? pl(s.pal, 'palette') : '', 'zone ' + zoneOf(s)].filter(Boolean).join(', ')}</span></span>`).join('')}</span></div>`).join('')}</details>`;
 }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-quai]'); if (!b) return; e.stopPropagation(); T.direct = b.dataset.quai === '1'; keepT(); render(); const d = $('dBay'); if (d) d.open = true; }, true);
 function charge() {
   const s = toLoad(), Z = zonesOf(), n = R.stops.length, ok = R.stops.filter(isIn).length;
   const list = `<details id="dList" class="card flat"><summary>${ico('package')}Toute la liste (${ok} sur ${n})</summary>${R.stops.map((x, i) => [x, i]).reverse().map(([x, i]) => `<button class="line" data-load="${x.id}" aria-pressed="${isIn(x)}"><span><strong>${esc(nameOf(x))}</strong><span class="soft">${x.trav ? esc(bayOf(x)) + ', puis zone ' : 'Zone '}${x.z || Z[i]}${what(x) ? ', ' + what(x) : ''}</span></span><span class="qt ${x.miss ? 'ask' : isIn(x) ? 'ok' : 'blue'}">${x.miss ? 'Manque' : isIn(x) ? 'Chargé' : 'À charger'}</span></button>`).join('')}</details>`;
@@ -1571,18 +1793,18 @@ function charge() {
   if (!s) { const m = R.stops.filter((x) => x.miss), all = [weight(), lateCard(), limits()], red = all.filter((x) => / bad"/.test(x)).join(''), calm = all.filter((x) => !/ bad"/.test(x)).join(''); return { h: `${red}<div class="empty"><span class="seal">${ico('package-check')}</span><h1>${m.length === n ? (isVan() ? 'Fourgon vide' : 'Camion vide') : 'Chargement terminé'}</h1><p>${pl(n - m.length, 'arrêt')} chargé${n - m.length > 1 ? 's' : ''}${kmText()}.</p></div>${truckSvg(0)}${m.length ? `<div class="card warn"><h2>Colis manquants</h2>${m.map((x) => `<div class="row"><strong>${esc(nameOf(x))}</strong><button data-drop="${x.id}">Retirer l’arrêt</button></div>`).join('')}</div>` : ''}${calm}${list}`, bar: (m.length === n ? '' : R.phase === 'go' ? tabBtn('tournee', 'Retour à la tournée', 'main', 'navigation') : btn('fGo', 'Partir', 'main')) + (last ? btn('fUndo', 'Annuler le dernier') : '') }; }
   const z = zoneOf(s), left = s.n ? s.n - (s.in || 0) : 0, q = plan().box.get(s), tip = advice(s), kg = weight(), over = kg.includes('surcharge');
   const pick = bayPlan();
-  return { h: `${over ? kg : ''}<div class="head"><p>À charger maintenant, ${ok + 1} sur ${n}</p>${bar100(ok, n)}</div>${truckSvg(s, false, S.zoom)}<div class="card now">${s.trav ? `<div class="fromto"><span><small>${/,/.test(s.trav) ? 'Travées' : 'Travée'}</small><b>${esc(s.trav)}</b><em>à prendre</em></span>${ico('arrow-right')}<span><small>Zone</small><b>${z}</b><em>où poser</em></span></div>` : `<p class="zone">Zone ${z}</p>`}<p class="place">${PLACE[z]}, ${q.b - q.a < 0.3 ? (q.a < 0.1 ? 'contre la cabine' : `à ${fr(q.a, 1)} m de la cabine`) : `de ${fr(q.a, 1)} à ${fr(q.b, 1)} m de la cabine`}, ${sideOf(q, plan().B.W)}</p><h1>${esc(nameOf(s))}</h1><p class="many">${s.n ? pl(left, 'colis') + (s.in ? ` encore, sur ${s.n}` : '') : 'Tous ses colis'}${s.kg ? `, ${fr(s.kg, s.kg % 1 ? 1 : 0)} kg` : ''}</p>${tip ? `<p class="tip">${ico('triangle-alert')}${tip}</p>` : ''}${s.name ? `<p class="soft">${esc(s.label)}</p>` : ''}</div>${over ? '' : kg}${pick}${list}`, bar: btn('fIn', 'C’est chargé', 'main') + btn('fMiss', 'Il manque') + btn('fLabel', 'Scanner') + (last ? btn('fUndo', 'Annuler') : '') };
+  return { h: `${over ? kg : ''}<div class="head"><p>À charger maintenant, ${ok + 1} sur ${n}</p>${bar100(ok, n)}</div>${truckSvg(s, false, S.zoom)}<div class="card now">${s.trav ? `<div class="fromto"><span><small>${/,/.test(s.trav) ? 'Travées' : 'Travée'}</small><b>${esc(s.trav)}${lowBay(s) && !/\?/.test(s.trav) ? ' ?' : ''}</b><em>${lowBay(s) ? 'à vérifier' : 'à prendre'}</em></span>${ico('arrow-right')}<span><small>Zone</small><b>${z}</b><em>où poser</em></span></div>` : `<p class="zone">Zone ${z}</p>`}<p class="place">${PLACE[z]}, ${q.b - q.a < 0.3 ? (q.a < 0.1 ? 'contre la cabine' : `à ${fr(q.a, 1)} m de la cabine`) : `de ${fr(q.a, 1)} à ${fr(q.b, 1)} m de la cabine`}, ${sideOf(q, plan().B.W)}</p><h1>${esc(nameOf(s))}</h1><p class="many">${s.n ? pl(left, 'colis') + (s.in ? ` encore, sur ${s.n}` : '') : 'Tous ses colis'}${s.kg ? `, ${fr(s.kg, s.kg % 1 ? 1 : 0)} kg` : ''}</p>${tip ? `<p class="tip">${ico('triangle-alert')}${tip}</p>` : ''}${s.name ? `<p class="soft">${esc(s.label)}</p>` : ''}</div>${over ? '' : kg}${pick}${list}`, bar: btn('fIn', 'C’est chargé', 'main') + btn('fMiss', 'Il manque') + btn('fLabel', 'Scanner') + (last ? btn('fUndo', 'Annuler') : '') };
 }
 function livrer() {
   const s = cur(), all = R.stops.filter((x) => x.done !== 'miss'), n = all.length, k = all.filter((x) => x.done).length;
   const row = (x) => `<div class="line"><span class="pin ${x.done === 'ok' ? 'ok' : x === s ? 'on' : ''}">${rank1(x) || '–'}</span><span class="grow"><strong>${esc(nameOf(x))}</strong><span class="soft">${esc(x.label)}</span></span>${x.done === 'miss' ? badge('Non chargé', 'ask') : x.done === 'no' ? badge('Absent', 'no') : x.done ? badge(x.t1 ? hhmm(x.t1) : 'Fait', 'ok') : x.eta != null ? badge(hhmm(x.eta), x.late ? 'no' : '') : ''}</div>`;
   const chart = `<div class="card map"><div id="lm"></div><div class="facts still">${R.res.none ? '' : `<span>${ico('route')}${fr(R.res.km, 1)} km</span><span>${ico('clock')}${dur(R.res.min)} de conduite</span>`}</div></div>`;
   const more = `<details id="dMap" class="card flat still"><summary>${ico('map-pin')}Liste et horaires</summary>${R.stops.map(row).join('')}<p class="soft gap">${truckLine()} Les heures comptent ${fr(tv('serv') || 8)} min par livraison.</p>${s ? btn('fRun', 'Recalculer depuis ici', 'wide') : ''}</details>`;
-  const back = k ? btn('fBackOne', 'Annuler') : '', guide = G.on ? `<div id="hud" class="hud" aria-live="off"></div><div id="hudb" class="hudb"></div>` : '';
+  const back = k ? btn('fBackOne', 'Annuler') : '', ask1 = s && s.winAsk ? `<p class="tip">${ico('triangle-alert')}Horaire à vérifier sur le bordereau : lu « ${esc(s.winAsk)} »</p>` : '', guide = G.on ? `<div id="hud" class="hud" aria-live="off"></div><div id="hudb" class="hudb"></div>` : '';
   if (!s) return { h: G.on ? `${guide}${chart}` : `<div class="empty"><span class="seal">${ico('circle-check')}</span><h1>Tournée terminée</h1><p>${pl(n, 'arrêt')} fait${n > 1 ? 's' : ''}. Les preuves de livraison restent dans le logiciel de l’entreprise.</p></div>${more}`, bar: G.on ? btn('gStop', 'Arrêter le guidage') + back : btn('fNew', 'Terminer la journée', 'main') + (R.back ? btn('gGo', 'Guider vers le dépôt') : '') + back };
   if (R.phase !== 'go') { const wait = toLoad(); return { h: `${lateCard()}${limits()}${chart}${more}`, bar: wait ? tabBtn('colis', 'Continuer le chargement') + btn('fGo', 'Partir') : btn('fGo', 'Partir', 'main') }; }
   const z = zoneOf(s), lim = limits(), bad = lim.includes('warn top') ? lim : '';
-  const card = `<div class="card now still"><p class="soft">Arrêt ${k + 1} sur ${n}${s.eta != null ? `, vers ${hhmm(s.eta)}` : ''}</p>${bar100(k, n)}<h1>${esc(nameOf(s))}</h1><p>${esc(s.label)}</p><p class="many">${what(s) || 'Tous ses colis'}${s.pal ? `, ${pl(s.pal, 'palette')}` : ''}</p>${s.win || s.note ? `<p class="tip">${ico('clock-3')}${esc([s.win ? winText(s.win) : '', s.note && !windowOf(s.note) && !palOf(s.note) ? s.note : ''].filter(Boolean).join('. '))}</p>` : ''}<p class="soft">Dans le ${car()} : zone ${z}, ${PLACE[z].toLowerCase()}${plan().box.get(s) ? ', ' + sideOf(plan().box.get(s), plan().B.W) : ''}</p>${truckSvg(s, true, S.zoom)}</div>`;
+  const card = `<div class="card now still"><p class="soft">Arrêt ${k + 1} sur ${n}${s.eta != null ? `, vers ${hhmm(s.eta)}` : ''}</p>${bar100(k, n)}<h1>${esc(nameOf(s))}</h1><p>${esc(s.label)}</p><p class="many">${what(s) || 'Tous ses colis'}${s.pal ? `, ${pl(s.pal, 'palette')}` : ''}</p>${ask1}${s.win || (s.note && !s.winAsk) ? `<p class="tip">${ico('clock-3')}${esc([s.win ? winText(s.win) : '', s.note && !windowOf(s.note) && !palOf(s.note) ? s.note : ''].filter(Boolean).join('. '))}</p>` : ''}<p class="soft">Dans le ${car()} : zone ${z}, ${PLACE[z].toLowerCase()}${plan().box.get(s) ? ', ' + sideOf(plan().box.get(s), plan().B.W) : ''}</p>${truckSvg(s, true, S.zoom)}</div>`;
   return { h: `${guide}${G.on ? '' : `<div class="still">${lateCard()}${bad}</div>`}${chart}${card}${bad || G.on ? '' : `<div class="still">${lim}</div>`}${more}`, bar: G.on ? btn('fNext', 'Suivant') + btn('gMute', T.mute ? 'Voix coupée' : 'Voix') + btn('gStop', 'Arrêter') + back : btn('gGo', 'Démarrer le guidage', 'main') + btn('fNext', 'Arrêt suivant') + btn('fNav', 'Autre GPS') + back };
 }
 // Accueil : l'état de la journée, avec les seules données déjà connues de l'appli.
@@ -1620,7 +1842,7 @@ function render() {
   if (!flow) { $('bar').hidden = true; drawPrise(); if (v === 'vehicule') { more(); drawLink(); } if (v === 'flotte') redrawFleet(); return; }
   if (busy) { put('flow', `<div class="empty"><div class="spin" aria-hidden="true"></div><h1 role="status">${esc(busy)}</h1></div>`); $('bar').hidden = true; return; }
   const keepText = $('sText') ? $('sText').value : null, open = [...document.querySelectorAll('#flow details[open]')].map((d) => d.id);
-  const o = v === 'home' ? home() : v === 'tournee' ? (R.res ? livrer() : noTour()) : sub === 'docs' ? docs() : charge(), good = /ajouté|supprimé/.test(note);
+  const o = gate ? gateView() : v === 'home' ? home() : v === 'tournee' ? (R.res ? livrer() : noTour()) : sub === 'docs' ? docs() : charge(), good = /ajouté|supprimé|récupérée/.test(note);
   put('flow', (v === 'home' ? '' : (note ? `<div class="card ${good ? 'good' : 'warn'}" role="status"><h2>${esc(note)}</h2>${noGps ? '<button id="fPerm" class="wide">Ouvrir les réglages</button>' : ''}</div>` : '')) + o.h + (v === 'home' && note ? `<div class="card ${good ? 'good' : 'warn'}" role="status"><h2>${esc(note)}</h2>${noGps ? '<button id="fPerm" class="wide">Ouvrir les réglages</button>' : ''}</div>` : ''));
   open.forEach((id) => { if ($(id)) $(id).open = true; });
   if (keepText && $('sText') && !$('sText').value) $('sText').value = keepText;
@@ -1645,11 +1867,50 @@ document.addEventListener('change', (e) => {
   const toMin = (v) => (/^\d\d:\d\d$/.test(v) ? +v.slice(0, 2) * 60 + +v.slice(3) : null);
   if (e.target.id === 'fLeave') { R.leave = toMin(e.target.value); R.res = null; keep(); render(); return; }
   const q = e.target.dataset.q; if (!q) return; const s = stopBy(q.slice(1)), k = q[0]; if (!s) return;
-  if (k === 'a' || k === 'b') { const v = toMin(e.target.value), w = s.win || [0, 1440]; w[k === 'a' ? 0 : 1] = v ?? (k === 'a' ? 0 : 1440); s.win = w[0] || w[1] < 1440 ? w : null; R.res = null; }
-  else if (k === 't') s.trav = e.target.value.trim().toUpperCase().slice(0, 20);
-  else { const v = num(e.target.value), f = VAL[k]; s[f] = f === 'kg' ? (Number.isNaN(v) ? null : v) : v >= 1 ? Math.round(v) : null; const from = Object.keys(s.from || {}); if (from.length === 1 && f !== 'pal') s.from[from[0]][f] = s[f] || 0; }
+  if (k === 'a' || k === 'b') { const v = toMin(e.target.value), w = s.win || [0, 1440]; w[k === 'a' ? 0 : 1] = v ?? (k === 'a' ? 0 : 1440); if (w[0] >= w[1]) { w[k === 'a' ? 1 : 0] = k === 'a' ? 1440 : 0; note = '« Après » doit être plus tôt que « Avant » : j’ai gardé la dernière heure saisie.'; } s.win = w[0] || w[1] < 1440 ? w : null; s.winAsk = ''; R.res = null; }
+  else if (k === 't') { s.trav = e.target.value.trim().toUpperCase().slice(0, 20); if (s.conf) s.conf.trav = 100; }
+  else { const v = num(e.target.value), f = VAL[k], top = { n: 999, kg: 26000, pal: 33 }[f]; if (v > top || v < 0) { note = `${{ n: 'Colis', kg: 'Kilos', pal: 'Palettes' }[f]} : « ${e.target.value.trim()} » est impossible, ${fr(top)} au plus. J’ai gardé l’ancienne valeur.`; render(); return; } s[f] = f === 'kg' ? (Number.isNaN(v) ? null : v) : v >= 1 ? Math.round(v) : null; const from = Object.keys(s.from || {}); if (from.length === 1 && f !== 'pal') s.from[from[0]][f] = s[f] || 0; }
   keep(); render();
 });
+const lowBay = (s) => !!s.trav && (/\?/.test(s.trav) || (s.conf && s.conf.trav < 50));
+let gate = null;
+function gateList(k) {
+  const L = [], add = (lvl, t, x, o = {}) => L.push({ lvl, t, x, ...o }), S1 = R.stops.filter((s) => !s.done), names = (l) => l.slice(0, 4).map(nameOf).join(', ') + (l.length > 4 ? ` et ${l.length - 4} autre${l.length > 5 ? 's' : ''}` : ''), group = (l, t, x) => { if (l.length) add(1, t(l.length), names(l) + (x ? '. ' + x : ''), { id: l[0].id }); };
+  if (k === 'run') {
+    if (R.day && R.day !== today() && S1.length) add(1, 'Tournée d’un autre jour', `Il reste ${pl(S1.length, 'arrêt')} d’une journée précédente. Si c’est fini, touche « Tout effacer » dans Documents.`);
+    (R.docs || []).filter(docStops).forEach((d) => { const g = gapOf(d); if (g.n || g.kg) add(1, 'Le total ne tombe pas juste', [g.n ? `${docSum(d, 'n')} colis lus, ${d.tn} sur le bordereau` : '', g.kg ? `${fr(docSum(d, 'kg'))} kg lus, ${fr(d.tk)} kg sur le bordereau` : ''].filter(Boolean).join('. ') + '.'); if (d.hole) add(1, 'Une ligne semble oubliée', `Juste après ${d.hole}.`); if (d.tn == null && docStops(d) > 1) add(1, 'Pas de total de colis sur le document', `Compte sur le papier : j’ai lu ${pl(docStops(d), 'client')} et ${pl(docSum(d, 'n'), 'colis')}.`); });
+    group(S1.filter((s) => !s.n), (n) => `${n > 1 ? n + ' nombres' : 'Un nombre'} de colis manquant${n > 1 ? 's' : ''}`);
+    if (S1.filter((s) => s.kg != null).length > S1.length / 2) group(S1.filter((s) => s.kg == null), (n) => `${n > 1 ? n + ' poids' : 'Un poids'} manquant${n > 1 ? 's' : ''}`, 'La surcharge ne peut pas être contrôlée');
+    group(S1.filter((s) => s.kg != null && s.n && ((s.n > 3 && s.kg === s.n) || s.kg / s.n < 0.05 || (s.kg / s.n > 1000 && !s.pal))), (n) => `Poids étonnant pour ${pl(n, 'arrêt')}`, 'Compare avec le papier');
+    if (S1.some((s) => s.trav)) { group(S1.filter(lowBay), (n) => `${pl(n, 'travée')} douteuse${n > 1 ? 's' : ''}`, 'Vérifie-les avant d’aller au quai'); group(S1.filter((s) => !s.trav), (n) => `${pl(n, 'travée')} manquante${n > 1 ? 's' : ''}`); }
+    group(S1.filter((s) => s.winAsk), (n) => `${pl(n, 'horaire')} à vérifier`);
+    if (S1.length > 2) { const m = (f) => S1.map(f).sort((a, b) => a - b)[S1.length >> 1], c = { lat: m((s) => s.lat), lon: m((s) => s.lon) }; group(S1.filter((s) => crow(s, c) > 60), (n) => `${pl(n, 'adresse')} très loin des autres`, 'Peut-être une autre ville du même nom'); }
+  } else {
+    const w = weight(), P = plan(), now = new Date(), r = R.res || {}, e = plug(), left = S1.filter((s) => !isIn(s)), miss = S1.filter((s) => s.miss), no = (r.warn || []).filter((x) => x.lvl === 2), late = S1.filter((s) => s.late > 0 && !s.miss), near = R.start && S1.length ? Math.min(...S1.map((s) => crow(R.start, s))) : 0;
+    if (/surcharge<\/h2>/.test(w)) add(2, 'Véhicule en surcharge', `${fr(P.kg)} kg à bord. Allège avant de partir. Continue seulement si le poids noté est faux.`);
+    else if (!(payload() > 0) && P.kg) add(1, 'Surcharge non contrôlée', `${fr(P.kg)} kg à bord, mais je ne connais pas la charge maximale.`, { go: 'vehicule' });
+    if (e && e.etat === 'lecture' && worst(e) === 2) add(2, 'Défaut grave sur le moteur', troubles(e)[0][1] + '. Ne pars pas avant un avis mécanique.');
+    if (/Interdit de rouler en ce moment/.test(banCard())) add(2, 'Interdiction de rouler en ce moment', 'Véhicule de plus de 7,5 t, sauf dérogation. Vois avec ton responsable.');
+    if (no.length) add(2, `${pl(no.length, 'passage')} interdit${no.length > 1 ? 's' : ''} sur le trajet`, no.slice(0, 3).map((x) => `${x.name} : ${x.text}`).join('. ') + '.');
+    if (P.used > P.B.L * 1.03) add(1, 'Ça risque de ne pas rentrer', `Environ ${fr(P.used, 1)} m de plancher pour ${fr(P.B.L, 1)} m.`);
+    if (/Trop de poids à l’arrière/.test(w)) add(1, 'Trop de poids à l’arrière', 'Avance les lots lourds vers la cabine.');
+    if (!tv('h') || isEst('h')) add(1, 'Hauteur du véhicule non mesurée', `Je compte ${fr(box().h, 2)} m. Vérifie-la avant un pont bas.`, { go: 'vehicule' });
+    if (r.none) add(1, 'Itinéraire non calculé', 'Aucun contrôle des ponts ni des limites de poids.'); else if (!r.warn) add(1, 'Ponts et limites non revérifiés', 'Le second contrôle n’a pas répondu. Suis les panneaux.');
+    if (left.length && left.length < S1.length) group(left, (n) => `${pl(n, 'arrêt')} pas encore chargé${n > 1 ? 's' : ''}`);
+    group(miss, (n) => `Colis manquants pour ${pl(n, 'arrêt')}`, 'Préviens le quai et le client');
+    group(late, (n) => (n > 1 ? `${n} retards prévus` : 'Un retard prévu'), 'Préviens les clients'); group(S1.filter((s) => s.winAsk), (n) => `${pl(n, 'horaire')} encore à vérifier`);
+    if (near > 100) add(1, 'Départ très loin de la tournée', `Le premier client est à ${fr(near)} km de ta position. Vérifie le GPS.`); else if (R.start && R.start.acc > 500) add(1, 'Position de départ imprécise', `À ${fr(R.start.acc)} m près.`);
+  }
+  return L.sort((a, b) => b.lvl - a.lvl);
+}
+function gateView() {
+  const L = gate.list, bad = L.some((q) => q.lvl === 2);
+  return { h: `<div class="head"><h1>${gate.k === 'run' ? 'À vérifier avant d’organiser' : 'À vérifier avant de partir'}</h1><p>${pl(L.length, 'point')}${bad ? ', dont au moins un dangereux' : ''}.</p></div>${L.map((q) => `<div class="card warn ${q.lvl === 2 ? 'bad' : ''}"><h2>${esc(q.t)}</h2><p>${esc(q.x)}</p>${q.id ? `<button data-fix="${q.id}">Voir et corriger</button>` : q.go ? `<button data-go="${q.go}">Remplir</button>` : ''}</div>`).join('')}`, bar: btn('fGateNo', 'Revenir', 'main') + btn('fGateOk', gate.sure ? 'Confirmer : j’en prends la responsabilité' : bad ? 'Continuer malgré le danger' : 'C’est vérifié, continuer') };
+}
+// Vrai s'il faut s'arrêter sur la page de contrôle.
+function holdOn(k) { const list = gateList(k); if (!list.length) return false; gate = { k, list, sure: false }; if (k === 'run') { S.view = 'colis'; S.sub = 'docs'; } render(); scrollTo(0, 0); return true; }
+const safeRun = () => run().catch(() => { busy = ''; note = 'Le calcul a échoué. Ta tournée est gardée : recommence.'; render(); });
+function goNow() { R.stops.filter((s) => s.miss).forEach((s) => { s.done = 'miss'; }); R.stops.sort((a, b) => (b.done === 'miss') - (a.done === 'miss')); R.phase = 'go'; S.view = 'tournee'; last = ''; }
 function settle(on) { const s = toLoad(); if (!s) return; last = `${on ? 'all' : 'miss'}:${s.id}:${s.in || 0}`; if (on) { freeze(s); s.in = load(s); } else s.miss = true; }
 
 document.addEventListener('click', (e) => {
@@ -1659,12 +1920,18 @@ document.addEventListener('click', (e) => {
   if (id === 'gGo') { startGuide(); scrollTo(0, 0); return; } if (id === 'gStop') { stopGuide(); return; } if (id === 'gMute') { T.mute = !T.mute; keepT(); render(); return; }
   if (/^(p[A-Z]|sForm)/.test(id)) return;
   if (id !== 'mWipe') wiping = false;
+  // Deux appuis trop rapprochés valideraient deux clients d'un coup.
+  if (/^(?:fIn|fMiss|fNext|fGateOk)$/.test(id)) { if (Date.now() - tapAt < 600) return; tapAt = Date.now(); }
+  if (id === 'fGateNo') { gate = null; render(); scrollTo(0, 0); return; }
+  if (id === 'fGateOk' && gate) { if (gate.list.some((q) => q.lvl === 2) && !gate.sure) { gate.sure = true; render(); return; } const k = gate.k; gate = null; note = ''; if (k === 'run') { edit = 0; fresh = []; safeRun().then(() => scrollTo(0, 0)); return; } goNow(); keep(); render(); scrollTo(0, 0); return; }
+  if (d.fix) { gate = null; note = ''; S.view = 'colis'; S.sub = 'docs'; typing = false; edit = +d.fix; render(); const el = document.querySelector(`[data-edit="${d.fix}"]`); if (el) el.scrollIntoView({ block: 'center' }); return; }
+  if (d.tab || d.go || d.step) gate = null;
   if (id !== 'fPerm') { note = ''; noGps = false; } if (id !== 'fUndo') label = null;
   if (d.tab) { S.view = d.tab; if (d.tab === 'colis') S.sub = R.phase === 'docs' ? 'docs' : 'load'; typing = false; edit = 0; top = true; }
   if (d.go) { S.view = d.go; top = true; }
   if (id === 'back') { S.view = 'vehicule'; top = true; }
   if (d.step) { edit = 0; typing = false; top = true; if (d.step === '2') S.view = 'tournee'; else { S.view = 'colis'; S.sub = d.step === '0' ? 'docs' : 'load'; if (d.step === '1' && R.phase === 'docs') R.phase = 'load'; } }
-  if (id === 'fShot' || id === 'fPick') { R.mode = ''; R.redo = ''; keep(); Prise.photo(id === 'fShot'); return; }
+  if (id === 'fShot' || id === 'fPick') { readyOcr().catch(() => {}); R.mode = ''; R.redo = ''; keep(); Prise.photo(id === 'fShot'); return; }
   if (id === 'fLabel') { Prise.camera(); return; }
   if (id === 'dShot' || id === 'dGal') { R.mode = 'plate'; tNote = ''; keep(); Prise.photo(id === 'dShot'); return; }
   if (id === 'tShot' || id === 'tGal') { R.mode = 'card'; tNote = ''; keep(); Prise.photo(id === 'tShot'); return; }
@@ -1675,28 +1942,29 @@ document.addEventListener('click', (e) => {
   if (d.sugg) { const x = sugg[+d.sugg], s = known(x), c = carry || {}; addStop(c, x); note = s ? 'Cette adresse est déjà dans la tournée.' : 'Arrêt ajouté.'; if (carry) cand = cand.filter((y) => y !== carry); carry = null; typing = false; sugg = []; turn++; top = true; }
   if (d.edit) edit = edit === +d.edit ? 0 : +d.edit;
   if (d.prio) { const s = stopBy(d.prio); s.prio = !s.prio; R.res = null; }
-  if (d.del || d.drop) { const k = +(d.del || d.drop), i = R.stops.findIndex((s) => s.id === k); R.stops.splice(i, 1); edit = 0; if (d.del || !R.stops.length) R.res = null; else last = ''; }
-  if (id === 'fRun') { edit = 0; fresh = []; run().then(() => scrollTo(0, 0)); return; }
+  if ((d.del && sure === 'del' + d.del) || d.drop) { const k = +(d.del || d.drop), i = R.stops.findIndex((s) => s.id === k); R.stops.splice(i, 1); edit = 0; if (d.del || !R.stops.length) R.res = null; else last = ''; }
+  if (id === 'fRun') { if (R.phase !== 'go' && holdOn('run')) return; edit = 0; fresh = []; safeRun().then(() => scrollTo(0, 0)); return; }
+  if (id === 'fUnwipe') { unwipe(); top = true; }
   if (id === 'fLater') { T.later = today(); keepT(); }
   if (id === 'fIn') { settle(true); top = true; }
   if (id === 'fMiss') { settle(false); top = true; }
   if (id === 'fUndo') { const [k, i, was] = last.split(':'), s = stopBy(i); if (s) { if (k === 'one') { s.in = Math.max(0, s.in - 1); if (was && R.seen) delete R.seen[was]; } else { s.miss = false; if (s.done === 'miss') s.done = ''; s.in = +was; } if (!s.in) { s.z = 0; s.pos = null; } } last = ''; label = null; top = true; }
   if (d.load) { const s = stopBy(d.load); if (s.done === 'miss') s.done = ''; if (isIn(s)) { s.in = 0; s.z = 0; s.pos = null; s.miss = false; } else { freeze(s); s.in = load(s); } last = ''; }
-  if (id === 'fGo') { R.stops.filter((s) => s.miss).forEach((s) => { s.done = 'miss'; }); R.stops.sort((a, b) => (b.done === 'miss') - (a.done === 'miss')); R.phase = 'go'; S.view = 'tournee'; last = ''; top = true; }
+  if (id === 'fGo') { if (holdOn('go')) return; goNow(); top = true; }
   if (id === 'fNav') { const s = cur(); Prise.naviguer(s.lat, s.lon); return; }
   if (id === 'fNext') { passed(cur()); top = true; }
   if (id === 'fBackOne') { const l = R.stops.filter((s) => s.done && s.done !== 'miss').pop(); if (l) { l.done = ''; l.t1 = 0; G.r = null; G.arr = 0; G.ask = 0; } top = true; }
   if (id === 'fNew') { if (G.on) stopGuide(); blank(); S.view = 'home'; top = true; }
   if (d.doc) { if (sure === d.doc) { dropDoc(d.doc); note = 'Document supprimé.'; } }
   if (id === 'fZero') { if (sure === 'all') { blank(); note = 'Adresses supprimées.'; top = true; } }
-  sure = d.doc && sure !== d.doc ? d.doc : id === 'fZero' && sure !== 'all' ? 'all' : '';
+  sure = d.del && sure !== 'del' + d.del ? 'del' + d.del : d.doc && sure !== d.doc ? d.doc : id === 'fZero' && sure !== 'all' ? 'all' : '';
   if (id === 'fPerm') { Prise.reglages(true); return; }
-  if (id === 'mBack') { R.back = !R.back; R.res = null; }
+  if (id === 'mBack') { R.back = !R.back; if (R.phase !== 'go') R.res = null; }
   if (id === 'mWipe') { if (wiping) blank(); wiping = !wiping; }
   keep(); render(); if (top) scrollTo(0, 0);
 });
 // Bouton retour du téléphone : ferme d’abord ce qui est ouvert.
-window.retour = () => { if ($('rdvs') && !$('rdvs').hidden) { closeRdv(); return true; } if (lamp) { closeLamp(); R.redo = ''; render(); return true; } if (!busy && (R.parts || (fail && !fail.soft))) { R.parts = null; fail = null; keep(); render(); return true; } if (scan) { closeScan(); render(); return true; } if (busy) return true; if (typing || edit) { typing = false; carry = null; edit = 0; render(); return true; } if (S.view === 'flotte') { if (!F.sel) return false; F.sel = null; F.fit = ''; redrawFleet(); return true; } if (S.view !== 'home') { S.view = boss() ? 'flotte' : 'home'; render(); scrollTo(0, 0); return true; } return false; };
+window.retour = () => { if (gate) { gate = null; render(); return true; } if ($('rdvs') && !$('rdvs').hidden) { closeRdv(); return true; } if (lamp) { closeLamp(); R.redo = ''; render(); return true; } if (!busy && (R.parts || (fail && !fail.soft))) { R.parts = null; fail = null; keep(); render(); return true; } if (scan) { closeScan(); render(); return true; } if (busy) return true; if (typing || edit) { typing = false; carry = null; edit = 0; render(); return true; } if (S.view === 'flotte') { if (!F.sel) return false; F.sel = null; F.fit = ''; redrawFleet(); return true; } if (S.view !== 'home') { S.view = boss() ? 'flotte' : 'home'; render(); scrollTo(0, 0); return true; } return false; };
 // --- Rendez-vous garage : du défaut repéré à distance jusqu'à la réparation.
 const JOURS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'], MOIS = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juill.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 const hourOf = (d) => `${d.getHours()} h${d.getMinutes() ? ' ' + String(d.getMinutes()).padStart(2, '0') : ''}`;
@@ -1708,8 +1976,8 @@ const liveRdv = (r) => (r && r.quand && r.etat !== 'fait' && Date.now() - new Da
 // Créneaux proposés : après la tournée si elle finit assez tôt, puis les matins des prochains jours ouvrés.
 function slots(fin) {
   const L = [], n = new Date(), at = (k, h, m = 0) => { const d = new Date(n.getFullYear(), n.getMonth(), n.getDate() + k, h, m); return d; };
-  if (fin) { const m = Math.ceil((fin + 20) / 30) * 30, d = at(0, 0, m); if (m <= 1050 && d > n && n.getDay() % 6) L.push([`Après la tournée, ${hourOf(d)}`, d]); }
-  for (let k = 1; L.length < 3 && k < 9; k++) { const d = at(k, 8); if (d.getDay() % 6) L.push([`${dayWord(d)}, 8 h`.replace(/^./, (c) => c.toUpperCase()), d]); }
+  if (fin) { const m = Math.ceil((fin + 20) / 30) * 30, d = at(0, 0, m); if (m <= 1050 && d > n && n.getDay() % 6 && !offDay(n)) L.push([`Après la tournée, ${hourOf(d)}`, d]); }
+  for (let k = 1; L.length < 3 && k < 9; k++) { const d = at(k, 8); if (d.getDay() % 6 && !offDay(d)) L.push([`${dayWord(d)}, 8 h`.replace(/^./, (c) => c.toUpperCase()), d]); }
   return L;
 }
 const garageText = (x, r, d) => { const w = new Date(r.quand); return [`Bonjour,`, '', `Nous souhaitons vous déposer un véhicule${x.t.camion ? ` (${x.t.camion})` : ''} le ${w.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })} à ${hourOf(w)}.`, `Motif : ${r.motif}`, ...(x.codes.length ? ['', 'Défauts relevés à distance :', ...x.codes.map((c) => `- ${c} : ${codeOf(c)[0]}`)] : []), '', 'Pouvez-vous confirmer ce créneau, ou nous en proposer un autre ?', 'Merci, et bonne journée.', ...(d ? ['', '---', diagText(d, x.nom)] : [])].join('\n'); };
@@ -1776,7 +2044,7 @@ function fleetOf(st) {
 }
 // Ce que le responsable a à faire pour un camion : [gravité, quoi, geste].
 function todo(x) {
-  const L = [], g = liveRdv(x.rdv), nc = x.codes.length; if (!x.off) troubles(x.r, x.codes).forEach((q) => L.push([q[0], q[1], nc && q[0] === 2 ? 'Appeler le chauffeur et le faire arrêter' : /^Rouler/.test(q[2]) ? (g ? `Garage ${whenRdv(g)}, ${g.garage}` : 'Fixer un rendez-vous garage') : q[2]]));
+  const L = [], g = liveRdv(x.rdv), nc = x.codes.length; if (!x.off) troubles(x.r, x.codes).forEach((q) => L.push([q[0], q[1], q[0] === 2 ? 'Appeler le chauffeur et le faire arrêter' : /^Rouler/.test(q[2]) ? (g ? `Garage ${whenRdv(g)}, ${g.garage}` : 'Fixer un rendez-vous garage') : q[2]]));
   if (x.off && x.c.t && x.t.total && x.t.fait < x.t.total) L.push([1, `Plus de nouvelles depuis ${heureDe(x.c.t)}`, 'Appeler le chauffeur : téléphone éteint ou sans réseau']);
   if (!x.off && x.late.length) { const m = x.late.reduce((a, b) => (b.retard > a.retard ? b : a)); L.push([1, `${pl2(x.late.length, 'livraison')} en retard, jusqu’à ${Math.round(m.retard)} min`, `Prévenir ${m.nom}`]); }
   if (!x.off && x.t.manque) L.push([1, `${pl2(x.t.manque, 'lot')} manquant${x.t.manque > 1 ? 's' : ''} au chargement`, 'Vérifier sur le quai']);
@@ -1796,7 +2064,7 @@ function drawFleet(host, A) {
   L.forEach(follow1);
   const al = L.filter((x) => x.w && !x.off), lt = L.filter((x) => x.late.length && !x.off);
   const bad2 = al.filter((x) => x.w === 2).length, calm = !al.length && !lt.length;
-  put('fHead', `<div class="card deep fhero ${bad2 ? 'red' : ''}"><div class="row"><span class="live">${st.connecte ? '<i></i>En direct' : 'Hors liaison'}</span><span class="soft">${L.length ? `${on.length} sur ${pl2(L.length, 'véhicule')}` : ''}</span></div><h1>${!L.length ? 'Ta flotte, surveillée en continu' : bad2 ? `${pl2(bad2, 'véhicule')} à faire arrêter` : al.length ? `${pl2(al.length, 'panne')} à traiter` : lt.length ? `${pl2(lt.length, 'tournée')} en retard` : !on.length ? 'Aucun véhicule connecté' : 'Tous les véhicules vont bien'}</h1><p>${!L.length ? 'Moteur, défauts, tournées et rendez-vous garage, sur un seul écran.' : calm ? 'La prise contrôle chaque moteur pendant la tournée.' : 'Vu à distance, avant l’immobilisation.'}</p>${L.length ? `<div class="fstat">${[[on.filter((x) => x.v > 5).length, 'en route'], [al.length, 'en défaut'], [lt.length, 'en retard'], [L.filter((x) => liveRdv(x.rdv)).length, 'rdv garage']].map(([a, b], k) => `<span class="${k && k < 3 && a ? 'hot' : ''}"><b>${a}</b>${b}</span>`).join('')}</div>` : ''}</div>${st.connecte ? '' : `<div class="card warn"><h2>${st.erreur ? 'Liaison coupée' : 'Connexion en cours'}</h2><p>${st.erreur ? st.erreur + '. Nouvel essai automatique.' : 'Connexion au serveur.'}</p></div>`}`);
+  put('fHead', `<div class="card deep fhero ${bad2 ? 'red' : ''}"><div class="row"><span class="live">${st.connecte ? '<i></i>En direct' : 'Hors liaison'}</span><span class="soft">${L.length ? `${on.length} sur ${pl2(L.length, 'véhicule')}` : ''}</span></div><h1>${!L.length ? 'Ta flotte, surveillée en continu' : bad2 ? `${pl2(bad2, 'véhicule')} à faire arrêter` : al.some((x) => x.codes.length) ? `${pl2(al.filter((x) => x.codes.length).length, 'véhicule')} en panne à traiter` : al.length ? `${pl2(al.length, 'véhicule')} à surveiller` : lt.length ? `${pl2(lt.length, 'tournée')} en retard` : !on.length ? 'Aucun véhicule connecté' : 'Tous les véhicules vont bien'}</h1><p>${!L.length ? 'Moteur, défauts, tournées et rendez-vous garage, sur un seul écran.' : calm ? 'La prise contrôle chaque moteur pendant la tournée.' : 'Vu à distance, avant l’immobilisation.'}</p>${L.length ? `<div class="fstat">${[[on.filter((x) => x.v > 5).length, 'en route'], [al.length, 'à voir'], [lt.length, 'en retard'], [L.filter((x) => liveRdv(x.rdv)).length, 'rdv garage']].map(([a, b], k) => `<span class="${k && k < 3 && a ? 'hot' : ''}"><b>${a}</b>${b}</span>`).join('')}</div>` : ''}</div>${st.connecte ? '' : `<div class="card warn"><h2>${st.erreur ? 'Liaison coupée' : 'Connexion en cours'}</h2><p>${st.erreur ? st.erreur + '. Nouvel essai automatique.' : 'Connexion au serveur.'}</p></div>`}`);
   $('fTop').hidden = $('fHead').hidden = !!one && !wide; $('fLeft').hidden = !!one && !wide; $('fOne').hidden = !one && !wide;
   const T = L.map((x) => [x, todo(x)]).filter((q) => q[1].length).sort((a, b) => b[1][0][0] - a[1][0][0]);
   put('fAlert', !L.length ? '' : `<div class="card"><h2>${ico('shield-check')}À traiter maintenant</h2>${T.length ? T.map(([x, q]) => `<button class="line todo" data-truck="${x.id}" data-ftab="${q[0][1].includes('livraison') || q[0][1].includes('lot') ? 'tournee' : 'pannes'}"><i class="dot ${q[0][0] === 2 ? 'bad' : 'warnd'}"></i><span class="grow"><strong>${esc(x.nom)}</strong>${q.slice(0, 3).map((k) => `<span class="block">${esc(k[1])}</span><em>${esc(k[2])}</em>`).join('')}</span><span class="qt ${q[0][0] === 2 ? 'no' : 'ask'}">${q[0][0] === 2 ? 'Urgent' : 'À voir'}</span></button>`).join('') : '<p class="soft">Rien : aucun défaut, aucun retard.</p>'}</div>`);

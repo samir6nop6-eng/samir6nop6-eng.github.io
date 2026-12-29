@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta name="robots" content="noindex"><meta name="theme-color" content="#142B49"><meta charset="utf-8"><title>Modern Delivery, ma flotte</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr"><head><meta name="robots" content="noindex"><meta name="theme-color" content="#142B49"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' data: blob: https://data.geopf.fr wss: ws:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Modern Delivery, ma flotte</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>/* required styles */
 
 .leaflet-pane,
@@ -802,7 +802,7 @@ function health(e) {
   return L;
 }
 const worst = (e) => Math.max(...health(e).map((x) => (x[2] === null || x[2] === undefined ? 0 : x[5])), ...e.codes.map((c) => codeOf(c)[1]), 0);
-const stateWord = (e) => (e.codes.length ? `${e.codes.length} code${e.codes.length > 1 ? 's' : ''} défaut` : ['Rien à signaler', 'Un point à surveiller', 'Arrête-toi dès que possible'][worst(e)]);
+const stateWord = (e) => (worst(e) === 2 ? 'Arrêt nécessaire' : e.codes.length ? `${e.codes.length} code${e.codes.length > 1 ? 's' : ''} défaut` : ['Rien à signaler', 'Un point à surveiller', 'Arrête-toi dès que possible'][worst(e)]);
 const arc = (v, max, g0, g1, big, unit, name) => { const a = (x) => Math.PI * (1 - Math.max(0, Math.min(1, x / max))), P = (x, r) => `${(60 + r * Math.cos(a(x))).toFixed(1)} ${(62 - r * Math.sin(a(x))).toFixed(1)}`, seg = (x, y, c, w) => `<path d="M${P(x, 50)}A50 50 0 0 1 ${P(y, 50)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`; return `<div class="dial"><svg viewBox="0 0 120 70" aria-hidden="true">${seg(0, max, 'rgba(255,255,255,.18)', 9)}${g1 ? seg(g0, g1, 'rgba(32,166,106,.75)', 3).replaceAll('50 50 0', '50 50 0') : ''}${v > 0 ? seg(0, v, 'var(--orange)', 9) : ''}</svg><strong>${v === null ? '–' : fr(v)}</strong><span>${name}</span></div>`; };
 
 const allCodes = (d) => [...new Set([...d.confirmes, ...d.attente, ...d.permanents, ...d.anciens])];
@@ -895,10 +895,16 @@ const isoMin = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,
 const RDV = { demande: ['ask', 'À confirmer'], confirme: ['ok', 'Confirmé'], fait: ['', 'Réparé'] };
 const liveRdv = (r) => (r && r.quand && r.etat !== 'fait' && Date.now() - new Date(r.quand) < 864e5 ? r : null);
 // Créneaux proposés : après la tournée si elle finit assez tôt, puis les matins des prochains jours ouvrés.
+const plusDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n), dayId = (d) => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+function feasts(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114, P = new Date(y, Math.floor(n / 31) - 1, n % 31 + 1);
+  return new Map([[new Date(y, 0, 1), 'jour de l’An'], [plusDays(P, 1), 'lundi de Pâques'], [new Date(y, 4, 1), '1er mai'], [new Date(y, 4, 8), '8 mai'], [plusDays(P, 39), 'Ascension'], [plusDays(P, 50), 'lundi de Pentecôte'], [new Date(y, 6, 14), '14 juillet'], [new Date(y, 7, 15), 'Assomption'], [new Date(y, 10, 1), 'Toussaint'], [new Date(y, 10, 11), '11 novembre'], [new Date(y, 11, 25), 'Noël']].map(([q, w]) => [dayId(q), w]));
+}
+const offDay = (d) => (d.getDay() === 0 ? 'dimanche' : '') || feasts(d.getFullYear()).get(dayId(d)) || '';
 function slots(fin) {
   const L = [], n = new Date(), at = (k, h, m = 0) => { const d = new Date(n.getFullYear(), n.getMonth(), n.getDate() + k, h, m); return d; };
-  if (fin) { const m = Math.ceil((fin + 20) / 30) * 30, d = at(0, 0, m); if (m <= 1050 && d > n && n.getDay() % 6) L.push([`Après la tournée, ${hourOf(d)}`, d]); }
-  for (let k = 1; L.length < 3 && k < 9; k++) { const d = at(k, 8); if (d.getDay() % 6) L.push([`${dayWord(d)}, 8 h`.replace(/^./, (c) => c.toUpperCase()), d]); }
+  if (fin) { const m = Math.ceil((fin + 20) / 30) * 30, d = at(0, 0, m); if (m <= 1050 && d > n && n.getDay() % 6 && !offDay(n)) L.push([`Après la tournée, ${hourOf(d)}`, d]); }
+  for (let k = 1; L.length < 3 && k < 9; k++) { const d = at(k, 8); if (d.getDay() % 6 && !offDay(d)) L.push([`${dayWord(d)}, 8 h`.replace(/^./, (c) => c.toUpperCase()), d]); }
   return L;
 }
 const garageText = (x, r, d) => { const w = new Date(r.quand); return [`Bonjour,`, '', `Nous souhaitons vous déposer un véhicule${x.t.camion ? ` (${x.t.camion})` : ''} le ${w.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })} à ${hourOf(w)}.`, `Motif : ${r.motif}`, ...(x.codes.length ? ['', 'Défauts relevés à distance :', ...x.codes.map((c) => `- ${c} : ${codeOf(c)[0]}`)] : []), '', 'Pouvez-vous confirmer ce créneau, ou nous en proposer un autre ?', 'Merci, et bonne journée.', ...(d ? ['', '---', diagText(d, x.nom)] : [])].join('\n'); };
@@ -965,7 +971,7 @@ function fleetOf(st) {
 }
 // Ce que le responsable a à faire pour un camion : [gravité, quoi, geste].
 function todo(x) {
-  const L = [], g = liveRdv(x.rdv), nc = x.codes.length; if (!x.off) troubles(x.r, x.codes).forEach((q) => L.push([q[0], q[1], nc && q[0] === 2 ? 'Appeler le chauffeur et le faire arrêter' : /^Rouler/.test(q[2]) ? (g ? `Garage ${whenRdv(g)}, ${g.garage}` : 'Fixer un rendez-vous garage') : q[2]]));
+  const L = [], g = liveRdv(x.rdv), nc = x.codes.length; if (!x.off) troubles(x.r, x.codes).forEach((q) => L.push([q[0], q[1], q[0] === 2 ? 'Appeler le chauffeur et le faire arrêter' : /^Rouler/.test(q[2]) ? (g ? `Garage ${whenRdv(g)}, ${g.garage}` : 'Fixer un rendez-vous garage') : q[2]]));
   if (x.off && x.c.t && x.t.total && x.t.fait < x.t.total) L.push([1, `Plus de nouvelles depuis ${heureDe(x.c.t)}`, 'Appeler le chauffeur : téléphone éteint ou sans réseau']);
   if (!x.off && x.late.length) { const m = x.late.reduce((a, b) => (b.retard > a.retard ? b : a)); L.push([1, `${pl2(x.late.length, 'livraison')} en retard, jusqu’à ${Math.round(m.retard)} min`, `Prévenir ${m.nom}`]); }
   if (!x.off && x.t.manque) L.push([1, `${pl2(x.t.manque, 'lot')} manquant${x.t.manque > 1 ? 's' : ''} au chargement`, 'Vérifier sur le quai']);
@@ -985,7 +991,7 @@ function drawFleet(host, A) {
   L.forEach(follow1);
   const al = L.filter((x) => x.w && !x.off), lt = L.filter((x) => x.late.length && !x.off);
   const bad2 = al.filter((x) => x.w === 2).length, calm = !al.length && !lt.length;
-  put('fHead', `<div class="card deep fhero ${bad2 ? 'red' : ''}"><div class="row"><span class="live">${st.connecte ? '<i></i>En direct' : 'Hors liaison'}</span><span class="soft">${L.length ? `${on.length} sur ${pl2(L.length, 'véhicule')}` : ''}</span></div><h1>${!L.length ? 'Ta flotte, surveillée en continu' : bad2 ? `${pl2(bad2, 'véhicule')} à faire arrêter` : al.length ? `${pl2(al.length, 'panne')} à traiter` : lt.length ? `${pl2(lt.length, 'tournée')} en retard` : !on.length ? 'Aucun véhicule connecté' : 'Tous les véhicules vont bien'}</h1><p>${!L.length ? 'Moteur, défauts, tournées et rendez-vous garage, sur un seul écran.' : calm ? 'La prise contrôle chaque moteur pendant la tournée.' : 'Vu à distance, avant l’immobilisation.'}</p>${L.length ? `<div class="fstat">${[[on.filter((x) => x.v > 5).length, 'en route'], [al.length, 'en défaut'], [lt.length, 'en retard'], [L.filter((x) => liveRdv(x.rdv)).length, 'rdv garage']].map(([a, b], k) => `<span class="${k && k < 3 && a ? 'hot' : ''}"><b>${a}</b>${b}</span>`).join('')}</div>` : ''}</div>${st.connecte ? '' : `<div class="card warn"><h2>${st.erreur ? 'Liaison coupée' : 'Connexion en cours'}</h2><p>${st.erreur ? st.erreur + '. Nouvel essai automatique.' : 'Connexion au serveur.'}</p></div>`}`);
+  put('fHead', `<div class="card deep fhero ${bad2 ? 'red' : ''}"><div class="row"><span class="live">${st.connecte ? '<i></i>En direct' : 'Hors liaison'}</span><span class="soft">${L.length ? `${on.length} sur ${pl2(L.length, 'véhicule')}` : ''}</span></div><h1>${!L.length ? 'Ta flotte, surveillée en continu' : bad2 ? `${pl2(bad2, 'véhicule')} à faire arrêter` : al.some((x) => x.codes.length) ? `${pl2(al.filter((x) => x.codes.length).length, 'véhicule')} en panne à traiter` : al.length ? `${pl2(al.length, 'véhicule')} à surveiller` : lt.length ? `${pl2(lt.length, 'tournée')} en retard` : !on.length ? 'Aucun véhicule connecté' : 'Tous les véhicules vont bien'}</h1><p>${!L.length ? 'Moteur, défauts, tournées et rendez-vous garage, sur un seul écran.' : calm ? 'La prise contrôle chaque moteur pendant la tournée.' : 'Vu à distance, avant l’immobilisation.'}</p>${L.length ? `<div class="fstat">${[[on.filter((x) => x.v > 5).length, 'en route'], [al.length, 'à voir'], [lt.length, 'en retard'], [L.filter((x) => liveRdv(x.rdv)).length, 'rdv garage']].map(([a, b], k) => `<span class="${k && k < 3 && a ? 'hot' : ''}"><b>${a}</b>${b}</span>`).join('')}</div>` : ''}</div>${st.connecte ? '' : `<div class="card warn"><h2>${st.erreur ? 'Liaison coupée' : 'Connexion en cours'}</h2><p>${st.erreur ? st.erreur + '. Nouvel essai automatique.' : 'Connexion au serveur.'}</p></div>`}`);
   $('fTop').hidden = $('fHead').hidden = !!one && !wide; $('fLeft').hidden = !!one && !wide; $('fOne').hidden = !one && !wide;
   const T = L.map((x) => [x, todo(x)]).filter((q) => q[1].length).sort((a, b) => b[1][0][0] - a[1][0][0]);
   put('fAlert', !L.length ? '' : `<div class="card"><h2>${ico('shield-check')}À traiter maintenant</h2>${T.length ? T.map(([x, q]) => `<button class="line todo" data-truck="${x.id}" data-ftab="${q[0][1].includes('livraison') || q[0][1].includes('lot') ? 'tournee' : 'pannes'}"><i class="dot ${q[0][0] === 2 ? 'bad' : 'warnd'}"></i><span class="grow"><strong>${esc(x.nom)}</strong>${q.slice(0, 3).map((k) => `<span class="block">${esc(k[1])}</span><em>${esc(k[2])}</em>`).join('')}</span><span class="qt ${q[0][0] === 2 ? 'no' : 'ask'}">${q[0][0] === 2 ? 'Urgent' : 'À voir'}</span></button>`).join('') : '<p class="soft">Rien : aucun défaut, aucun retard.</p>'}</div>`);
