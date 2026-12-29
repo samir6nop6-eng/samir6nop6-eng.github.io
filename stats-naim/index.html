@@ -61,7 +61,7 @@ fieldset{border:0;padding:0;margin:0}legend{padding:0;font-weight:600;font-size:
 .ck:has(:checked){border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);font-weight:600}.warn{background:var(--soft);padding:12px 14px;border-radius:8px;margin-top:14px}
 #toast{position:fixed;left:16px;right:16px;bottom:16px;max-width:460px;margin:auto;background:#1b0d0f;color:#fff;border:1px solid #ffffff50;border-radius:10px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;z-index:9}
 #toast button{background:none;color:var(--yel)}[hidden]{display:none!important}
-header{padding-top:env(safe-area-inset-top)}main{padding-bottom:calc(56px + env(safe-area-inset-bottom))}.foot{padding-bottom:calc(10px + env(safe-area-inset-bottom))}#vw .foot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}#toast{bottom:calc(16px + env(safe-area-inset-bottom))}button{touch-action:manipulation}.code{background:var(--soft);border-radius:8px;padding:14px;margin-top:12px;font-size:25px;text-align:center;letter-spacing:.04em;user-select:all;-webkit-user-select:all}#inst{background:var(--yel);color:#1b0d0f;padding:14px 16px;border-radius:8px}#inst ol{margin:6px 0 0;padding-left:20px}
+header{padding-top:env(safe-area-inset-top)}main{padding-bottom:calc(56px + env(safe-area-inset-bottom))}.foot{padding-bottom:calc(10px + env(safe-area-inset-bottom))}#vw .foot{padding-bottom:calc(12px + env(safe-area-inset-bottom))}#toast{bottom:calc(16px + env(safe-area-inset-bottom))}button{touch-action:manipulation}.code{background:var(--soft);border-radius:8px;padding:14px;margin-top:12px;font-size:25px;text-align:center;letter-spacing:.04em;user-select:all;-webkit-user-select:all}#demen,#inst{background:var(--yel);color:#1b0d0f;padding:14px 16px;border-radius:8px}#inst ol{margin:6px 0 0;padding-left:20px}
 </style></head><body>
 <header><div class="w"><div class="id"><div><h1>Naïm</h1></div><div class="who"><p>Attaquant, FC Lyon</p><p id="who" hidden></p><button id="pb" disabled>Compléter son profil</button></div>
 <select id="season" aria-label="Saison"></select><select id="team" aria-label="Équipe"><option value="">U17 et U16<option>U17 National<option>U16</select><dl id="tot"></dl></div>
@@ -75,14 +75,15 @@ header{padding-top:env(safe-area-inset-top)}main{padding-bottom:calc(56px + env(
 <text id="num" x="200" y="300" text-anchor="middle" fill="#fff" font-family="Anton,Impact,sans-serif" font-size="190">0</text>
 <text id="numl" x="200" y="345" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,sans-serif" font-weight="600" font-size="32">but</text></svg></div></header>
 <main class="w">
-<div id="inst" hidden><b>Installe l’appli avant d’ajouter un match</b><ol><li>Touche le bouton Partager de Safari.</li><li>Choisis «&nbsp;Sur l’écran d’accueil&nbsp;», puis «&nbsp;Ajouter&nbsp;».</li><li>Ouvre toujours l’appli avec son icône.</li></ol><p class="s" style="color:inherit;margin-top:6px">Un match ajouté ici, dans Safari, ne se retrouve pas dans l’appli installée.</p></div>
+<div id="demen" hidden><b>L’appli a une nouvelle adresse</b><p style="margin-top:4px">Ouvre le nouveau lien que tu as reçu : tes matchs y sont déjà. N’ajoute plus de match ici.</p></div>
+<div id="inst" hidden><b id="instt">Installe l’appli avant d’ajouter un match</b><ol><li>Touche le bouton Partager de Safari.</li><li>Choisis «&nbsp;Sur l’écran d’accueil&nbsp;», puis «&nbsp;Ajouter&nbsp;».</li><li>Ouvre toujours l’appli avec son icône.</li></ol><p id="instn" class="s" style="color:inherit;margin-top:6px">Un match ajouté ici, dans Safari, ne se retrouve pas dans l’appli installée.</p></div>
 <section><div class="bar"><h2>Matchs</h2><button class="go" id="add">Ajouter un match</button></div>
 <p id="todo" class="warn" hidden></p><p id="state" style="margin-top:14px">Chargement des matchs…</p><ul id="list"></ul></section>
 <section id="cvs" hidden><h2>Ses chiffres par équipe</h2><p class="s">Les mêmes cases que sur son CV.</p><table id="cv"></table><p class="s" id="cvn" style="margin-top:10px"></p><div style="margin-top:16px"><button id="copy">Envoyer le bilan</button></div></section>
 <section id="more" hidden><h2>Sa saison en détail</h2><div class="det" id="det"></div>
 <h2 style="margin-top:32px;font-size:22px">Buts et passes par mois</h2><p class="s">Rouge : buts. Jaune : passes décisives.</p><div id="months"></div></section>
 <section id="vid" hidden><div class="bar"><h2>Actions pour la vidéo</h2><button id="copyv">Copier la liste</button></div><ul id="clips"></ul></section>
-<section id="par" hidden><h2>Partage</h2><p id="ps" class="s" role="status" style="margin-top:6px"></p><div id="pc" class="code n" hidden></div><div class="bar" style="justify-content:flex-start;margin-top:12px"><button class="go" id="pcree">Créer un code d’accès</button><button id="pai">J’ai déjà un code</button><button class="go" id="penv" hidden>Envoyer le code</button><button id="pquit" hidden>Arrêter le partage ici</button></div></section>
+<section id="par" hidden><h2 id="part">Partage</h2><p id="ps" class="s" role="status" style="margin-top:6px"></p><div id="pc" class="code n" hidden></div><div class="bar" style="justify-content:flex-start;margin-top:12px"><button class="go" id="pcree">Créer un code d’accès</button><button id="pai">J’ai déjà un code</button><button class="go" id="penv" hidden>Envoyer le code</button><button id="pquit" hidden>Arrêter le partage ici</button></div></section>
 <div id="info" hidden><p id="infot"></p><button id="save">Envoyer une sauvegarde</button><button id="rest">Restaurer</button></div>
 </main>
 <dialog id="dlg" aria-labelledby="dt"><form id="f" novalidate><h2 id="dt">Nouveau match</h2>
@@ -119,7 +120,7 @@ const sum=(a,k)=>a.reduce((s,m)=>s+(m[k]||0),0),has=(a,k)=>a.filter(m=>m[k]!=nul
 const res=m=>m.pour==null||m.contre==null?'Score inconnu':m.pour>m.contre?'Victoire':m.pour<m.contre?'Défaite':'Nul';
 const dec=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
 const cur=(t=team)=>M.filter(m=>sea(m.date)===season&&(!t||m.eq===t)).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
-const API='https://samir6nop6-eng-github-io.samir6nop6.workers.dev',DKEY='naim-suppr-v1',CKEY='naim-code-v1',AB='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';let D={},code='',cles=null,sync=false,encore=false,sale=false,ssl='',spt;
+const LIEN=(location.pathname.match(/^\/([2-9A-HJ-NP-Z]{20})\//)||[])[1]||'',API=LIEN?location.origin:'https://samir6nop6-eng-github-io.samir6nop6.workers.dev',DKEY='naim-suppr-v1',CKEY='naim-code-v1',AB='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';let D={},code='',cles=null,sync=false,encore=false,sale=false,ssl='',spt;
 const cleanD=x=>Object.fromEntries(Object.entries(x&&typeof x==='object'?x:{}).filter(([k,v])=>/^[\w-]{1,60}$/.test(k)&&Number.isSafeInteger(v)&&v>0));
 // heure de modification, toujours plus grande que tout ce qui a deja ete vu, meme si un telephone est mal regle
 const nowu=()=>Math.max(Date.now(),1+Math.max(0,P.u||0,...M.map(m=>m.u||0),...Object.values(D)));
@@ -161,7 +162,7 @@ function draw(){
  $('advs').innerHTML=[...new Set(M.map(m=>m.adv))].map(x=>`<option value="${esc(x)}">`).join('');
  if($('vw').open)sheet();
  $('info').hidden=mode==='load'||mode==='err';
- $('infot').textContent=mode==='db'?'Les matchs sont enregistrés en ligne et se retrouvent sur tous les appareils autorisés.':code?'Les matchs sont sur ce téléphone et en ligne. Une sauvegarde de temps en temps reste une bonne idée.':'Les matchs sont enregistrés sur cet appareil seulement. Après chaque match, envoie une sauvegarde à quelqu’un ou garde-la dans tes notes : si le téléphone est perdu, elle permet de tout retrouver.';
+ $('infot').textContent=mode==='db'?'Les matchs sont enregistrés en ligne et se retrouvent sur tous les appareils autorisés.':code?'Les matchs sont sur ce téléphone et en ligne. Ne donne le lien de l’appli à personne d’autre : il permet de tout modifier.':'Les matchs sont enregistrés sur cet appareil seulement. Après chaque match, envoie une sauvegarde à quelqu’un ou garde-la dans tes notes : si le téléphone est perdu, elle permet de tout retrouver.';
 }
 const LIG=[['Matchs joués',a=>a.length],['Titularisations',a=>a.filter(m=>m.role==='Titulaire').length],['Entrées en jeu',a=>a.filter(m=>m.role==='Remplaçant').length],['Minutes jouées',a=>sum(a,'min').toLocaleString('fr-FR')],['Buts',a=>sum(a,'buts')],['Passes décisives',a=>sum(a,'passes')]];
 function table(){const T=team?[team]:EQ,all=cur(),A=T.map(t=>cur(t).filter(joue)),sm=all.filter(m=>joue(m)&&m.min==null).length,bc=all.length-all.filter(joue).length;
@@ -245,10 +246,10 @@ async function echange(c,neuf){let r=neuf?{s:404}:await appel(c.id);
  for(let i=0;i<6;i++){let v=0,dist=null;if(r.s===200||r.s===409){dist=await ouvre(c.k,r.j.d);v=r.j.v}else if(r.s!==404||!neuf)throw{s:r.s};
   const e=dist?fus(ici(),dist):ici();if(dist)garde(e);if(dist&&eg(e,dist))return;
   r=await appel(c.id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({d:await ferme(c.k,e),base:v})});if(r.s===200)return}throw{s:409}}
-function drawS(){if(!API)return;$('par').hidden=mode!=='local';const c=!!code;$('pcree').hidden=$('pai').hidden=c;$('penv').hidden=$('pquit').hidden=$('pc').hidden=!c;$('pc').textContent=c?joli(code):'';
+function drawS(){if(LIEN){$('par').hidden=false;$('pcree').hidden=$('pai').hidden=$('penv').hidden=$('pquit').hidden=$('pc').hidden=true;$('part').textContent='En direct';$('ps').textContent=(ssl||'Connexion…')+' Chaque match ajouté ou modifié apparaît sur tous les téléphones qui ont ce lien.';return}$('par').hidden=!code;if(!code)return;$('par').hidden=mode!=='local';const c=!!code;$('pcree').hidden=$('pai').hidden=c;$('penv').hidden=$('pquit').hidden=$('pc').hidden=!c;$('pc').textContent=c?joli(code):'';
  $('ps').textContent=c?(ssl||'Synchronisation…')+' Garde bien ce code : il redonne tous les matchs sur un autre téléphone.':'Avec un code d’accès, les matchs sont gardés en ligne, chiffrés, et se retrouvent sur chaque téléphone qui a le code.'}
 async function synchro(){if(!API||!code||mode!=='local')return;if(sync){encore=true;return}sync=true;const c0=code;
- try{do{encore=false;sale=false;cles=cles||await prep(c0);await echange(cles)}while(encore&&code===c0);ssl='À jour à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'.'}
+ try{do{encore=false;sale=false;cles=cles||await prep(c0);try{await echange(cles)}catch(x){if(!LIEN||x?.s!==404)throw x;const r=await fetch('depart.txt');if(!r.ok)throw{s:0};garde(fus(ici(),await ouvre(cles.k,(await r.text()).trim())));await echange(cles,true)}}while(encore&&code===c0);ssl='À jour à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'.'}
  catch(e){sale=true;ssl=e?.s===404?'Ce carnet n’existe plus en ligne. Tes matchs sont toujours sur ce téléphone.':'Pas de connexion au carnet en ligne. Les matchs sont gardés ici et partiront plus tard.'}sync=false;drawS()}
 function pousse(){if(!code)return;clearTimeout(spt);spt=setTimeout(synchro,400)}
 const lie=c=>{localStorage.setItem(CKEY,c);code=c;ssl='';drawS();draw()};
@@ -258,8 +259,8 @@ $('cf').onsubmit=async e=>{e.preventDefault();if(busy)return;const c=norm($('cin
  busy=true;$('cok').disabled=true;try{const k=await prep(c);await echange(k);cles=k;lie(c);ssl='À jour.';drawS();$('cd').close();toast('C’est relié. Les matchs sont là.')}catch(x){no(x?.s===404?'Aucun carnet avec ce code. Vérifie chaque caractère.':'Impossible de joindre le carnet en ligne. Vérifie ta connexion et réessaie.')}busy=false;$('cok').disabled=false};
 $('penv').onclick=()=>cp(`Code d’accès aux stats de Naïm : ${joli(code)}\nOuvre l’appli, puis « J’ai déjà un code » dans la partie Partage.\nhttps://samir6nop6-eng.github.io/stats-naim/`,'Code copié.',1);
 $('pquit').onclick=()=>{const c=code,k=cles;localStorage.removeItem(CKEY);code='';cles=null;drawS();draw();toast('Partage arrêté sur ce téléphone. Les matchs y restent.',()=>{cles=k;lie(c);synchro()})};
-if(API){addEventListener('online',synchro);document.addEventListener('visibilitychange',()=>document.visibilityState==='visible'&&synchro());setInterval(()=>document.visibilityState==='visible'&&synchro(),45000)}
-function goLocal(){mode='local';try{M=(JSON.parse(localStorage.getItem(KEY))||[]).filter(ok).map(clean)}catch(e){M=[]}try{P=cleanP(JSON.parse(localStorage.getItem(PKEY))||{})}catch(e){P={}}try{D=cleanD(JSON.parse(localStorage.getItem(DKEY))||{});code=API&&bonc(localStorage.getItem(CKEY)||'')?localStorage.getItem(CKEY):''}catch(e){}pok=true;drawP();draw();drawS();synchro()}
+if(API){addEventListener('online',synchro);document.addEventListener('visibilitychange',()=>document.visibilityState==='visible'&&synchro());setInterval(()=>document.visibilityState==='visible'&&synchro(),LIEN?8000:45000)}
+function goLocal(){mode='local';try{M=(JSON.parse(localStorage.getItem(KEY))||[]).filter(ok).map(clean)}catch(e){M=[]}try{P=cleanP(JSON.parse(localStorage.getItem(PKEY))||{})}catch(e){P={}}try{D=cleanD(JSON.parse(localStorage.getItem(DKEY))||{});code=LIEN||(API&&bonc(localStorage.getItem(CKEY)||'')?localStorage.getItem(CKEY):'')}catch(e){code=LIEN}pok=true;drawP();draw();drawS();synchro()}
 function fail(){mode='err';$('state').textContent='Les matchs ne se chargent pas. Vérifie ta connexion, puis rouvre la page.';draw()}
 async function start(d){draw();
  try{db=await window.claude?.use?.('db')}catch(e){db=null}
@@ -268,7 +269,7 @@ async function start(d){draw();
   db.collection('matchs').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length&&mode==='load')return;clearTimeout(to);let ici;try{ici=localStorage.getItem(KEY+'-ici')}catch(e){}if(mode==='local'||(ici&&!s.docs.length))return mode==='local'||goLocal();mode='db';M=s.docs.map(x=>({...x.data(),id:x.id})).filter(ok).map(clean);draw()},e=>{clearTimeout(to);deny(e)?goLocal():mode==='load'&&fail()})}
  if(d?.p){$('pb').onclick();[$('nais').value,$('pg').checked,$('pdr').checked]=d.p}
  if(d?.r){open(d.id?{id:d.id}:null,d.r)}}
-const std=navigator.standalone||matchMedia('(display-mode: standalone)').matches,ios=/iPhone|iPad|iPod/.test(navigator.userAgent);$('inst').hidden=std||!ios;
+const std=navigator.standalone||matchMedia('(display-mode: standalone)').matches,ios=/iPhone|iPad|iPod/.test(navigator.userAgent);$('demen').hidden=!!LIEN;$('inst').hidden=std||!ios||!LIEN;if(LIEN){$('instt').textContent='Mets l’appli sur ton écran d’accueil';$('instn').hidden=true}
 navigator.storage?.persist?.().catch(()=>{});if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const hot=window.claude?.hot;hot?.snapshot(()=>$('dlg').open?{r:read(),id:edit}:$('pd').open?{p:[$('nais').value,$('pg').checked,$('pdr').checked]}:{});hot?.ready?hot.ready(start):start(hot?.data??{});
 }</script></body></html>
